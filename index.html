@@ -211,6 +211,23 @@
   dl.facts div:first-child{border-top:none;}
   dl.facts dt{color:var(--muted);min-width:74px;flex-shrink:0;}
   dl.facts dd{margin:0;}
+
+  .wind-calendar{margin-top:2px;padding-top:10px;border-top:1px dashed var(--line);}
+  .wind-calendar-title{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:7px;}
+  .wind-months{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px;}
+  .wm{
+    font-size:11px;font-weight:600;letter-spacing:.02em;
+    padding:4px 8px;border-radius:7px;
+    background:var(--line);color:var(--muted);
+  }
+  .wm.good{background:var(--sand);color:var(--brown);}
+  .wm.peak{background:var(--gold);color:#fff;}
+  .wind-legend{display:flex;flex-wrap:wrap;gap:12px;font-size:11.5px;color:var(--muted);margin-bottom:4px;}
+  .wind-legend .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:middle;}
+  .wind-legend .dot.peak{background:var(--gold);}
+  .wind-legend .dot.good{background:var(--brown);}
+  .wind-legend .dot.light{background:var(--line);border:1px solid var(--muted);}
+
   details{margin-top:8px;}
   details summary{
     cursor:pointer;color:var(--gold-dark);font-size:13.5px;font-weight:600;
@@ -702,6 +719,28 @@
               <div><dt>Contact</dt><dd>WhatsApp +258 84 449 2263</dd></div>
               <div><dt>Website</dt><dd><a href="https://wildafricamoz.com/kitesurfing" target="_blank" rel="noopener">wildafricamoz.com/kitesurfing</a></dd></div>
             </dl>
+            <div class="wind-calendar">
+              <div class="wind-calendar-title">Wind calendar</div>
+              <div class="wind-months">
+                <span class="wm good">Jan</span>
+                <span class="wm good">Feb</span>
+                <span class="wm good">Mar</span>
+                <span class="wm">Apr</span>
+                <span class="wm">May</span>
+                <span class="wm">Jun</span>
+                <span class="wm">Jul</span>
+                <span class="wm good">Aug</span>
+                <span class="wm peak">Sep</span>
+                <span class="wm peak">Oct</span>
+                <span class="wm peak">Nov</span>
+                <span class="wm good">Dec</span>
+              </div>
+              <div class="wind-legend">
+                <span><i class="dot peak"></i>Peak wind</span>
+                <span><i class="dot good"></i>Good wind</span>
+                <span><i class="dot light"></i>Lighter, less reliable</span>
+              </div>
+            </div>
             <details>
               <summary>Details</summary>
               <div class="more">

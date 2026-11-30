@@ -218,15 +218,16 @@
   .wm{
     font-size:11px;font-weight:600;letter-spacing:.02em;
     padding:4px 8px;border-radius:7px;
-    background:var(--line);color:var(--muted);
+    background:#fff;color:var(--muted);
+    border:1px dashed var(--line);
   }
-  .wm.good{background:var(--sand);color:var(--brown);}
-  .wm.peak{background:var(--gold);color:#fff;}
+  .wm.good{background:var(--teal);color:#fff;border:1px solid var(--teal);}
+  .wm.peak{background:var(--gold);color:#fff;border:1px solid var(--gold);font-weight:700;}
   .wind-legend{display:flex;flex-wrap:wrap;gap:12px;font-size:11.5px;color:var(--muted);margin-bottom:4px;}
-  .wind-legend .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:middle;}
+  .wind-legend .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:middle;}
   .wind-legend .dot.peak{background:var(--gold);}
-  .wind-legend .dot.good{background:var(--brown);}
-  .wind-legend .dot.light{background:var(--line);border:1px solid var(--muted);}
+  .wind-legend .dot.good{background:var(--teal);}
+  .wind-legend .dot.light{background:#fff;border:1px dashed var(--muted);}
 
   details{margin-top:8px;}
   details summary{

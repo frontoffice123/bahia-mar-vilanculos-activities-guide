@@ -20,6 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;0,600;1,500&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/maplibre-gl@5.6.1/dist/maplibre-gl.css" rel="stylesheet">
 <style>
   :root{
     --cream:#faf8f4;
@@ -125,6 +126,41 @@
   }
   .drone-note h3{color:var(--terracotta);font-size:1.25em;}
   .drone-note p{color:var(--ink-soft);}
+
+  section.orientation{padding:8px 0 48px;}
+  section.orientation h2{font-size:2em;margin-bottom:2px;}
+  section.orientation p.muted{color:var(--muted);font-size:14px;margin:0 0 16px;}
+  .map-style-switch{display:flex;gap:8px;margin-bottom:14px;}
+  .map-style-switch button{
+    border:1px solid var(--line);background:var(--card);color:var(--ink-soft);
+    padding:7px 15px;border-radius:999px;font-size:13px;font-weight:500;
+    cursor:pointer;font-family:inherit;transition:background .18s ease,color .18s ease,border-color .18s ease;
+  }
+  .map-style-switch button:hover{border-color:var(--gold);color:var(--ink);}
+  .map-style-switch button.active{background:var(--gold);border-color:var(--gold);color:#fff;}
+  .site-map{
+    height:480px;border-radius:14px;overflow:hidden;border:1px solid var(--line);
+    box-shadow:0 1px 3px rgba(28,25,23,.05);background:var(--sea);
+  }
+  @media (max-width:760px){ .site-map{height:380px;} }
+  .map-pin{
+    width:16px;height:16px;border-radius:50%;
+    background:var(--gold-dark);border:2px solid var(--cream);
+    box-shadow:0 1px 3px rgba(28,25,23,.35);cursor:pointer;
+  }
+  .map-pin.island{background:var(--teal);}
+  .map-pin.home{
+    width:22px;height:22px;background:var(--gold-bright);
+    border:3px solid var(--cream);box-shadow:0 0 0 3px var(--gold-bright),0 1px 4px rgba(28,25,23,.4);
+  }
+  .maplibregl-popup-content{
+    font-family:'Montserrat',sans-serif;padding:12px 14px;border-radius:10px;
+    box-shadow:0 8px 24px -8px rgba(28,25,23,.3);
+  }
+  .map-popup h4{font-family:'Cormorant',Georgia,serif;font-size:1.2em;margin:0 0 4px;color:var(--ink);}
+  .map-popup p{margin:0 0 6px;font-size:13px;color:var(--ink-soft);}
+  .map-popup a{font-size:13px;font-weight:600;}
+  .map-caption{margin-top:14px;font-size:12.5px;color:var(--muted);}
 
   section.rates{padding:16px 0 48px;}
   section.rates h2{font-size:2em;}
@@ -349,6 +385,20 @@
         <h3>Drones are not permitted</h3>
         <p>Flying a drone inside Bazaruto Archipelago National Park is prohibited without formal written authorisation from the Department of Defence and the Civil Aviation Authority of Mozambique, validated by the Park Administration. Unauthorised drones are confiscated and returned only after payment of a substantial fine. Please leave your drone at the hotel unless you hold current permits. For the national rules, see <a href="https://www.drone-laws.com" target="_blank" rel="noopener">drone-laws.com</a>.</p>
       </div>
+    </div>
+  </section>
+
+  <section class="orientation">
+    <div class="wrap">
+      <h2>Where everything is</h2>
+      <p class="muted">Click a pin for details. Switch the map style below.</p>
+      <div class="map-style-switch" id="mapStyleSwitch">
+        <button class="active" data-style="liberty">Streets</button>
+        <button data-style="bright">Bright</button>
+        <button data-style="positron">Minimal</button>
+      </div>
+      <div class="site-map" id="siteMap"></div>
+      <p class="map-caption">Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors, tiles via <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>. Hotel and some local spots are approximate — let reception know if a pin needs adjusting.</p>
     </div>
   </section>
 
@@ -1134,6 +1184,7 @@
   <div class="place-line">BAHIA MAR CLUB · VILANCULOS · MOZAMBIQUE · BAHIAMARCLUB.COM</div>
 </footer>
 
+<script src="https://unpkg.com/maplibre-gl@5.6.1/dist/maplibre-gl.js"></script>
 <script>
 (function(){
   var chips = document.querySelectorAll('#categoryChips .chip');
@@ -1201,6 +1252,71 @@
 
   plannerNights.addEventListener('input', renderPlanner);
   renderPlanner();
+
+  if (window.maplibregl && document.getElementById('siteMap')) {
+    var mapPoints = [
+      { id:null, lng:35.325, lat:-21.991, name:'Bahia Mar', desc:'Your hotel.', home:true },
+      { id:'eating', lng:35.3205, lat:-21.9990, name:'Vilanculos town', desc:'Restaurants, dive shops, the market.' },
+      { id:'padel', lng:35.323, lat:-21.993, name:'Mila Magic', desc:'Floodlit padel court, walking distance from the hotel.' },
+      { id:'weaving-lesson', lng:35.324, lat:-21.990, name:'Silvestre Gallery', desc:'Traditional weaving lesson, a short walk from the hotel gate.' },
+      { id:'joy-play-park', lng:35.318, lat:-21.998, name:'Joy Play Park', desc:'Mini golf, lawn bowls, paddle tennis, a golf simulator.' },
+      { id:'tuktuk-tour', lng:35.319, lat:-21.999, name:'Tuk tuk cultural tour', desc:'A tour of town by tuk tuk.' },
+      { id:'red-dunes-sunset', lng:35.300, lat:-22.020, name:'Red Dunes', desc:'Sunset tours and quad biking.' },
+      { id:'birdwatching', lng:35.290, lat:-22.030, name:'The lakes', desc:'Birdwatching tours.' },
+      { id:'canoeing-guvuro', lng:35.260, lat:-22.060, name:'Guvuro river', desc:'Canoeing inland from the coast.' },
+      { id:'seahorse-safari', lng:35.327, lat:-21.989, name:'Seahorse safari', desc:'Shallow seagrass bay, right off the hotel.' },
+      { id:'kitesurfing', lng:35.328, lat:-21.993, name:'Kitesurfing', desc:'On the bay in front of the hotel.' },
+      { id:'horse-riding', lng:35.326, lat:-21.995, name:'Horse riding', desc:'On the beach near the hotel.' },
+      { id:'dhow-trip', lng:35.4273, lat:-21.9702, name:'Magaruque Island', desc:'The closest island — dhow day trips.', island:true },
+      { id:null, lng:35.440, lat:-21.866, name:'Benguerra Island', desc:'Passed on the way to Bazaruto on island trips.', island:true },
+      { id:'scuba-diving', lng:35.46, lat:-21.84, name:'Two Mile Reef', desc:'Scuba diving and snorkelling.', island:true },
+      { id:'bazaruto-speedboat', lng:35.500, lat:-21.633, name:'Bazaruto Island', desc:'The main island day trip — also where whale watching happens in season.', island:true },
+      { id:'bazaruto-speedboat', lng:35.341, lat:-21.619, name:'Santa Carolina', desc:'Paradise Island — deserted, with reefs to snorkel straight off the shore.', island:true }
+    ];
+
+    var siteMap = new maplibregl.Map({
+      container: 'siteMap',
+      style: 'https://tiles.openfreemap.org/styles/liberty',
+      center: [35.37, -21.90],
+      zoom: 10
+    });
+    siteMap.addControl(new maplibregl.NavigationControl(), 'top-right');
+    siteMap.scrollZoom.disable();
+
+    siteMap.on('load', function(){
+      var bounds = new maplibregl.LngLatBounds();
+      mapPoints.forEach(function(pt){ bounds.extend([pt.lng, pt.lat]); });
+      siteMap.fitBounds(bounds, { padding: 50, maxZoom: 11.5, duration: 0 });
+
+      mapPoints.forEach(function(pt){
+        var el = document.createElement('div');
+        el.className = 'map-pin' + (pt.home ? ' home' : '') + (pt.island ? ' island' : '');
+        var popupHtml = '<div class="map-popup"><h4>' + pt.name + '</h4>' +
+          (pt.desc ? '<p>' + pt.desc + '</p>' : '') +
+          (pt.id ? '<a href="#' + pt.id + '" class="map-pin-link" data-target="' + pt.id + '">View details</a>' : '') +
+          '</div>';
+        var popup = new maplibregl.Popup({ offset: 14, closeButton: false }).setHTML(popupHtml);
+        popup.on('open', function(){
+          var link = popup.getElement().querySelector('.map-pin-link');
+          if (link) {
+            link.addEventListener('click', function(){
+              var card = document.getElementById(link.getAttribute('data-target'));
+              if (card) showCard(card);
+            });
+          }
+        });
+        new maplibregl.Marker({ element: el }).setLngLat([pt.lng, pt.lat]).setPopup(popup).addTo(siteMap);
+      });
+    });
+
+    document.querySelectorAll('#mapStyleSwitch button').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        document.querySelectorAll('#mapStyleSwitch button').forEach(function(b){ b.classList.remove('active'); });
+        btn.classList.add('active');
+        siteMap.setStyle('https://tiles.openfreemap.org/styles/' + btn.getAttribute('data-style'));
+      });
+    });
+  }
 })();
 </script>
 

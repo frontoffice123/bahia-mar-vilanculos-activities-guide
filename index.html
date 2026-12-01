@@ -1283,6 +1283,17 @@
     siteMap.addControl(new maplibregl.NavigationControl(), 'top-right');
     siteMap.scrollZoom.disable();
 
+    siteMap.on('click', function(e){
+      new maplibregl.Popup({ closeButton: true, offset: 6 })
+        .setLngLat(e.lngLat)
+        .setHTML(
+          '<div class="map-popup"><p style="margin:0 0 4px;font-weight:600;">' +
+          e.lngLat.lat.toFixed(5) + ', ' + e.lngLat.lng.toFixed(5) +
+          '</p><p style="margin:0;font-size:12px;">Tell Claude these coordinates to move a pin here.</p></div>'
+        )
+        .addTo(siteMap);
+    });
+
     siteMap.on('load', function(){
       var bounds = new maplibregl.LngLatBounds();
       mapPoints.forEach(function(pt){ bounds.extend([pt.lng, pt.lat]); });

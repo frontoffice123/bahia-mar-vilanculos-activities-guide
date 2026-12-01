@@ -1236,7 +1236,7 @@
       pool = pool.filter(function(card){ return card.id !== 'dhow-trip'; });
     }
 
-    var picks = pool.slice(0, Math.min(nights, pool.length));
+    var picks = nights < 2 ? [] : pool.slice(0, Math.min(nights, pool.length));
 
     plannerResults.innerHTML = '';
     picks.forEach(function(card){

@@ -1284,6 +1284,9 @@
     siteMap.scrollZoom.disable();
 
     siteMap.on('click', function(e){
+      if (e.originalEvent && e.originalEvent.target && e.originalEvent.target.closest('.map-pin')) {
+        return;
+      }
       new maplibregl.Popup({ closeButton: true, offset: 6 })
         .setLngLat(e.lngLat)
         .setHTML(

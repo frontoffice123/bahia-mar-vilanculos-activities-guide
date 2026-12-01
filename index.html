@@ -142,6 +142,27 @@
   section.activities{padding:16px 0 56px;}
   section.activities > .wrap > h2{font-size:2.1em;margin-bottom:.7em;}
 
+  .trip-planner{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-left:3px solid var(--gold-bright);
+    border-radius:10px;
+    padding:20px 22px;
+    margin-bottom:28px;
+  }
+  .trip-planner h3{font-size:1.3em;margin-bottom:4px;}
+  .trip-planner p.muted{color:var(--muted);font-size:14px;margin:0 0 14px;}
+  .planner-controls{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-bottom:16px;}
+  .planner-controls label{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;cursor:default;}
+  .planner-controls input[type="number"]{
+    width:60px;padding:6px 8px;border:1px solid var(--line);border-radius:7px;
+    font-size:14px;font-family:inherit;color:var(--ink);
+  }
+  .planner-results{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:7px;font-size:14.5px;}
+  .planner-results li::marker{color:var(--gold-dark);font-weight:700;}
+  .planner-results a{font-weight:600;}
+  .planner-empty{color:var(--muted);list-style:none;margin-left:-22px;font-size:14px;}
+
   .filter-bar{
     display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;
     margin-bottom:28px;
@@ -377,6 +398,19 @@
     <div class="wrap">
       <h2>The activities</h2>
 
+      <div class="trip-planner">
+        <h3>Plan your stay</h3>
+        <p class="muted">Tell us how many nights you're here and we'll suggest what to book, most popular first.</p>
+        <div class="planner-controls">
+          <label>Nights <input type="number" id="plannerNights" min="1" max="20" value="3"></label>
+          <label class="kids-toggle" id="plannerKidsToggle">
+            <input type="checkbox" id="plannerKids">
+            Travelling with kids
+          </label>
+        </div>
+        <ol class="planner-results" id="plannerResults"></ol>
+      </div>
+
       <div class="filter-bar">
         <div class="chips" id="categoryChips">
           <button class="chip active" data-filter="all">
@@ -412,7 +446,7 @@
 
       <div class="card-grid" id="cardGrid">
 
-        <article class="activity-card" data-category="on-site" data-kids="false">
+        <article class="activity-card" data-category="on-site" data-kids="false" data-priority="7" id="bonguile-preschool">
           <div class="card-photo"><img src="images/bonguile-preschool.jpg" alt="Children at Bonguile Preschool" loading="lazy"></div>
           <div class="card-body">
             <div class="card-eyebrow"><span>Bahia Mar · 01</span><span>On Site</span></div>
@@ -435,7 +469,7 @@
           </div>
         </article>
 
-        <article class="activity-card" data-category="on-site" data-kids="false">
+        <article class="activity-card" data-category="on-site" data-kids="false" data-priority="13" id="spa">
           <div class="card-photo"><img src="images/bahia-mar-spa.jpg" alt="Massage treatment at the Bahia Mar Spa" loading="lazy"></div>
           <div class="card-body">
             <div class="card-eyebrow"><span>Bahia Mar · 02</span><span>On Site</span></div>
@@ -459,7 +493,7 @@
           </div>
         </article>
 
-        <article class="activity-card" data-category="on-site" data-kids="false">
+        <article class="activity-card" data-category="on-site" data-kids="false" data-priority="14" id="gym">
           <div class="card-photo"><img src="images/bahia-mar-gym.jpg" alt="Bahia Mar gym facilities" loading="lazy"></div>
           <div class="card-body">
             <div class="card-eyebrow"><span>Bahia Mar · 03</span><span>On Site</span></div>
@@ -483,7 +517,7 @@
           </div>
         </article>
 
-        <article class="activity-card" data-category="on-site" data-kids="false">
+        <article class="activity-card" data-category="on-site" data-kids="false" data-priority="15" id="yoga">
           <div class="card-photo"><img src="images/bahia-mar-yoga.jpg" alt="Yoga session at Bahia Mar" loading="lazy"></div>
           <div class="card-body">
             <div class="card-eyebrow"><span>Bahia Mar · 04</span><span>On Site</span></div>
@@ -507,7 +541,7 @@
           </div>
         </article>
 
-        <article class="activity-card" data-category="islands" data-kids="true">
+        <article class="activity-card" data-category="islands" data-kids="true" data-priority="1" id="bazaruto-speedboat">
           <div class="card-photo"><img src="images/speedboat-island-trips.jpg" alt="Speedboat beached on a sandbank" loading="lazy"></div>
           <div class="card-body">
             <div class="card-eyebrow"><span>Islands · 05</span><span>Islands</span></div>
@@ -535,7 +569,7 @@
           </div>
         </article>
 
-        <article class="activity-card" data-category="islands" data-kids="true">
+        <article class="activity-card" data-category="islands" data-kids="true" data-priority="10" id="dhow-trip">
           <div class="card-photo"><img src="images/dhow-island-trips.jpg" alt="Traditional dhow with guests boarding" loading="lazy"></div>
           <div class="card-body">
             <div class="card-eyebrow"><span>Islands · 06</span><span>Islands</span></div>
@@ -563,7 +597,7 @@
           </div>
         </article>
 
-        <article class="activity-card" data-category="islands" data-kids="false">
+        <article class="activity-card" data-category="islands" data-kids="false" data-priority="17" id="helicopter-flights">
           <div class="card-photo"><img src="images/helicopter-flights.jpg" alt="Helicopter flying over turquoise water" loading="lazy"></div>
           <div class="card-body">
             <div class="card-eyebrow"><span>Islands · 07</span><span>Islands</span></div>
@@ -586,7 +620,7 @@
           </div>
         </article>
 
-        <article class="activity-card" data-category="ocean" data-kids="false">
+        <article class="activity-card" data-category="ocean" data-kids="false" data-priority="19" id="deep-sea-fishing">
           <div class="card-photo"><img src="images/deep-sea-fishing.jpg" alt="Marlin jumping while being reeled in" loading="lazy"></div>
           <div class="card-body">
             <div class="card-eyebrow"><span>Ocean · 08</span><span>Ocean</span></div>
@@ -611,7 +645,7 @@
           </div>
         </article>
 
-        <article class="activity-card" data-category="ocean" data-kids="false">
+        <article class="activity-card" data-category="ocean" data-kids="false" data-priority="18" id="scuba-diving">
           <div class="card-photo"><img src="images/scuba-diving.jpg" alt="Scuba diver next to a large fish at Two Mile Reef" loading="lazy"></div>
           <div class="card-body">
             <div class="card-eyebrow"><span>Ocean · 09</span><span>Ocean</span></div>
@@ -634,7 +668,7 @@
           </div>
         </article>
 
-        <article class="activity-card" data-category="ocean" data-kids="false">
+        <article class="activity-card" data-category="ocean" data-kids="false" id="whale-watching">
           <div class="card-photo"><img src="images/whale-watching.jpg" alt="Guests watching a whale breach from a boat" loading="lazy"></div>
           <div class="card-body">
             <div class="card-eyebrow"><span>Ocean · 10</span><span>Ocean</span></div>
@@ -658,7 +692,7 @@
           </div>
         </article>
 
-        <article class="activity-card" data-category="ocean" data-kids="true">
+        <article class="activity-card" data-category="ocean" data-kids="true" data-priority="2" id="seahorse-safari">
           <div class="card-photo"><img src="images/seahorse-safari.jpg" alt="A seahorse in seagrass" loading="lazy"></div>
           <div class="card-body">
             <div class="card-eyebrow"><span>Ocean · 11</span><span>Ocean</span></div>
@@ -681,7 +715,7 @@
           </div>
         </article>
 
-        <article class="activity-card" data-category="land" data-kids="false">
+        <article class="activity-card" data-category="land" data-kids="false" data-priority="12" id="padel">
           <div class="card-photo"><img src="images/padel-mila-magic.jpg" alt="Aerial view of the padel court at Mila Magic" loading="lazy"></div>
           <div class="card-body">
             <div class="card-eyebrow"><span>Land · 12</span><span>Land</span></div>
@@ -707,7 +741,7 @@
           </div>
         </article>
 
-        <article class="activity-card" data-category="ocean" data-kids="false">
+        <article class="activity-card" data-category="ocean" data-kids="false" data-priority="16" id="kitesurfing">
           <div class="card-photo"><img src="images/kitesurfing.jpg" alt="Two kitesurfers on the bay" loading="lazy"></div>
           <div class="card-body">
             <div class="card-eyebrow"><span>Ocean · 13</span><span>Ocean</span></div>
@@ -758,7 +792,7 @@
           </div>
         </article>
 
-        <article class="activity-card" data-category="land" data-kids="false">
+        <article class="activity-card" data-category="land" data-kids="false" data-priority="3" id="horse-riding">
           <div class="card-photo"><img src="images/horse-riding.jpg" alt="Two riders on horseback on the beach" loading="lazy"></div>
           <div class="card-body">
             <div class="card-eyebrow"><span>Land · 14</span><span>Land</span></div>
@@ -780,7 +814,7 @@
           </div>
         </article>
 
-        <article class="activity-card" data-category="land" data-kids="true">
+        <article class="activity-card" data-category="land" data-kids="true" data-priority="6" id="canoeing-guvuro">
           <div class="card-photo"><img src="images/canoeing-guvuro.jpg" alt="View from a canoe on the Guvuro river" loading="lazy"></div>
           <div class="card-body">
             <div class="card-eyebrow"><span>Land · 15</span><span>Land</span></div>
@@ -802,7 +836,7 @@
           </div>
         </article>
 
-        <article class="activity-card" data-category="land" data-kids="false">
+        <article class="activity-card" data-category="land" data-kids="false" data-priority="8" id="red-dunes-sunset">
           <div class="card-photo"><img src="images/sunset-red-dunes.jpg" alt="View over the red dunes toward the sea" loading="lazy"></div>
           <div class="card-body">
             <div class="card-eyebrow"><span>Land · 16</span><span>Land</span></div>
@@ -824,7 +858,7 @@
           </div>
         </article>
 
-        <article class="activity-card" data-category="land" data-kids="false">
+        <article class="activity-card" data-category="land" data-kids="false" data-priority="9" id="birdwatching">
           <div class="card-photo"><img src="images/birdwatching.jpg" alt="A bird perched in a tree near the lakes" loading="lazy"></div>
           <div class="card-body">
             <div class="card-eyebrow"><span>Land · 17</span><span>Land</span></div>
@@ -846,7 +880,7 @@
           </div>
         </article>
 
-        <article class="activity-card" data-category="land" data-kids="false">
+        <article class="activity-card" data-category="land" data-kids="false" data-priority="11" id="quad-biking">
           <div class="card-photo"><img src="images/quad-biking.jpg" alt="Quad bikes parked near a lake" loading="lazy"></div>
           <div class="card-body">
             <div class="card-eyebrow"><span>Land · 18</span><span>Land</span></div>
@@ -868,7 +902,7 @@
           </div>
         </article>
 
-        <article class="activity-card" data-category="land" data-kids="true">
+        <article class="activity-card" data-category="land" data-kids="true" data-priority="20" id="joy-play-park">
           <div class="card-photo"><img src="images/joy-play-park.jpg" alt="Entrance to Joy Play Park" loading="lazy"></div>
           <div class="card-body">
             <div class="card-eyebrow"><span>Land · 19</span><span>Land</span></div>
@@ -892,7 +926,7 @@
           </div>
         </article>
 
-        <article class="activity-card" data-category="culture" data-kids="false">
+        <article class="activity-card" data-category="culture" data-kids="false" data-priority="4" id="tuktuk-tour">
           <div class="card-photo"><img src="images/tuk-tuk-tour.jpg" alt="Guests in a tuk tuk in town" loading="lazy"></div>
           <div class="card-body">
             <div class="card-eyebrow"><span>Culture · 20</span><span>Culture</span></div>
@@ -914,7 +948,7 @@
           </div>
         </article>
 
-        <article class="activity-card" data-category="culture" data-kids="false">
+        <article class="activity-card" data-category="culture" data-kids="false" data-priority="5" id="weaving-lesson">
           <div class="card-photo"><img src="images/weaving-lesson.jpg" alt="Sylvester weaving at the Silvestre Gallery" loading="lazy"></div>
           <div class="card-body">
             <div class="card-eyebrow"><span>Culture · 21</span><span>Culture</span></div>
@@ -1148,6 +1182,63 @@
     kidsToggleLabel.classList.toggle('active', kidsCheckbox.checked);
     applyFilters();
   });
+
+  var plannerNights = document.getElementById('plannerNights');
+  var plannerKids = document.getElementById('plannerKids');
+  var plannerResults = document.getElementById('plannerResults');
+  var rankedCards = Array.prototype.slice.call(document.querySelectorAll('.activity-card[data-priority]'))
+    .sort(function(a, b){
+      return parseInt(a.getAttribute('data-priority'), 10) - parseInt(b.getAttribute('data-priority'), 10);
+    });
+
+  function showCard(card){
+    activeCategory = 'all';
+    chips.forEach(function(c){ c.classList.toggle('active', c.getAttribute('data-filter') === 'all'); });
+    kidsCheckbox.checked = false;
+    kidsToggleLabel.classList.remove('active');
+    applyFilters();
+  }
+
+  function renderPlanner(){
+    var nights = parseInt(plannerNights.value, 10);
+    if (!nights || nights < 1) nights = 1;
+
+    var pool = rankedCards.filter(function(card){
+      return !plannerKids.checked || card.getAttribute('data-kids') === 'true';
+    });
+
+    var speedboatIncluded = pool.some(function(card){ return card.id === 'bazaruto-speedboat'; });
+    if (speedboatIncluded) {
+      pool = pool.filter(function(card){ return card.id !== 'dhow-trip'; });
+    }
+
+    var picks = pool.slice(0, Math.min(nights, pool.length));
+
+    plannerResults.innerHTML = '';
+    if (picks.length === 0) {
+      var empty = document.createElement('li');
+      empty.className = 'planner-empty';
+      empty.textContent = 'No matching activities — try adjusting the filters above.';
+      plannerResults.appendChild(empty);
+      return;
+    }
+    picks.forEach(function(card){
+      var li = document.createElement('li');
+      var a = document.createElement('a');
+      a.href = '#' + card.id;
+      a.textContent = card.querySelector('h3').textContent;
+      a.addEventListener('click', function(){ showCard(card); });
+      li.appendChild(a);
+      plannerResults.appendChild(li);
+    });
+  }
+
+  plannerNights.addEventListener('input', renderPlanner);
+  plannerKids.addEventListener('change', function(){
+    document.getElementById('plannerKidsToggle').classList.toggle('active', plannerKids.checked);
+    renderPlanner();
+  });
+  renderPlanner();
 })();
 </script>
 

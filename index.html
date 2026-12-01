@@ -69,6 +69,14 @@
   header.site .wrap{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;}
   header.site .brand{font-family:'Cormorant',serif;font-weight:600;letter-spacing:.14em;font-size:19px;}
   header.site .place{color:var(--muted);letter-spacing:.12em;font-size:11px;text-transform:uppercase;}
+  header.site .head-right{display:flex;align-items:center;gap:14px;}
+  .lang-toggle{display:flex;gap:4px;}
+  .lang-toggle button{
+    border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fbf6ea;
+    padding:4px 11px;border-radius:999px;font-size:11px;font-weight:600;letter-spacing:.06em;
+    cursor:pointer;font-family:inherit;transition:background .18s ease,color .18s ease;
+  }
+  .lang-toggle button.active{background:var(--gold-bright);border-color:var(--gold-bright);color:#fff;}
 
   .hero{
     position:relative;
@@ -352,21 +360,27 @@
     <header class="site">
       <div class="wrap">
         <span class="brand">BAHIA MAR CLUB</span>
-        <span class="place">VILANCULOS · MOZAMBIQUE</span>
+        <div class="head-right">
+          <span class="place" data-i18n="header.place">VILANCULOS · MOZAMBIQUE</span>
+          <div class="lang-toggle" id="langToggle">
+            <button class="active" data-lang="en">EN</button>
+            <button data-lang="pt">PT</button>
+          </div>
+        </div>
       </div>
     </header>
     <div class="wrap">
-      <h1>Activities in Vilanculos and the Bazaruto Archipelago</h1>
-      <p class="lead">Vilankulo and the Bazaruto Archipelago are world-famous for many beach holiday activities. Most are centred around the Indian Ocean which laps our shores with island trips, game fishing, scuba diving, kite-boarding and whale watching to name but a few.</p>
+      <h1 data-i18n="hero.title">Activities in Vilanculos and the Bazaruto Archipelago</h1>
+      <p class="lead" data-i18n="hero.lead">Vilankulo and the Bazaruto Archipelago are world-famous for many beach holiday activities. Most are centred around the Indian Ocean which laps our shores with island trips, game fishing, scuba diving, kite-boarding and whale watching to name but a few.</p>
 
-      <div class="how-to-book">
+      <div class="how-to-book" data-i18n-html="hero.howtobook">
         <strong>How to book:</strong> activities are booked directly with the operator, or with the help of our reception once you're here. Some activities require a minimum number of participants.
       </div>
 
       <div class="info-strip">
-        <div><div class="label">Season</div><div class="value">Activities run year-round</div></div>
-        <div><div class="label">Currency</div><div class="value">Metical (MZN) · USD widely quoted</div></div>
-        <div><div class="label">Park fees</div><div class="value">Some island trips charge a park entry fee separately — confirm when booking</div></div>
+        <div><div class="label" data-i18n="hero.season.label">Season</div><div class="value" data-i18n="hero.season.value">Activities run year-round</div></div>
+        <div><div class="label" data-i18n="hero.currency.label">Currency</div><div class="value" data-i18n="hero.currency.value">Metical (MZN) · USD widely quoted</div></div>
+        <div><div class="label" data-i18n="hero.parkfees.label">Park fees</div><div class="value" data-i18n="hero.parkfees.value">Some island trips charge a park entry fee separately — confirm when booking</div></div>
       </div>
     </div>
   </section>
@@ -375,67 +389,67 @@
     <div class="wrap">
       <div class="context-grid">
         <div>
-          <h3>Trips to the islands</h3>
-          <p>There are several trips to the islands and other interesting spots. These trips can be done by traditional dhow to the closest areas like Magaruque island, Shell island and the South point of Benguerra; or by speedboat to the North point of Benguerra, Bazaruto island, Paradise island and Bangue island. We can advise you and offer you the best recommendations.</p>
+          <h3 data-i18n="context.islands.title">Trips to the islands</h3>
+          <p data-i18n="context.islands.text">There are several trips to the islands and other interesting spots. These trips can be done by traditional dhow to the closest areas like Magaruque island, Shell island and the South point of Benguerra; or by speedboat to the North point of Benguerra, Bazaruto island, Paradise island and Bangue island. We can advise you and offer you the best recommendations.</p>
         </div>
         <div>
-          <h3>A protected archipelago</h3>
-          <p>The islands and surrounding waters make up the Bazaruto Archipelago National Park, a protected marine reserve. A park entry fee applies to every visit. Some operators include it in their rate and others charge it separately on the day, so please confirm what is included when you book.</p>
+          <h3 data-i18n="context.park.title">A protected archipelago</h3>
+          <p data-i18n="context.park.text">The islands and surrounding waters make up the Bazaruto Archipelago National Park, a protected marine reserve. A park entry fee applies to every visit. Some operators include it in their rate and others charge it separately on the day, so please confirm what is included when you book.</p>
         </div>
       </div>
       <div class="drone-note">
-        <h3>Drones are not permitted</h3>
-        <p>Flying a drone inside Bazaruto Archipelago National Park is prohibited without formal written authorisation from the Department of Defence and the Civil Aviation Authority of Mozambique, validated by the Park Administration. Unauthorised drones are confiscated and returned only after payment of a substantial fine. Please leave your drone at the hotel unless you hold current permits. For the national rules, see <a href="https://www.drone-laws.com" target="_blank" rel="noopener">drone-laws.com</a>.</p>
+        <h3 data-i18n="context.drone.title">Drones are not permitted</h3>
+        <p data-i18n-html="context.drone.text">Flying a drone inside Bazaruto Archipelago National Park is prohibited without formal written authorisation from the Department of Defence and the Civil Aviation Authority of Mozambique, validated by the Park Administration. Unauthorised drones are confiscated and returned only after payment of a substantial fine. Please leave your drone at the hotel unless you hold current permits. For the national rules, see <a href="https://www.drone-laws.com" target="_blank" rel="noopener">drone-laws.com</a>.</p>
       </div>
       <div class="drone-note">
-        <h3>Malaria precautions</h3>
-        <p>Mozambique carries a malaria risk all year round, including Vilanculos and the islands. Please consult your doctor or a travel clinic about antimalarial medication well before you travel, and bring mosquito repellent and long, light clothing to wear in the evenings. All beds at Bahia Mar are fitted with mosquito nets.</p>
+        <h3 data-i18n="context.malaria.title">Malaria precautions</h3>
+        <p data-i18n="context.malaria.text">Mozambique carries a malaria risk all year round, including Vilanculos and the islands. Please consult your doctor or a travel clinic about antimalarial medication well before you travel, and bring mosquito repellent and long, light clothing to wear in the evenings. All beds at Bahia Mar are fitted with mosquito nets.</p>
       </div>
     </div>
   </section>
 
   <section class="orientation">
     <div class="wrap">
-      <h2>Where everything is</h2>
-      <p class="muted">Click a pin for details. Switch the map style below.</p>
+      <h2 data-i18n="map.title">Where everything is</h2>
+      <p class="muted" data-i18n="map.intro">Click a pin for details. Switch the map style below.</p>
       <div class="map-style-switch" id="mapStyleSwitch">
-        <button class="active" data-style="liberty">Streets</button>
-        <button data-style="bright">Bright</button>
-        <button data-style="positron">Minimal</button>
+        <button class="active" data-style="liberty" data-i18n="map.style.streets">Streets</button>
+        <button data-style="bright" data-i18n="map.style.bright">Bright</button>
+        <button data-style="positron" data-i18n="map.style.minimal">Minimal</button>
       </div>
       <div class="site-map" id="siteMap"></div>
-      <p class="map-caption">Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors, tiles via <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>.</p>
+      <p class="map-caption" data-i18n-html="map.caption">Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors, tiles via <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>.</p>
     </div>
   </section>
 
   <section class="rates">
     <div class="wrap">
-      <h2>Rates at a glance</h2>
-      <p class="muted">Indicative only — confirm with the operator before booking.</p>
+      <h2 data-i18n="rates.title">Rates at a glance</h2>
+      <p class="muted" data-i18n="rates.intro">Indicative only — confirm with the operator before booking.</p>
       <table class="rates-table">
-        <thead><tr><th>Activity</th><th>Rate</th><th>Operator</th></tr></thead>
+        <thead><tr><th data-i18n="rates.th.activity">Activity</th><th data-i18n="rates.th.rate">Rate</th><th data-i18n="rates.th.operator">Operator</th></tr></thead>
         <tbody>
-          <tr><td>Bonguile Preschool</td><td class="rate">No charge</td><td>Arranged by reception</td></tr>
-          <tr><td>Bahia Mar Spa</td><td class="rate">On request</td><td>Bahia Mar — on site</td></tr>
-          <tr><td>Bahia Mar Gym</td><td class="rate">On request</td><td>Bahia Mar — on site</td></tr>
-          <tr><td>Bahia Mar Yoga</td><td class="rate">On request</td><td>Bahia Mar — on site</td></tr>
-          <tr><td>Speedboat island day trips</td><td class="rate">from $130</td><td>Wild Africa Mozambique</td></tr>
-          <tr><td>Dhow island day trips</td><td class="rate">from $100</td><td>Sailaway Dhow Safaris</td></tr>
-          <tr><td>Helicopter flights over the archipelago</td><td class="rate">On request</td><td>Wildlife Helicopters Mozambique</td></tr>
-          <tr><td>Deep sea and game fishing</td><td class="rate">On request</td><td>FishBazaruto · Big Blue Vilankulo</td></tr>
-          <tr><td>Scuba diving</td><td class="rate">On request</td><td>Odyssea Dive · The Bulldog Divers</td></tr>
-          <tr><td>Whale watching</td><td class="rate">$150 per person</td><td>Wild Africa Mozambique</td></tr>
-          <tr><td>Seahorse safari</td><td class="rate">On request</td><td>APARCO — local fisheries committee</td></tr>
-          <tr><td>Padel at Mila Magic</td><td class="rate">from 800 MTn (about $13)</td><td>Mila Magic</td></tr>
-          <tr><td>Kitesurfing courses</td><td class="rate">from $110 pp</td><td>Wild Africa Mozambique, with the Kitesurf Centre</td></tr>
-          <tr><td>Horse riding on the beach</td><td class="rate">On request</td><td>Mozambique Horse Safari</td></tr>
-          <tr><td>Canoeing on the Guvuro river</td><td class="rate">On request</td><td>Mozambique Horse Safari</td></tr>
-          <tr><td>Sunset tour at the Red Dunes</td><td class="rate">$40 pp</td><td>Crispen</td></tr>
-          <tr><td>Birdwatching tours</td><td class="rate">$25 per person</td><td>Crispen</td></tr>
-          <tr><td>Quad biking and dune trips</td><td class="rate">On request</td><td>Arranged by reception</td></tr>
-          <tr><td>Joy Play Park</td><td class="rate">On request</td><td>Joy</td></tr>
-          <tr><td>Tuk tuk cultural tour</td><td class="rate">$25 pp · $50 with lunch</td><td>Faquiri and Raul Tours</td></tr>
-          <tr><td>Traditional weaving lesson</td><td class="rate">$15 pp</td><td>Sylvester, Silvestre Gallery</td></tr>
+          <tr><td data-i18n="card.bonguile-preschool.title">Bonguile Preschool</td><td class="rate" data-i18n="common.noCharge">No charge</td><td data-i18n="common.arrangedByReception">Arranged by reception</td></tr>
+          <tr><td data-i18n="card.spa.title">Bahia Mar Spa</td><td class="rate" data-i18n="common.onRequest">On request</td><td data-i18n="common.bahiaMarOnSite">Bahia Mar — on site</td></tr>
+          <tr><td data-i18n="card.gym.title">Bahia Mar Gym</td><td class="rate" data-i18n="common.onRequest">On request</td><td data-i18n="common.bahiaMarOnSite">Bahia Mar — on site</td></tr>
+          <tr><td data-i18n="card.yoga.title">Bahia Mar Yoga</td><td class="rate" data-i18n="common.onRequest">On request</td><td data-i18n="common.bahiaMarOnSite">Bahia Mar — on site</td></tr>
+          <tr><td data-i18n="card.bazaruto-speedboat.title">Speedboat island day trips</td><td class="rate" data-i18n="rates.bazaruto-speedboat.rate">from $130</td><td>Wild Africa Mozambique</td></tr>
+          <tr><td data-i18n="card.dhow-trip.title">Dhow island day trips</td><td class="rate" data-i18n="rates.dhow-trip.rate">from $100</td><td>Sailaway Dhow Safaris</td></tr>
+          <tr><td data-i18n="card.helicopter-flights.title">Helicopter flights over the archipelago</td><td class="rate" data-i18n="common.onRequest">On request</td><td>Wildlife Helicopters Mozambique</td></tr>
+          <tr><td data-i18n="card.deep-sea-fishing.title">Deep sea and game fishing</td><td class="rate" data-i18n="common.onRequest">On request</td><td>FishBazaruto · Big Blue Vilankulo</td></tr>
+          <tr><td data-i18n="card.scuba-diving.title">Scuba diving</td><td class="rate" data-i18n="common.onRequest">On request</td><td>Odyssea Dive · The Bulldog Divers</td></tr>
+          <tr><td data-i18n="card.whale-watching.title">Whale watching</td><td class="rate" data-i18n="rates.whale-watching.rate">$150 per person</td><td>Wild Africa Mozambique</td></tr>
+          <tr><td data-i18n="card.seahorse-safari.title">Seahorse safari</td><td class="rate" data-i18n="common.onRequest">On request</td><td data-i18n="rates.seahorse-safari.operator">APARCO — local fisheries committee</td></tr>
+          <tr><td data-i18n="card.padel.title">Padel at Mila Magic</td><td class="rate" data-i18n="rates.padel.rate">from 800 MTn (about $13)</td><td>Mila Magic</td></tr>
+          <tr><td data-i18n="card.kitesurfing.title">Kitesurfing courses</td><td class="rate" data-i18n="rates.kitesurfing.rate">from $110 pp</td><td data-i18n="rates.kitesurfing.operator">Wild Africa Mozambique, with the Kitesurf Centre</td></tr>
+          <tr><td data-i18n="card.horse-riding.title">Horse riding on the beach</td><td class="rate" data-i18n="common.onRequest">On request</td><td>Mozambique Horse Safari</td></tr>
+          <tr><td data-i18n="card.canoeing-guvuro.title">Canoeing on the Guvuro river</td><td class="rate" data-i18n="common.onRequest">On request</td><td>Mozambique Horse Safari</td></tr>
+          <tr><td data-i18n="card.red-dunes-sunset.title">Sunset tour at the Red Dunes</td><td class="rate">$40 pp</td><td>Crispen</td></tr>
+          <tr><td data-i18n="card.birdwatching.title">Birdwatching tours</td><td class="rate" data-i18n="rates.birdwatching.rate">$25 per person</td><td>Crispen</td></tr>
+          <tr><td data-i18n="card.quad-biking.title">Quad biking and dune trips</td><td class="rate" data-i18n="common.onRequest">On request</td><td data-i18n="common.arrangedByReception">Arranged by reception</td></tr>
+          <tr><td data-i18n="card.joy-play-park.title">Joy Play Park</td><td class="rate" data-i18n="common.onRequest">On request</td><td>Joy</td></tr>
+          <tr><td data-i18n="card.tuktuk-tour.title">Tuk tuk cultural tour</td><td class="rate" data-i18n="rates.tuktuk-tour.rate">$25 pp · $50 with lunch</td><td>Faquiri and Raul Tours</td></tr>
+          <tr><td data-i18n="card.weaving-lesson.title">Traditional weaving lesson</td><td class="rate" data-i18n="rates.weaving-lesson.rate">$15 pp</td><td>Sylvester, Silvestre Gallery</td></tr>
         </tbody>
       </table>
     </div>
@@ -443,14 +457,14 @@
 
   <section class="activities">
     <div class="wrap">
-      <h2>The activities</h2>
+      <h2 data-i18n="activities.title">The activities</h2>
 
       <div class="trip-planner">
-        <h3>Plan your stay</h3>
-        <p class="muted">Tell us how many nights you're here and we'll suggest what to book, most popular first.</p>
+        <h3 data-i18n="planner.title">Plan your stay</h3>
+        <p class="muted" data-i18n="planner.intro">Tell us how many nights you're here and we'll suggest what to book, most popular first.</p>
         <div class="planner-controls">
           <label class="nights-slider">
-            Nights: <span id="plannerNightsValue">3</span>
+            <span data-i18n="planner.nights">Nights:</span> <span id="plannerNightsValue">3</span>
             <input type="range" id="plannerNights" min="1" max="20" value="3">
           </label>
         </div>
@@ -461,27 +475,27 @@
         <div class="chips" id="categoryChips">
           <button class="chip active" data-filter="all">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z"/></svg>
-            All
+            <span data-i18n="chip.all">All</span>
           </button>
           <button class="chip" data-filter="on-site">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955a1.125 1.125 0 011.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75"/></svg>
-            On Site
+            <span data-i18n="chip.onsite">On Site</span>
           </button>
           <button class="chip" data-filter="islands">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 6.75V15m6-6v8.25m.503 3.498l4.875-2.437c.381-.19.622-.58.622-1.006V4.82c0-.836-.88-1.38-1.628-1.006l-3.869 1.934c-.317.159-.69.159-1.006 0L9.503 3.252a1.125 1.125 0 00-1.006 0L3.622 5.689C3.24 5.88 3 6.27 3 6.695V19.18c0 .836.88 1.38 1.628 1.006l3.869-1.934c.317-.159.69-.159 1.006 0l4.994 2.497c.317.158.69.158 1.006 0z"/></svg>
-            Islands
+            <span data-i18n="chip.islands">Islands</span>
           </button>
           <button class="chip" data-filter="ocean">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15c1.5-1.5 3-1.5 4.5 0s3 1.5 4.5 0 3-1.5 4.5 0 3 1.5 4.5 0M2.25 19c1.5-1.5 3-1.5 4.5 0s3 1.5 4.5 0 3-1.5 4.5 0 3 1.5 4.5 0"/></svg>
-            Ocean
+            <span data-i18n="chip.ocean">Ocean</span>
           </button>
           <button class="chip" data-filter="land">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 20.25h19.5M3 20.25l6-10.5 4 6 2.5-3.5 5.5 8"/></svg>
-            Land
+            <span data-i18n="chip.land">Land</span>
           </button>
           <button class="chip" data-filter="culture">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6M3 9v10.5A1.5 1.5 0 004.5 21h15a1.5 1.5 0 001.5-1.5V9M3 9h18"/></svg>
-            Culture
+            <span data-i18n="chip.culture">Culture</span>
           </button>
         </div>
       </div>
@@ -491,22 +505,22 @@
         <article class="activity-card" data-category="on-site" data-priority="9" id="bonguile-preschool">
           <div class="card-photo"><img src="images/bonguile-preschool.jpg" alt="Children at Bonguile Preschool" loading="lazy"></div>
           <div class="card-body">
-            <div class="card-eyebrow"><span>Bahia Mar · 01</span><span>On Site</span></div>
-            <h3>Bonguile Preschool</h3>
-            <div class="tags"><span class="tag">Free</span><span class="tag">Morning</span></div>
-            <p class="teaser">Visit the preschool Bahia Mar funds with ParCo — over 60 children a year get early education, meals and learning resources.</p>
+            <div class="card-eyebrow"><span>Bahia Mar · 01</span><span data-i18n="chip.onsite">On Site</span></div>
+            <h3 data-i18n="card.bonguile-preschool.title">Bonguile Preschool</h3>
+            <div class="tags"><span class="tag" data-i18n="common.free">Free</span><span class="tag" data-i18n="common.morning">Morning</span></div>
+            <p class="teaser" data-i18n="card.bonguile-preschool.teaser">Visit the preschool Bahia Mar funds with ParCo — over 60 children a year get early education, meals and learning resources.</p>
             <dl class="facts">
-              <div><dt>Duration</dt><dd>A morning</dd></div>
-              <div><dt>Price</dt><dd>No charge</dd></div>
-              <div><dt>Operator</dt><dd>Arranged by reception</dd></div>
-              <div><dt>Website</dt><dd><a href="https://bahiamarclub.com/bonguili" target="_blank" rel="noopener">bahiamarclub.com/bonguili</a></dd></div>
+              <div><dt data-i18n="fact.duration">Duration</dt><dd data-i18n="card.bonguile-preschool.duration">A morning</dd></div>
+              <div><dt data-i18n="fact.price">Price</dt><dd data-i18n="common.noCharge">No charge</dd></div>
+              <div><dt data-i18n="fact.operator">Operator</dt><dd data-i18n="common.arrangedByReception">Arranged by reception</dd></div>
+              <div><dt data-i18n="fact.website">Website</dt><dd><a href="https://bahiamarclub.com/bonguili" target="_blank" rel="noopener">bahiamarclub.com/bonguili</a></dd></div>
             </dl>
             <details>
-              <summary>Details</summary>
+              <summary data-i18n="common.details">Details</summary>
               <div class="more">
-                <p>Bahia Mar proudly partners with ParCo, a local NGO focused on community development. With generous support from our guests, we fund the Bonguile Preschool, providing over 60 children each year with quality early education, nutritious meals, and essential learning resources. In a region where many children stay home until age six, this program gives them a vital head start — building skills in Portuguese, socialization, early math, and literacy. Thanks to ongoing guest contributions, our teachers receive consistent pay, and the school remains a safe, welcoming place, even when local families face financial hardship. Visitors often enjoy stopping by the preschool to connect with the children through games and shared joy.</p>
+                <p data-i18n="card.bonguile-preschool.details">Bahia Mar proudly partners with ParCo, a local NGO focused on community development. With generous support from our guests, we fund the Bonguile Preschool, providing over 60 children each year with quality early education, nutritious meals, and essential learning resources. In a region where many children stay home until age six, this program gives them a vital head start — building skills in Portuguese, socialization, early math, and literacy. Thanks to ongoing guest contributions, our teachers receive consistent pay, and the school remains a safe, welcoming place, even when local families face financial hardship. Visitors often enjoy stopping by the preschool to connect with the children through games and shared joy.</p>
               </div>
-              <p class="good-to-know"><strong>Good to know:</strong> Want to visit the school? Just ask at reception — it's free and unforgettable.</p>
+              <p class="good-to-know" data-i18n-html="card.bonguile-preschool.good"><strong>Good to know:</strong> Want to visit the school? Just ask at reception — it's free and unforgettable.</p>
             </details>
           </div>
         </article>
@@ -514,23 +528,23 @@
         <article class="activity-card" data-category="on-site" data-priority="14" id="spa">
           <div class="card-photo"><img src="images/bahia-mar-spa.jpg" alt="Massage treatment at the Bahia Mar Spa" loading="lazy"></div>
           <div class="card-body">
-            <div class="card-eyebrow"><span>Bahia Mar · 02</span><span>On Site</span></div>
-            <h3>Bahia Mar Spa</h3>
-            <div class="tags"><span class="tag">Any weather</span></div>
-            <p class="teaser">Massages, facials, body therapies and signature spa rituals, in a peaceful oceanfront setting on site.</p>
+            <div class="card-eyebrow"><span>Bahia Mar · 02</span><span data-i18n="chip.onsite">On Site</span></div>
+            <h3 data-i18n="card.spa.title">Bahia Mar Spa</h3>
+            <div class="tags"><span class="tag" data-i18n="common.anyWeather">Any weather</span></div>
+            <p class="teaser" data-i18n="card.spa.teaser">Massages, facials, body therapies and signature spa rituals, in a peaceful oceanfront setting on site.</p>
             <dl class="facts">
-              <div><dt>Duration</dt><dd>By appointment</dd></div>
-              <div><dt>Price</dt><dd>On request</dd></div>
-              <div><dt>Operator</dt><dd>Bahia Mar — on site</dd></div>
-              <div><dt>Contact</dt><dd>Reception +258 842 754 389</dd></div>
-              <div><dt>Website</dt><dd><a href="https://bahiamarclub.com/wellness" target="_blank" rel="noopener">bahiamarclub.com/wellness</a></dd></div>
+              <div><dt data-i18n="fact.duration">Duration</dt><dd data-i18n="card.spa.duration">By appointment</dd></div>
+              <div><dt data-i18n="fact.price">Price</dt><dd data-i18n="common.onRequest">On request</dd></div>
+              <div><dt data-i18n="fact.operator">Operator</dt><dd data-i18n="common.bahiaMarOnSite">Bahia Mar — on site</dd></div>
+              <div><dt data-i18n="fact.contact">Contact</dt><dd data-i18n="common.receptionPhone">Reception +258 842 754 389</dd></div>
+              <div><dt data-i18n="fact.website">Website</dt><dd><a href="https://bahiamarclub.com/wellness" target="_blank" rel="noopener">bahiamarclub.com/wellness</a></dd></div>
             </dl>
             <details>
-              <summary>Details</summary>
+              <summary data-i18n="common.details">Details</summary>
               <div class="more">
-                <p>Step into the Bahia Mar Spa, where tranquility and care come together in a peaceful oceanfront setting. Our treatments are rooted in a holistic philosophy, combining natural ingredients, skilled therapists, and calming surroundings to help you relax deeply and reconnect with yourself. Choose from a selection of massages, facials, body therapies, or indulge in one of our signature spa rituals as part of your personal wellness journey.</p>
+                <p data-i18n="card.spa.details">Step into the Bahia Mar Spa, where tranquility and care come together in a peaceful oceanfront setting. Our treatments are rooted in a holistic philosophy, combining natural ingredients, skilled therapists, and calming surroundings to help you relax deeply and reconnect with yourself. Choose from a selection of massages, facials, body therapies, or indulge in one of our signature spa rituals as part of your personal wellness journey.</p>
               </div>
-              <p class="good-to-know"><strong>Good to know:</strong> Book your treatment at reception. The full treatment list and prices are on the spa price list.</p>
+              <p class="good-to-know" data-i18n-html="card.spa.good"><strong>Good to know:</strong> Book your treatment at reception. The full treatment list and prices are on the spa price list.</p>
             </details>
           </div>
         </article>
@@ -538,23 +552,23 @@
         <article class="activity-card" data-category="on-site" data-priority="15" id="gym">
           <div class="card-photo"><img src="images/bahia-mar-gym.jpg" alt="Bahia Mar gym facilities" loading="lazy"></div>
           <div class="card-body">
-            <div class="card-eyebrow"><span>Bahia Mar · 03</span><span>On Site</span></div>
-            <h3>Bahia Mar Gym</h3>
-            <div class="tags"><span class="tag">Any weather</span></div>
-            <p class="teaser">A fully equipped, air-conditioned gym on site, with certified personal trainers and fitness retreats.</p>
+            <div class="card-eyebrow"><span>Bahia Mar · 03</span><span data-i18n="chip.onsite">On Site</span></div>
+            <h3 data-i18n="card.gym.title">Bahia Mar Gym</h3>
+            <div class="tags"><span class="tag" data-i18n="common.anyWeather">Any weather</span></div>
+            <p class="teaser" data-i18n="card.gym.teaser">A fully equipped, air-conditioned gym on site, with certified personal trainers and fitness retreats.</p>
             <dl class="facts">
-              <div><dt>Duration</dt><dd>Open daily</dd></div>
-              <div><dt>Price</dt><dd>On request</dd></div>
-              <div><dt>Operator</dt><dd>Bahia Mar — on site</dd></div>
-              <div><dt>Contact</dt><dd>Reception +258 842 754 389</dd></div>
-              <div><dt>Website</dt><dd><a href="https://bahiamarclub.com/gym" target="_blank" rel="noopener">bahiamarclub.com/gym</a></dd></div>
+              <div><dt data-i18n="fact.duration">Duration</dt><dd data-i18n="card.gym.duration">Open daily</dd></div>
+              <div><dt data-i18n="fact.price">Price</dt><dd data-i18n="common.onRequest">On request</dd></div>
+              <div><dt data-i18n="fact.operator">Operator</dt><dd data-i18n="common.bahiaMarOnSite">Bahia Mar — on site</dd></div>
+              <div><dt data-i18n="fact.contact">Contact</dt><dd data-i18n="common.receptionPhone">Reception +258 842 754 389</dd></div>
+              <div><dt data-i18n="fact.website">Website</dt><dd><a href="https://bahiamarclub.com/gym" target="_blank" rel="noopener">bahiamarclub.com/gym</a></dd></div>
             </dl>
             <details>
-              <summary>Details</summary>
+              <summary data-i18n="common.details">Details</summary>
               <div class="more">
-                <p>Our fully equipped gym offers modern machines, free weights, and a calming, air-conditioned space to help you feel your best. Join one of our fitness retreats, train at your own pace, or work with our certified personal trainers to meet your goals. Whether you're maintaining your routine or starting a new one, we're here to support your fitness journey every step of the way.</p>
+                <p data-i18n="card.gym.details">Our fully equipped gym offers modern machines, free weights, and a calming, air-conditioned space to help you feel your best. Join one of our fitness retreats, train at your own pace, or work with our certified personal trainers to meet your goals. Whether you're maintaining your routine or starting a new one, we're here to support your fitness journey every step of the way.</p>
               </div>
-              <p class="good-to-know"><strong>Good to know:</strong> Class schedule and prices are on the gym schedule and price list. Book your spot at reception.</p>
+              <p class="good-to-know" data-i18n-html="card.gym.good"><strong>Good to know:</strong> Class schedule and prices are on the gym schedule and price list. Book your spot at reception.</p>
             </details>
           </div>
         </article>
@@ -562,23 +576,23 @@
         <article class="activity-card" data-category="on-site" data-priority="16" id="yoga">
           <div class="card-photo"><img src="images/bahia-mar-yoga.jpg" alt="Yoga session at Bahia Mar" loading="lazy"></div>
           <div class="card-body">
-            <div class="card-eyebrow"><span>Bahia Mar · 04</span><span>On Site</span></div>
-            <h3>Bahia Mar Yoga</h3>
-            <div class="tags"><span class="tag">Morning</span></div>
-            <p class="teaser">Studio classes at 08:00 — aerial yoga on Mondays and Fridays, Hatha-Vinyasa on Wednesdays. Private sessions too.</p>
+            <div class="card-eyebrow"><span>Bahia Mar · 04</span><span data-i18n="chip.onsite">On Site</span></div>
+            <h3 data-i18n="card.yoga.title">Bahia Mar Yoga</h3>
+            <div class="tags"><span class="tag" data-i18n="common.morning">Morning</span></div>
+            <p class="teaser" data-i18n="card.yoga.teaser">Studio classes at 08:00 — aerial yoga on Mondays and Fridays, Hatha-Vinyasa on Wednesdays. Private sessions too.</p>
             <dl class="facts">
-              <div><dt>Duration</dt><dd>Classes at 08:00</dd></div>
-              <div><dt>Price</dt><dd>On request</dd></div>
-              <div><dt>Operator</dt><dd>Bahia Mar — on site</dd></div>
-              <div><dt>Contact</dt><dd>Reception +258 842 754 389</dd></div>
-              <div><dt>Website</dt><dd><a href="https://bahiamarclub.com/yoga" target="_blank" rel="noopener">bahiamarclub.com/yoga</a></dd></div>
+              <div><dt data-i18n="fact.duration">Duration</dt><dd data-i18n="card.yoga.duration">Classes at 08:00</dd></div>
+              <div><dt data-i18n="fact.price">Price</dt><dd data-i18n="common.onRequest">On request</dd></div>
+              <div><dt data-i18n="fact.operator">Operator</dt><dd data-i18n="common.bahiaMarOnSite">Bahia Mar — on site</dd></div>
+              <div><dt data-i18n="fact.contact">Contact</dt><dd data-i18n="common.receptionPhone">Reception +258 842 754 389</dd></div>
+              <div><dt data-i18n="fact.website">Website</dt><dd><a href="https://bahiamarclub.com/yoga" target="_blank" rel="noopener">bahiamarclub.com/yoga</a></dd></div>
             </dl>
             <details>
-              <summary>Details</summary>
+              <summary data-i18n="common.details">Details</summary>
               <div class="more">
-                <p>At Bahia Mar, yoga is not just a practice, but a pathway to presence. Rooted in ancient wisdom and guided by experienced instructors, our sessions integrate breathwork, mindful movement, and meditation to create a holistic experience of inner stillness and physical vitality. Regular studio classes run at 08:00 — aerial yoga on Mondays and Fridays, Hatha-Vinyasa on Wednesdays.</p>
+                <p data-i18n="card.yoga.details">At Bahia Mar, yoga is not just a practice, but a pathway to presence. Rooted in ancient wisdom and guided by experienced instructors, our sessions integrate breathwork, mindful movement, and meditation to create a holistic experience of inner stillness and physical vitality. Regular studio classes run at 08:00 — aerial yoga on Mondays and Fridays, Hatha-Vinyasa on Wednesdays.</p>
               </div>
-              <p class="good-to-know"><strong>Good to know:</strong> Book your spot at reception.</p>
+              <p class="good-to-know" data-i18n-html="card.yoga.good"><strong>Good to know:</strong> Book your spot at reception.</p>
             </details>
           </div>
         </article>
@@ -586,27 +600,27 @@
         <article class="activity-card" data-category="islands" data-priority="1" id="bazaruto-speedboat">
           <div class="card-photo"><img src="images/speedboat-island-trips.jpg" alt="Speedboat beached on a sandbank" loading="lazy"></div>
           <div class="card-body">
-            <div class="card-eyebrow"><span>Islands · 05</span><span>Islands</span></div>
-            <h3>Speedboat island day trips</h3>
-            <div class="tags"><span class="tag">Full day</span><span class="tag">Book a day ahead</span></div>
-            <p class="teaser">Bazaruto and Two Mile Reef, or Santa Carolina — full days out with Wild Africa Mozambique, snorkelling, park fees and lunch included.</p>
+            <div class="card-eyebrow"><span>Islands · 05</span><span data-i18n="chip.islands">Islands</span></div>
+            <h3 data-i18n="card.bazaruto-speedboat.title">Speedboat island day trips</h3>
+            <div class="tags"><span class="tag" data-i18n="common.fullDay">Full day</span><span class="tag" data-i18n="common.bookDayAhead">Book a day ahead</span></div>
+            <p class="teaser" data-i18n="card.bazaruto-speedboat.teaser">Bazaruto and Two Mile Reef, or Santa Carolina — full days out with Wild Africa Mozambique, snorkelling, park fees and lunch included.</p>
             <dl class="facts">
-              <div><dt>Duration</dt><dd>08:30 – around 15:30</dd></div>
-              <div><dt>Operator</dt><dd>Wild Africa Mozambique</dd></div>
-              <div><dt>Contact</dt><dd>WhatsApp +258 84 449 2263</dd></div>
-              <div><dt>Website</dt><dd><a href="https://wildafricamoz.com" target="_blank" rel="noopener">wildafricamoz.com</a></dd></div>
+              <div><dt data-i18n="fact.duration">Duration</dt><dd>08:30 – around 15:30</dd></div>
+              <div><dt data-i18n="fact.operator">Operator</dt><dd>Wild Africa Mozambique</dd></div>
+              <div><dt data-i18n="fact.contact">Contact</dt><dd>WhatsApp +258 84 449 2263</dd></div>
+              <div><dt data-i18n="fact.website">Website</dt><dd><a href="https://wildafricamoz.com" target="_blank" rel="noopener">wildafricamoz.com</a></dd></div>
             </dl>
             <details>
-              <summary>Details</summary>
+              <summary data-i18n="common.details">Details</summary>
               <div class="more">
                 <table class="mini-rates">
-                  <tr><td>Bazaruto &amp; Two Mile Reef (park fees incl., pp)</td><td>$130</td></tr>
-                  <tr><td>Santa Carolina / Paradise Island (pp)</td><td>$150</td></tr>
-                  <tr><td>Private charter, up to 14</td><td>$795–$890</td></tr>
+                  <tr><td data-i18n="card.bazaruto-speedboat.rate1">Bazaruto &amp; Two Mile Reef (park fees incl., pp)</td><td>$130</td></tr>
+                  <tr><td data-i18n="card.bazaruto-speedboat.rate2">Santa Carolina / Paradise Island (pp)</td><td>$150</td></tr>
+                  <tr><td data-i18n="card.bazaruto-speedboat.rate3">Private charter, up to 14</td><td>$795–$890</td></tr>
                 </table>
-                <p>The trips include national park fees, snorkelling equipment, shade, chairs and table on the beach, soft drinks and a fresh fish lunch cooked on the beach. The Bazaruto day snorkels Two Mile Reef — the 'Aquarium' — which has diverse coral and thousands of tropical fish, from tiny clownfish to large wrasses and parrotfish; look for octopus, lionfish and lobster. It also takes in the climb up the Bazaruto dune, with a slow cruise along Benguerra on the way back in the hope of flamingos. Santa Carolina is the only deserted island in the archipelago, with an abandoned 1950s hotel and reefs you can snorkel straight off the shore. A private charter on Mothassane takes up to 14 people to the island or islands of your choice, with catering from $20 per person.</p>
+                <p data-i18n="card.bazaruto-speedboat.details">The trips include national park fees, snorkelling equipment, shade, chairs and table on the beach, soft drinks and a fresh fish lunch cooked on the beach. The Bazaruto day snorkels Two Mile Reef — the 'Aquarium' — which has diverse coral and thousands of tropical fish, from tiny clownfish to large wrasses and parrotfish; look for octopus, lionfish and lobster. It also takes in the climb up the Bazaruto dune, with a slow cruise along Benguerra on the way back in the hope of flamingos. Santa Carolina is the only deserted island in the archipelago, with an abandoned 1950s hotel and reefs you can snorkel straight off the shore. A private charter on Mothassane takes up to 14 people to the island or islands of your choice, with catering from $20 per person.</p>
               </div>
-              <p class="good-to-know"><strong>Good to know:</strong> Snorkelling is part of both day trips, with equipment provided. Children under 10 get a 50% discount. Departure times move with the tide. Dolphins are often seen on the way out or back.</p>
+              <p class="good-to-know" data-i18n-html="card.bazaruto-speedboat.good"><strong>Good to know:</strong> Snorkelling is part of both day trips, with equipment provided. Children under 10 get a 50% discount. Departure times move with the tide. Dolphins are often seen on the way out or back.</p>
             </details>
           </div>
         </article>
@@ -614,27 +628,27 @@
         <article class="activity-card" data-category="islands" data-priority="5" id="dhow-trip">
           <div class="card-photo"><img src="images/dhow-island-trips.jpg" alt="Traditional dhow with guests boarding" loading="lazy"></div>
           <div class="card-body">
-            <div class="card-eyebrow"><span>Islands · 06</span><span>Islands</span></div>
-            <h3>Dhow island day trips</h3>
-            <div class="tags"><span class="tag">Full day</span><span class="tag">Book a day ahead</span></div>
-            <p class="teaser">Traditional dhow sailing to Magaruque or Bazaruto with Sailaway, who have worked the archipelago since 1997.</p>
+            <div class="card-eyebrow"><span>Islands · 06</span><span data-i18n="chip.islands">Islands</span></div>
+            <h3 data-i18n="card.dhow-trip.title">Dhow island day trips</h3>
+            <div class="tags"><span class="tag" data-i18n="common.fullDay">Full day</span><span class="tag" data-i18n="common.bookDayAhead">Book a day ahead</span></div>
+            <p class="teaser" data-i18n="card.dhow-trip.teaser">Traditional dhow sailing to Magaruque or Bazaruto with Sailaway, who have worked the archipelago since 1997.</p>
             <dl class="facts">
-              <div><dt>Duration</dt><dd>08:00 – 16:15 or 16:45</dd></div>
-              <div><dt>Operator</dt><dd>Sailaway Dhow Safaris</dd></div>
-              <div><dt>Website</dt><dd><a href="https://sailaway.co.za" target="_blank" rel="noopener">sailaway.co.za</a></dd></div>
+              <div><dt data-i18n="fact.duration">Duration</dt><dd>08:00 – 16:15 or 16:45</dd></div>
+              <div><dt data-i18n="fact.operator">Operator</dt><dd>Sailaway Dhow Safaris</dd></div>
+              <div><dt data-i18n="fact.website">Website</dt><dd><a href="https://sailaway.co.za" target="_blank" rel="noopener">sailaway.co.za</a></dd></div>
             </dl>
             <details>
-              <summary>Details</summary>
+              <summary data-i18n="common.details">Details</summary>
               <div class="more">
                 <table class="mini-rates">
-                  <tr><td>Magaruque, min 3 persons (pp, park fees excl.)</td><td>$100</td></tr>
-                  <tr><td>Magaruque, 2 persons (pp)</td><td>$125</td></tr>
-                  <tr><td>Bazaruto, min 4 persons (pp)</td><td>$120</td></tr>
-                  <tr><td>Bazaruto, 2 persons (pp)</td><td>$150</td></tr>
+                  <tr><td data-i18n="card.dhow-trip.rate1">Magaruque, min 3 persons (pp, park fees excl.)</td><td>$100</td></tr>
+                  <tr><td data-i18n="card.dhow-trip.rate2">Magaruque, 2 persons (pp)</td><td>$125</td></tr>
+                  <tr><td data-i18n="card.dhow-trip.rate3">Bazaruto, min 4 persons (pp)</td><td>$120</td></tr>
+                  <tr><td data-i18n="card.dhow-trip.rate4">Bazaruto, 2 persons (pp)</td><td>$150</td></tr>
                 </table>
-                <p>Magaruque is the closest island to Vilankulo, with easy drift snorkelling off the base reef, beaches to explore and dunes to climb on the eastern side. Bazaruto is further out, about two and a half hours' sailing, with spectacular dunes on the south point; snorkelling on this trip is at Two Mile Reef, tides permitting, and there is drifting off the south point of Bazaruto with the current. Both safaris include a seafood lunch on the beach, snacks on route, refreshments and snorkelling equipment, and exclude park entry fees.</p>
+                <p data-i18n="card.dhow-trip.details">Magaruque is the closest island to Vilankulo, with easy drift snorkelling off the base reef, beaches to explore and dunes to climb on the eastern side. Bazaruto is further out, about two and a half hours' sailing, with spectacular dunes on the south point; snorkelling on this trip is at Two Mile Reef, tides permitting, and there is drifting off the south point of Bazaruto with the current. Both safaris include a seafood lunch on the beach, snacks on route, refreshments and snorkelling equipment, and exclude park entry fees.</p>
               </div>
-              <p class="good-to-know"><strong>Good to know:</strong> Two Mile Reef is reached on the Bazaruto trip when the tides of the day allow. Children under 12 are half price. Departure times move with the tide. Sailaway also run sunset safaris and multi-day island trips — see their site.</p>
+              <p class="good-to-know" data-i18n-html="card.dhow-trip.good"><strong>Good to know:</strong> Two Mile Reef is reached on the Bazaruto trip when the tides of the day allow. Children under 12 are half price. Departure times move with the tide. Sailaway also run sunset safaris and multi-day island trips — see their site.</p>
             </details>
           </div>
         </article>
@@ -642,21 +656,21 @@
         <article class="activity-card" data-category="islands" data-priority="18" id="helicopter-flights">
           <div class="card-photo"><img src="images/helicopter-flights.jpg" alt="Helicopter flying over turquoise water" loading="lazy"></div>
           <div class="card-body">
-            <div class="card-eyebrow"><span>Islands · 07</span><span>Islands</span></div>
-            <h3>Helicopter flights over the archipelago</h3>
-            <div class="tags"><span class="tag">By arrangement</span><span class="tag">Book ahead</span></div>
-            <p class="teaser">Scenic flights over the islands and the national park with Wildlife Helicopters Mozambique.</p>
+            <div class="card-eyebrow"><span>Islands · 07</span><span data-i18n="chip.islands">Islands</span></div>
+            <h3 data-i18n="card.helicopter-flights.title">Helicopter flights over the archipelago</h3>
+            <div class="tags"><span class="tag" data-i18n="common.byArrangement">By arrangement</span><span class="tag" data-i18n="common.bookAhead">Book ahead</span></div>
+            <p class="teaser" data-i18n="card.helicopter-flights.teaser">Scenic flights over the islands and the national park with Wildlife Helicopters Mozambique.</p>
             <dl class="facts">
-              <div><dt>Duration</dt><dd>By arrangement</dd></div>
-              <div><dt>Price</dt><dd>On request</dd></div>
-              <div><dt>Operator</dt><dd>Wildlife Helicopters Mozambique</dd></div>
-              <div><dt>Contact</dt><dd>WhatsApp +258 84 486 6926</dd></div>
-              <div><dt>Website</dt><dd><a href="https://wildlifeheli.com" target="_blank" rel="noopener">wildlifeheli.com</a></dd></div>
+              <div><dt data-i18n="fact.duration">Duration</dt><dd data-i18n="common.byArrangement">By arrangement</dd></div>
+              <div><dt data-i18n="fact.price">Price</dt><dd data-i18n="common.onRequest">On request</dd></div>
+              <div><dt data-i18n="fact.operator">Operator</dt><dd>Wildlife Helicopters Mozambique</dd></div>
+              <div><dt data-i18n="fact.contact">Contact</dt><dd>WhatsApp +258 84 486 6926</dd></div>
+              <div><dt data-i18n="fact.website">Website</dt><dd><a href="https://wildlifeheli.com" target="_blank" rel="noopener">wildlifeheli.com</a></dd></div>
             </dl>
             <details>
-              <summary>Details</summary>
+              <summary data-i18n="common.details">Details</summary>
               <div class="more">
-                <p>Wildlife Helicopters Mozambique fly scenic routes around the islands and the Bazaruto Archipelago National Park — the sandbanks, the dunes and the channels seen from the air. Contact them for routes, flight times and rates: WhatsApp +258 84 486 6926 or whmreservations@gmail.com. Reception can also arrange it.</p>
+                <p data-i18n="card.helicopter-flights.details">Wildlife Helicopters Mozambique fly scenic routes around the islands and the Bazaruto Archipelago National Park — the sandbanks, the dunes and the channels seen from the air. Contact them for routes, flight times and rates: WhatsApp +258 84 486 6926 or whmreservations@gmail.com. Reception can also arrange it.</p>
               </div>
             </details>
           </div>
@@ -665,24 +679,24 @@
         <article class="activity-card" data-category="ocean" data-priority="19" id="deep-sea-fishing">
           <div class="card-photo"><img src="images/deep-sea-fishing.jpg" alt="Marlin jumping while being reeled in" loading="lazy"></div>
           <div class="card-body">
-            <div class="card-eyebrow"><span>Ocean · 08</span><span>Ocean</span></div>
-            <h3>Deep sea and game fishing</h3>
-            <div class="tags"><span class="tag">Full day</span><span class="tag">Per boat</span><span class="tag">Book ahead</span></div>
-            <p class="teaser">Marlin, sailfish, tuna, wahoo, dorado and GTs, year-round, on fully rigged sport fishers out of Vilankulos.</p>
+            <div class="card-eyebrow"><span>Ocean · 08</span><span data-i18n="chip.ocean">Ocean</span></div>
+            <h3 data-i18n="card.deep-sea-fishing.title">Deep sea and game fishing</h3>
+            <div class="tags"><span class="tag" data-i18n="common.fullDay">Full day</span><span class="tag" data-i18n="common.perBoat">Per boat</span><span class="tag" data-i18n="common.bookAhead">Book ahead</span></div>
+            <p class="teaser" data-i18n="card.deep-sea-fishing.teaser">Marlin, sailfish, tuna, wahoo, dorado and GTs, year-round, on fully rigged sport fishers out of Vilankulos.</p>
             <dl class="facts">
-              <div><dt>Duration</dt><dd>Full day, up to 10 hours</dd></div>
-              <div><dt>Operator</dt><dd>FishBazaruto · Big Blue Vilankulo</dd></div>
-              <div><dt>Website</dt><dd><a href="https://fishbazaruto.com" target="_blank" rel="noopener">fishbazaruto.com</a> · <a href="https://bigbluevilankulo.com" target="_blank" rel="noopener">bigbluevilankulo.com</a></dd></div>
+              <div><dt data-i18n="fact.duration">Duration</dt><dd data-i18n="card.deep-sea-fishing.duration">Full day, up to 10 hours</dd></div>
+              <div><dt data-i18n="fact.operator">Operator</dt><dd>FishBazaruto · Big Blue Vilankulo</dd></div>
+              <div><dt data-i18n="fact.website">Website</dt><dd><a href="https://fishbazaruto.com" target="_blank" rel="noopener">fishbazaruto.com</a> · <a href="https://bigbluevilankulo.com" target="_blank" rel="noopener">bigbluevilankulo.com</a></dd></div>
             </dl>
             <details>
-              <summary>Details</summary>
+              <summary data-i18n="common.details">Details</summary>
               <div class="more">
                 <table class="mini-rates">
-                  <tr><td>FishBazaruto, 38ft SuperCat — full day, 10hrs, max 6 anglers</td><td>$1,450</td></tr>
+                  <tr><td data-i18n="card.deep-sea-fishing.rate1">FishBazaruto, 38ft SuperCat — full day, 10hrs, max 6 anglers</td><td>$1,450</td></tr>
                 </table>
-                <p>FishBazaruto is run by Captain Duarte Rato, who has fished the archipelago for 25 years. Their 38ft SuperCat is the largest sport fisher working out of Vilankulos, with a 16ft beam and space for six anglers plus three crew. The day rate covers captain and crew, conventional tackle and terminal gear, bait, fuel, ice, fishing licences and park fees, breakfast rolls and fruit, and an onboard barbecue for up to four (then $25 per person). Drinks are excluded, though cooler boxes, water and ice are provided. Heavy tackle marlin seasons run May to June and September to mid-December. Big Blue Vilankulo also run charters out of town — see their site for boats and rates.</p>
+                <p data-i18n="card.deep-sea-fishing.details">FishBazaruto is run by Captain Duarte Rato, who has fished the archipelago for 25 years. Their 38ft SuperCat is the largest sport fisher working out of Vilankulos, with a 16ft beam and space for six anglers plus three crew. The day rate covers captain and crew, conventional tackle and terminal gear, bait, fuel, ice, fishing licences and park fees, breakfast rolls and fruit, and an onboard barbecue for up to four (then $25 per person). Drinks are excluded, though cooler boxes, water and ice are provided. Heavy tackle marlin seasons run May to June and September to mid-December. Big Blue Vilankulo also run charters out of town — see their site for boats and rates.</p>
               </div>
-              <p class="good-to-know"><strong>Good to know:</strong> FishBazaruto: WhatsApp +258 84 639 0466. Reception can put you in touch with either operator.</p>
+              <p class="good-to-know" data-i18n-html="card.deep-sea-fishing.good"><strong>Good to know:</strong> FishBazaruto: WhatsApp +258 84 639 0466. Reception can put you in touch with either operator.</p>
             </details>
           </div>
         </article>
@@ -690,22 +704,22 @@
         <article class="activity-card" data-category="ocean" data-priority="2" id="scuba-diving">
           <div class="card-photo"><img src="images/scuba-diving.jpg" alt="Scuba diver next to a large fish at Two Mile Reef" loading="lazy"></div>
           <div class="card-body">
-            <div class="card-eyebrow"><span>Ocean · 09</span><span>Ocean</span></div>
-            <h3>Scuba diving</h3>
-            <div class="tags"><span class="tag">Half day</span><span class="tag">Certification available</span></div>
-            <p class="teaser">Daily double-tank reef dives around the archipelago, with a light lunch between dives. All levels welcome.</p>
+            <div class="card-eyebrow"><span>Ocean · 09</span><span data-i18n="chip.ocean">Ocean</span></div>
+            <h3 data-i18n="card.scuba-diving.title">Scuba diving</h3>
+            <div class="tags"><span class="tag" data-i18n="common.halfDay">Half day</span><span class="tag" data-i18n="card.scuba-diving.tag2">Certification available</span></div>
+            <p class="teaser" data-i18n="card.scuba-diving.teaser">Daily double-tank reef dives around the archipelago, with a light lunch between dives. All levels welcome.</p>
             <dl class="facts">
-              <div><dt>Duration</dt><dd>Half day per outing</dd></div>
-              <div><dt>Price</dt><dd>On request</dd></div>
-              <div><dt>Operator</dt><dd>Odyssea Dive · The Bulldog Divers</dd></div>
-              <div><dt>Website</dt><dd><a href="https://odysseadive.com" target="_blank" rel="noopener">odysseadive.com</a> · <a href="https://thebulldogdivers.com" target="_blank" rel="noopener">thebulldogdivers.com</a></dd></div>
+              <div><dt data-i18n="fact.duration">Duration</dt><dd data-i18n="card.scuba-diving.duration">Half day per outing</dd></div>
+              <div><dt data-i18n="fact.price">Price</dt><dd data-i18n="common.onRequest">On request</dd></div>
+              <div><dt data-i18n="fact.operator">Operator</dt><dd>Odyssea Dive · The Bulldog Divers</dd></div>
+              <div><dt data-i18n="fact.website">Website</dt><dd><a href="https://odysseadive.com" target="_blank" rel="noopener">odysseadive.com</a> · <a href="https://thebulldogdivers.com" target="_blank" rel="noopener">thebulldogdivers.com</a></dd></div>
             </dl>
             <details>
-              <summary>Details</summary>
+              <summary data-i18n="common.details">Details</summary>
               <div class="more">
-                <p>Odyssea Dive and The Bulldog Divers are the two established centres in town. Bulldog run daily double-tank reef dives around the Bazaruto Archipelago with a light lunch between dives, and marine life from turtles to manta rays; they also offer dive courses and welcome all levels. Contact either directly for current rates and the week's schedule, or ask reception to arrange it.</p>
+                <p data-i18n="card.scuba-diving.details">Odyssea Dive and The Bulldog Divers are the two established centres in town. Bulldog run daily double-tank reef dives around the Bazaruto Archipelago with a light lunch between dives, and marine life from turtles to manta rays; they also offer dive courses and welcome all levels. Contact either directly for current rates and the week's schedule, or ask reception to arrange it.</p>
               </div>
-              <p class="good-to-know"><strong>Good to know:</strong> Two Mile Reef, off the eastern shore of Benguerra, has moray eels, rays and white-tip reef sharks alongside the coral. Leave 18–24 hours between your last dive and any flight.</p>
+              <p class="good-to-know" data-i18n-html="card.scuba-diving.good"><strong>Good to know:</strong> Two Mile Reef, off the eastern shore of Benguerra, has moray eels, rays and white-tip reef sharks alongside the coral. Leave 18–24 hours between your last dive and any flight.</p>
             </details>
           </div>
         </article>
@@ -713,23 +727,23 @@
         <article class="activity-card" data-category="ocean" id="whale-watching">
           <div class="card-photo"><img src="images/whale-watching.jpg" alt="Guests watching a whale breach from a boat" loading="lazy"></div>
           <div class="card-body">
-            <div class="card-eyebrow"><span>Ocean · 10</span><span>Ocean</span></div>
-            <h3>Whale watching</h3>
-            <div class="tags"><span class="tag">Full day</span><span class="tag">July – October</span></div>
-            <p class="teaser">Humpbacks on migration, seen as part of a Bazaruto day trip rather than a separate outing.</p>
+            <div class="card-eyebrow"><span>Ocean · 10</span><span data-i18n="chip.ocean">Ocean</span></div>
+            <h3 data-i18n="card.whale-watching.title">Whale watching</h3>
+            <div class="tags"><span class="tag" data-i18n="common.fullDay">Full day</span><span class="tag" data-i18n="card.whale-watching.tag2">July – October</span></div>
+            <p class="teaser" data-i18n="card.whale-watching.teaser">Humpbacks on migration, seen as part of a Bazaruto day trip rather than a separate outing.</p>
             <dl class="facts">
-              <div><dt>Duration</dt><dd>Full day</dd></div>
-              <div><dt>Price</dt><dd>$150 per person</dd></div>
-              <div><dt>Operator</dt><dd>Wild Africa Mozambique</dd></div>
-              <div><dt>Contact</dt><dd>WhatsApp +258 84 449 2263</dd></div>
-              <div><dt>Website</dt><dd><a href="https://wildafricamoz.com" target="_blank" rel="noopener">wildafricamoz.com</a></dd></div>
+              <div><dt data-i18n="fact.duration">Duration</dt><dd data-i18n="common.fullDay">Full day</dd></div>
+              <div><dt data-i18n="fact.price">Price</dt><dd data-i18n="rates.whale-watching.rate">$150 per person</dd></div>
+              <div><dt data-i18n="fact.operator">Operator</dt><dd>Wild Africa Mozambique</dd></div>
+              <div><dt data-i18n="fact.contact">Contact</dt><dd>WhatsApp +258 84 449 2263</dd></div>
+              <div><dt data-i18n="fact.website">Website</dt><dd><a href="https://wildafricamoz.com" target="_blank" rel="noopener">wildafricamoz.com</a></dd></div>
             </dl>
             <details>
-              <summary>Details</summary>
+              <summary data-i18n="common.details">Details</summary>
               <div class="more">
-                <p>Humpback whales move up and down this stretch of coast on migration in the second half of the year. Whale watching is incorporated into a Bazaruto day trip with Wild Africa Mozambique rather than run as a trip of its own. Dolphins may be seen on the way to or from any island trip; there is no separate dolphin-watching outing.</p>
+                <p data-i18n="card.whale-watching.details">Humpback whales move up and down this stretch of coast on migration in the second half of the year. Whale watching is incorporated into a Bazaruto day trip with Wild Africa Mozambique rather than run as a trip of its own. Dolphins may be seen on the way to or from any island trip; there is no separate dolphin-watching outing.</p>
               </div>
-              <p class="good-to-know"><strong>Good to know:</strong> Sightings are never guaranteed. Operators keep a respectful distance from the animals.</p>
+              <p class="good-to-know" data-i18n-html="card.whale-watching.good"><strong>Good to know:</strong> Sightings are never guaranteed. Operators keep a respectful distance from the animals.</p>
             </details>
           </div>
         </article>
@@ -737,22 +751,22 @@
         <article class="activity-card" data-category="ocean" data-priority="3" id="seahorse-safari">
           <div class="card-photo"><img src="images/seahorse-safari.jpg" alt="A seahorse in seagrass" loading="lazy"></div>
           <div class="card-body">
-            <div class="card-eyebrow"><span>Ocean · 11</span><span>Ocean</span></div>
-            <h3>Seahorse safari</h3>
-            <div class="tags"><span class="tag">2 hours</span><span class="tag">Tide dependent</span></div>
-            <p class="teaser">A snorkelling tour on a local dhow to the shallow seagrass beds where the bay's seahorses live.</p>
+            <div class="card-eyebrow"><span>Ocean · 11</span><span data-i18n="chip.ocean">Ocean</span></div>
+            <h3 data-i18n="card.seahorse-safari.title">Seahorse safari</h3>
+            <div class="tags"><span class="tag" data-i18n="common.2hours">2 hours</span><span class="tag" data-i18n="common.tideDependent">Tide dependent</span></div>
+            <p class="teaser" data-i18n="card.seahorse-safari.teaser">A snorkelling tour on a local dhow to the shallow seagrass beds where the bay's seahorses live.</p>
             <dl class="facts">
-              <div><dt>Duration</dt><dd>About 2 hours</dd></div>
-              <div><dt>Price</dt><dd>On request</dd></div>
-              <div><dt>Operator</dt><dd>APARCO — local fisheries committee</dd></div>
-              <div><dt>Website</dt><dd><a href="https://aparco.org/seahorseprotection" target="_blank" rel="noopener">aparco.org/seahorseprotection</a></dd></div>
+              <div><dt data-i18n="fact.duration">Duration</dt><dd data-i18n="card.seahorse-safari.duration">About 2 hours</dd></div>
+              <div><dt data-i18n="fact.price">Price</dt><dd data-i18n="common.onRequest">On request</dd></div>
+              <div><dt data-i18n="fact.operator">Operator</dt><dd data-i18n="rates.seahorse-safari.operator">APARCO — local fisheries committee</dd></div>
+              <div><dt data-i18n="fact.website">Website</dt><dd><a href="https://aparco.org/seahorseprotection" target="_blank" rel="noopener">aparco.org/seahorseprotection</a></dd></div>
             </dl>
             <details>
-              <summary>Details</summary>
+              <summary data-i18n="common.details">Details</summary>
               <div class="more">
-                <p>The local fisheries committee leads tours on traditional dhows out to the shallow seagrass habitats where seahorses can be observed. Three of the world's fifty-plus seahorse species are found here; two are listed as vulnerable on the IUCN Redlist. The tours grew out of a 2018 campaign, run with the fisheries authorities and supported by Bahia Mar, to end seahorse poaching in the bay — the income they generate is what makes protection work.</p>
+                <p data-i18n="card.seahorse-safari.details">The local fisheries committee leads tours on traditional dhows out to the shallow seagrass habitats where seahorses can be observed. Three of the world's fifty-plus seahorse species are found here; two are listed as vulnerable on the IUCN Redlist. The tours grew out of a 2018 campaign, run with the fisheries authorities and supported by Bahia Mar, to end seahorse poaching in the bay — the income they generate is what makes protection work.</p>
               </div>
-              <p class="good-to-know"><strong>Good to know:</strong> Shallow, gentle and suitable for families. Timed to the tide, so departures are early morning or late afternoon.</p>
+              <p class="good-to-know" data-i18n-html="card.seahorse-safari.good"><strong>Good to know:</strong> Shallow, gentle and suitable for families. Timed to the tide, so departures are early morning or late afternoon.</p>
             </details>
           </div>
         </article>
@@ -760,25 +774,25 @@
         <article class="activity-card" data-category="land" data-priority="13" id="padel">
           <div class="card-photo"><img src="images/padel-mila-magic.jpg" alt="Aerial view of the padel court at Mila Magic" loading="lazy"></div>
           <div class="card-body">
-            <div class="card-eyebrow"><span>Land · 12</span><span>Land</span></div>
-            <h3>Padel at Mila Magic</h3>
-            <div class="tags"><span class="tag">60 minutes</span><span class="tag">Walking distance</span><span class="tag">Floodlit</span></div>
-            <p class="teaser">Play. Connect. Enjoy. A floodlit padel court within walking distance of Bahia Mar — fun for everyone, all levels welcome.</p>
+            <div class="card-eyebrow"><span>Land · 12</span><span data-i18n="chip.land">Land</span></div>
+            <h3 data-i18n="card.padel.title">Padel at Mila Magic</h3>
+            <div class="tags"><span class="tag" data-i18n="card.padel.tag1">60 minutes</span><span class="tag" data-i18n="common.walkingDistance">Walking distance</span><span class="tag" data-i18n="card.padel.tag3">Floodlit</span></div>
+            <p class="teaser" data-i18n="card.padel.teaser">Play. Connect. Enjoy. A floodlit padel court within walking distance of Bahia Mar — fun for everyone, all levels welcome.</p>
             <dl class="facts">
-              <div><dt>Duration</dt><dd>60 minutes per booking</dd></div>
-              <div><dt>Operator</dt><dd>Mila Magic</dd></div>
-              <div><dt>Website</dt><dd><a href="https://mila-padel.vercel.app" target="_blank" rel="noopener">mila-padel.vercel.app</a></dd></div>
+              <div><dt data-i18n="fact.duration">Duration</dt><dd data-i18n="card.padel.duration">60 minutes per booking</dd></div>
+              <div><dt data-i18n="fact.operator">Operator</dt><dd>Mila Magic</dd></div>
+              <div><dt data-i18n="fact.website">Website</dt><dd><a href="https://mila-padel.vercel.app" target="_blank" rel="noopener">mila-padel.vercel.app</a></dd></div>
             </dl>
             <details>
-              <summary>Details</summary>
+              <summary data-i18n="common.details">Details</summary>
               <div class="more">
                 <table class="mini-rates">
-                  <tr><td>Off-peak, per hour</td><td>800 MTn (~$13)</td></tr>
-                  <tr><td>Peak, per hour</td><td>1400 MTn (~$22)</td></tr>
+                  <tr><td data-i18n="card.padel.rate1">Off-peak, per hour</td><td>800 MTn (~$13)</td></tr>
+                  <tr><td data-i18n="card.padel.rate2">Peak, per hour</td><td>1400 MTn (~$22)</td></tr>
                 </table>
-                <p>Where sport meets lifestyle. A floodlit court a short walk from Bahia Mar, so you can play into the evening — bring friends, make memories. Booking is online and takes seconds. There is a coffee shop on site for amazing coffee, designer sandwiches and health smoothies. Find them as @milamagic on Instagram and Facebook.</p>
+                <p data-i18n="card.padel.details">Where sport meets lifestyle. A floodlit court a short walk from Bahia Mar, so you can play into the evening — bring friends, make memories. Booking is online and takes seconds. There is a coffee shop on site for amazing coffee, designer sandwiches and health smoothies. Find them as @milamagic on Instagram and Facebook.</p>
               </div>
-              <p class="good-to-know"><strong>Good to know:</strong> Courts are booked in 60 minute slots through their online booking page.</p>
+              <p class="good-to-know" data-i18n-html="card.padel.good"><strong>Good to know:</strong> Courts are booked in 60 minute slots through their online booking page.</p>
             </details>
           </div>
         </article>
@@ -786,51 +800,51 @@
         <article class="activity-card" data-category="ocean" data-priority="17" id="kitesurfing">
           <div class="card-photo"><img src="images/kitesurfing.jpg" alt="Two kitesurfers on the bay" loading="lazy"></div>
           <div class="card-body">
-            <div class="card-eyebrow"><span>Ocean · 13</span><span>Ocean</span></div>
-            <h3>Kitesurfing courses</h3>
-            <div class="tags"><span class="tag">Wind dependent</span><span class="tag">Same day only</span></div>
-            <p class="teaser">IKO-registered courses in the flat, shallow water of the bay. Wind dependent — booked on the day, not in advance.</p>
+            <div class="card-eyebrow"><span>Ocean · 13</span><span data-i18n="chip.ocean">Ocean</span></div>
+            <h3 data-i18n="card.kitesurfing.title">Kitesurfing courses</h3>
+            <div class="tags"><span class="tag" data-i18n="common.windDependent">Wind dependent</span><span class="tag" data-i18n="card.kitesurfing.tag2">Same day only</span></div>
+            <p class="teaser" data-i18n="card.kitesurfing.teaser">IKO-registered courses in the flat, shallow water of the bay. Wind dependent — booked on the day, not in advance.</p>
             <dl class="facts">
-              <div><dt>Duration</dt><dd>1 to 3 days</dd></div>
-              <div><dt>Operator</dt><dd>Wild Africa Mozambique, with the Kitesurf Centre</dd></div>
-              <div><dt>Contact</dt><dd>WhatsApp +258 84 449 2263</dd></div>
-              <div><dt>Website</dt><dd><a href="https://wildafricamoz.com/kitesurfing" target="_blank" rel="noopener">wildafricamoz.com/kitesurfing</a></dd></div>
+              <div><dt data-i18n="fact.duration">Duration</dt><dd data-i18n="card.kitesurfing.duration">1 to 3 days</dd></div>
+              <div><dt data-i18n="fact.operator">Operator</dt><dd data-i18n="rates.kitesurfing.operator">Wild Africa Mozambique, with the Kitesurf Centre</dd></div>
+              <div><dt data-i18n="fact.contact">Contact</dt><dd>WhatsApp +258 84 449 2263</dd></div>
+              <div><dt data-i18n="fact.website">Website</dt><dd><a href="https://wildafricamoz.com/kitesurfing" target="_blank" rel="noopener">wildafricamoz.com/kitesurfing</a></dd></div>
             </dl>
             <div class="wind-calendar">
-              <div class="wind-calendar-title">Wind calendar</div>
+              <div class="wind-calendar-title" data-i18n="card.kitesurfing.windcal">Wind calendar</div>
               <div class="wind-months">
-                <span class="wm good">Jan</span>
-                <span class="wm good">Feb</span>
-                <span class="wm good">Mar</span>
-                <span class="wm">Apr</span>
-                <span class="wm">May</span>
-                <span class="wm">Jun</span>
-                <span class="wm">Jul</span>
-                <span class="wm good">Aug</span>
-                <span class="wm peak">Sep</span>
-                <span class="wm peak">Oct</span>
-                <span class="wm peak">Nov</span>
-                <span class="wm good">Dec</span>
+                <span class="wm good" data-i18n="month.jan">Jan</span>
+                <span class="wm good" data-i18n="month.feb">Feb</span>
+                <span class="wm good" data-i18n="month.mar">Mar</span>
+                <span class="wm" data-i18n="month.apr">Apr</span>
+                <span class="wm" data-i18n="month.may">May</span>
+                <span class="wm" data-i18n="month.jun">Jun</span>
+                <span class="wm" data-i18n="month.jul">Jul</span>
+                <span class="wm good" data-i18n="month.aug">Aug</span>
+                <span class="wm peak" data-i18n="month.sep">Sep</span>
+                <span class="wm peak" data-i18n="month.oct">Oct</span>
+                <span class="wm peak" data-i18n="month.nov">Nov</span>
+                <span class="wm good" data-i18n="month.dec">Dec</span>
               </div>
               <div class="wind-legend">
-                <span><i class="dot peak"></i>Peak wind</span>
-                <span><i class="dot good"></i>Good wind</span>
-                <span><i class="dot light"></i>Lighter, less reliable</span>
+                <span><i class="dot peak"></i><span data-i18n="card.kitesurfing.peakwind">Peak wind</span></span>
+                <span><i class="dot good"></i><span data-i18n="card.kitesurfing.goodwind">Good wind</span></span>
+                <span><i class="dot light"></i><span data-i18n="card.kitesurfing.lightwind">Lighter, less reliable</span></span>
               </div>
-              <p class="wind-caveat">These are seasonal averages, not a forecast. Wind varies day to day, even in peak months — don't plan a trip around guaranteed kitesurfing. Treat it as a bonus if conditions are good during your stay.</p>
+              <p class="wind-caveat" data-i18n="card.kitesurfing.caveat">These are seasonal averages, not a forecast. Wind varies day to day, even in peak months — don't plan a trip around guaranteed kitesurfing. Treat it as a bonus if conditions are good during your stay.</p>
             </div>
             <details>
-              <summary>Details</summary>
+              <summary data-i18n="common.details">Details</summary>
               <div class="more">
                 <table class="mini-rates">
-                  <tr><td>Day 1 course (pp)</td><td>$110</td></tr>
-                  <tr><td>Day 2 course (pp)</td><td>$200</td></tr>
-                  <tr><td>Day 3 course (pp)</td><td>$290</td></tr>
-                  <tr><td>Private lesson, per hour</td><td>$60</td></tr>
+                  <tr><td data-i18n="card.kitesurfing.rate1">Day 1 course (pp)</td><td>$110</td></tr>
+                  <tr><td data-i18n="card.kitesurfing.rate2">Day 2 course (pp)</td><td>$200</td></tr>
+                  <tr><td data-i18n="card.kitesurfing.rate3">Day 3 course (pp)</td><td>$290</td></tr>
+                  <tr><td data-i18n="card.kitesurfing.rate4">Private lesson, per hour</td><td>$60</td></tr>
                 </table>
-                <p>Courses are designed to teach you in the fastest and safest way, and on completion you are registered on the IKO system, which lets you rent equipment anywhere in the world. Day 1 covers safety, site assessment, reading the wind, setting up an inflatable kite, launching and landing, kite control and body dragging. Day 2 adds dragging upwind and board starts. Day 3 masters board starts and speed control by edging. Private lessons suit any level, with 10% off three hours.</p>
+                <p data-i18n="card.kitesurfing.details">Courses are designed to teach you in the fastest and safest way, and on completion you are registered on the IKO system, which lets you rent equipment anywhere in the world. Day 1 covers safety, site assessment, reading the wind, setting up an inflatable kite, launching and landing, kite control and body dragging. Day 2 adds dragging upwind and board starts. Day 3 masters board starts and speed control by edging. Private lessons suit any level, with 10% off three hours.</p>
               </div>
-              <p class="good-to-know"><strong>Good to know:</strong> Kitesurfing depends on the wind, so it cannot be booked ahead — ask on the day. Full kit hire $30 per hour or $100 per day; stand-up paddleboards $10 per hour.</p>
+              <p class="good-to-know" data-i18n-html="card.kitesurfing.good"><strong>Good to know:</strong> Kitesurfing depends on the wind, so it cannot be booked ahead — ask on the day. Full kit hire $30 per hour or $100 per day; stand-up paddleboards $10 per hour.</p>
             </details>
           </div>
         </article>
@@ -838,20 +852,20 @@
         <article class="activity-card" data-category="land" data-priority="4" id="horse-riding">
           <div class="card-photo"><img src="images/horse-riding.jpg" alt="Two riders on horseback on the beach" loading="lazy"></div>
           <div class="card-body">
-            <div class="card-eyebrow"><span>Land · 14</span><span>Land</span></div>
-            <h3>Horse riding on the beach</h3>
-            <div class="tags"><span class="tag">Tide dependent</span></div>
-            <p class="teaser">Rides on the beach and inland with Mozambique Horse Safari.</p>
+            <div class="card-eyebrow"><span>Land · 14</span><span data-i18n="chip.land">Land</span></div>
+            <h3 data-i18n="card.horse-riding.title">Horse riding on the beach</h3>
+            <div class="tags"><span class="tag" data-i18n="common.tideDependent">Tide dependent</span></div>
+            <p class="teaser" data-i18n="card.horse-riding.teaser">Rides on the beach and inland with Mozambique Horse Safari.</p>
             <dl class="facts">
-              <div><dt>Duration</dt><dd>See operator</dd></div>
-              <div><dt>Price</dt><dd>On request</dd></div>
-              <div><dt>Operator</dt><dd>Mozambique Horse Safari</dd></div>
-              <div><dt>Website</dt><dd><a href="https://mozambiquehorsesafari.com" target="_blank" rel="noopener">mozambiquehorsesafari.com</a></dd></div>
+              <div><dt data-i18n="fact.duration">Duration</dt><dd data-i18n="card.horse-riding.duration">See operator</dd></div>
+              <div><dt data-i18n="fact.price">Price</dt><dd data-i18n="common.onRequest">On request</dd></div>
+              <div><dt data-i18n="fact.operator">Operator</dt><dd>Mozambique Horse Safari</dd></div>
+              <div><dt data-i18n="fact.website">Website</dt><dd><a href="https://mozambiquehorsesafari.com" target="_blank" rel="noopener">mozambiquehorsesafari.com</a></dd></div>
             </dl>
             <details>
-              <summary>Details</summary>
+              <summary data-i18n="common.details">Details</summary>
               <div class="more">
-                <p>Mozambique Horse Safari run the riding here. Rides are timed to the tide, so reception will confirm times and rates for the days you are with us, or you can see their site and contact them directly.</p>
+                <p data-i18n="card.horse-riding.details">Mozambique Horse Safari run the riding here. Rides are timed to the tide, so reception will confirm times and rates for the days you are with us, or you can see their site and contact them directly.</p>
               </div>
             </details>
           </div>
@@ -860,20 +874,20 @@
         <article class="activity-card" data-category="land" data-priority="8" id="canoeing-guvuro">
           <div class="card-photo"><img src="images/canoeing-guvuro.jpg" alt="View from a canoe on the Guvuro river" loading="lazy"></div>
           <div class="card-body">
-            <div class="card-eyebrow"><span>Land · 15</span><span>Land</span></div>
-            <h3>Canoeing on the Guvuro river</h3>
-            <div class="tags"><span class="tag">Half day</span><span class="tag">Windy day</span></div>
-            <p class="teaser">Paddling the river inland from the coast, with Mozambique Horse Safari.</p>
+            <div class="card-eyebrow"><span>Land · 15</span><span data-i18n="chip.land">Land</span></div>
+            <h3 data-i18n="card.canoeing-guvuro.title">Canoeing on the Guvuro river</h3>
+            <div class="tags"><span class="tag" data-i18n="common.halfDay">Half day</span><span class="tag" data-i18n="common.windyDay">Windy day</span></div>
+            <p class="teaser" data-i18n="card.canoeing-guvuro.teaser">Paddling the river inland from the coast, with Mozambique Horse Safari.</p>
             <dl class="facts">
-              <div><dt>Duration</dt><dd>Half day</dd></div>
-              <div><dt>Price</dt><dd>On request</dd></div>
-              <div><dt>Operator</dt><dd>Mozambique Horse Safari</dd></div>
-              <div><dt>Website</dt><dd><a href="https://mozambiquehorsesafari.com/canoeing" target="_blank" rel="noopener">mozambiquehorsesafari.com/canoeing</a></dd></div>
+              <div><dt data-i18n="fact.duration">Duration</dt><dd data-i18n="common.halfDay">Half day</dd></div>
+              <div><dt data-i18n="fact.price">Price</dt><dd data-i18n="common.onRequest">On request</dd></div>
+              <div><dt data-i18n="fact.operator">Operator</dt><dd>Mozambique Horse Safari</dd></div>
+              <div><dt data-i18n="fact.website">Website</dt><dd><a href="https://mozambiquehorsesafari.com/canoeing" target="_blank" rel="noopener">mozambiquehorsesafari.com/canoeing</a></dd></div>
             </dl>
             <details>
-              <summary>Details</summary>
+              <summary data-i18n="common.details">Details</summary>
               <div class="more">
-                <p>Canoeing on the Guvuro river with Mozambique Horse Safari — a quiet alternative to the ocean activities. Contact them directly for rates and departure times, or book through reception.</p>
+                <p data-i18n="card.canoeing-guvuro.details">Canoeing on the Guvuro river with Mozambique Horse Safari — a quiet alternative to the ocean activities. Contact them directly for rates and departure times, or book through reception.</p>
               </div>
             </details>
           </div>
@@ -882,21 +896,21 @@
         <article class="activity-card" data-category="land" data-priority="10" id="red-dunes-sunset">
           <div class="card-photo"><img src="images/sunset-red-dunes.jpg" alt="View over the red dunes toward the sea" loading="lazy"></div>
           <div class="card-body">
-            <div class="card-eyebrow"><span>Land · 16</span><span>Land</span></div>
-            <h3>Sunset tour at the Red Dunes</h3>
-            <div class="tags"><span class="tag">2 hours</span><span class="tag">Late afternoon</span><span class="tag">Windy day</span></div>
-            <p class="teaser">Sundowners on the red dunes with Crispen. Includes water, cold drinks or local beer, snacks and transport.</p>
+            <div class="card-eyebrow"><span>Land · 16</span><span data-i18n="chip.land">Land</span></div>
+            <h3 data-i18n="card.red-dunes-sunset.title">Sunset tour at the Red Dunes</h3>
+            <div class="tags"><span class="tag" data-i18n="common.2hours">2 hours</span><span class="tag" data-i18n="common.lateAfternoon">Late afternoon</span><span class="tag" data-i18n="common.windyDay">Windy day</span></div>
+            <p class="teaser" data-i18n="card.red-dunes-sunset.teaser">Sundowners on the red dunes with Crispen. Includes water, cold drinks or local beer, snacks and transport.</p>
             <dl class="facts">
-              <div><dt>Duration</dt><dd>2 hours</dd></div>
-              <div><dt>Price</dt><dd>$40 pp</dd></div>
-              <div><dt>Operator</dt><dd>Crispen</dd></div>
+              <div><dt data-i18n="fact.duration">Duration</dt><dd data-i18n="common.2hours">2 hours</dd></div>
+              <div><dt data-i18n="fact.price">Price</dt><dd>$40 pp</dd></div>
+              <div><dt data-i18n="fact.operator">Operator</dt><dd>Crispen</dd></div>
             </dl>
             <details>
-              <summary>Details</summary>
+              <summary data-i18n="common.details">Details</summary>
               <div class="more">
-                <p>Sunset Tour at the Red Dunes with Crispen. Includes water, cold drinks or local beer, snacks and transport.</p>
+                <p data-i18n="card.red-dunes-sunset.details">Sunset Tour at the Red Dunes with Crispen. Includes water, cold drinks or local beer, snacks and transport.</p>
               </div>
-              <p class="good-to-know"><strong>Good to know:</strong> Book at reception the day before so Crispen can arrange transport.</p>
+              <p class="good-to-know" data-i18n-html="card.red-dunes-sunset.good"><strong>Good to know:</strong> Book at reception the day before so Crispen can arrange transport.</p>
             </details>
           </div>
         </article>
@@ -904,21 +918,21 @@
         <article class="activity-card" data-category="land" data-priority="11" id="birdwatching">
           <div class="card-photo"><img src="images/birdwatching.jpg" alt="A bird perched in a tree near the lakes" loading="lazy"></div>
           <div class="card-body">
-            <div class="card-eyebrow"><span>Land · 17</span><span>Land</span></div>
-            <h3>Birdwatching tours</h3>
-            <div class="tags"><span class="tag">2 hours</span><span class="tag">Early morning</span></div>
-            <p class="teaser">A tour around the lakes with Crispen for the most representative bird species of the area.</p>
+            <div class="card-eyebrow"><span>Land · 17</span><span data-i18n="chip.land">Land</span></div>
+            <h3 data-i18n="card.birdwatching.title">Birdwatching tours</h3>
+            <div class="tags"><span class="tag" data-i18n="common.2hours">2 hours</span><span class="tag" data-i18n="common.earlyMorning">Early morning</span></div>
+            <p class="teaser" data-i18n="card.birdwatching.teaser">A tour around the lakes with Crispen for the most representative bird species of the area.</p>
             <dl class="facts">
-              <div><dt>Duration</dt><dd>2 hours</dd></div>
-              <div><dt>Price</dt><dd>$25 per person</dd></div>
-              <div><dt>Operator</dt><dd>Crispen</dd></div>
+              <div><dt data-i18n="fact.duration">Duration</dt><dd data-i18n="common.2hours">2 hours</dd></div>
+              <div><dt data-i18n="fact.price">Price</dt><dd data-i18n="rates.birdwatching.rate">$25 per person</dd></div>
+              <div><dt data-i18n="fact.operator">Operator</dt><dd>Crispen</dd></div>
             </dl>
             <details>
-              <summary>Details</summary>
+              <summary data-i18n="common.details">Details</summary>
               <div class="more">
-                <p>Tour with Crispen for the most representative bird species that habitat in this area. Tour around the lakes. Includes a bottle of water and transport.</p>
+                <p data-i18n="card.birdwatching.details">Tour with Crispen for the most representative bird species that habitat in this area. Tour around the lakes. Includes a bottle of water and transport.</p>
               </div>
-              <p class="good-to-know"><strong>Good to know:</strong> Early morning is the best time at the lakes.</p>
+              <p class="good-to-know" data-i18n-html="card.birdwatching.good"><strong>Good to know:</strong> Early morning is the best time at the lakes.</p>
             </details>
           </div>
         </article>
@@ -926,21 +940,21 @@
         <article class="activity-card" data-category="land" data-priority="12" id="quad-biking">
           <div class="card-photo"><img src="images/quad-biking.jpg" alt="Quad bikes parked near a lake" loading="lazy"></div>
           <div class="card-body">
-            <div class="card-eyebrow"><span>Land · 18</span><span>Land</span></div>
-            <h3>Quad biking and dune trips</h3>
-            <div class="tags"><span class="tag">1–2 hours</span><span class="tag">Windy day</span></div>
-            <p class="teaser">Guided quad routes along the coastal tracks, dunes and inland palm groves.</p>
+            <div class="card-eyebrow"><span>Land · 18</span><span data-i18n="chip.land">Land</span></div>
+            <h3 data-i18n="card.quad-biking.title">Quad biking and dune trips</h3>
+            <div class="tags"><span class="tag" data-i18n="card.quad-biking.tag1">1–2 hours</span><span class="tag" data-i18n="common.windyDay">Windy day</span></div>
+            <p class="teaser" data-i18n="card.quad-biking.teaser">Guided quad routes along the coastal tracks, dunes and inland palm groves.</p>
             <dl class="facts">
-              <div><dt>Duration</dt><dd>1–2 hours</dd></div>
-              <div><dt>Price</dt><dd>On request</dd></div>
-              <div><dt>Operator</dt><dd>Arranged by reception</dd></div>
+              <div><dt data-i18n="fact.duration">Duration</dt><dd data-i18n="card.quad-biking.tag1">1–2 hours</dd></div>
+              <div><dt data-i18n="fact.price">Price</dt><dd data-i18n="common.onRequest">On request</dd></div>
+              <div><dt data-i18n="fact.operator">Operator</dt><dd data-i18n="common.arrangedByReception">Arranged by reception</dd></div>
             </dl>
             <details>
-              <summary>Details</summary>
+              <summary data-i18n="common.details">Details</summary>
               <div class="more">
-                <p>Routes follow existing sand tracks behind the beach and out into the palm groves, with a guide leading. Reception will confirm the operator and rates for the days you are here.</p>
+                <p data-i18n="card.quad-biking.details">Routes follow existing sand tracks behind the beach and out into the palm groves, with a guide leading. Reception will confirm the operator and rates for the days you are here.</p>
               </div>
-              <p class="good-to-know"><strong>Good to know:</strong> Riding on dune vegetation is not permitted; guides keep to marked tracks.</p>
+              <p class="good-to-know" data-i18n-html="card.quad-biking.good"><strong>Good to know:</strong> Riding on dune vegetation is not permitted; guides keep to marked tracks.</p>
             </details>
           </div>
         </article>
@@ -948,23 +962,23 @@
         <article class="activity-card" data-category="land" data-priority="20" id="joy-play-park">
           <div class="card-photo"><img src="images/joy-play-park.jpg" alt="Entrance to Joy Play Park" loading="lazy"></div>
           <div class="card-body">
-            <div class="card-eyebrow"><span>Land · 19</span><span>Land</span></div>
-            <h3>Joy Play Park</h3>
-            <div class="tags"><span class="tag">An afternoon</span><span class="tag">Windy day</span></div>
-            <p class="teaser">A place of fun for the balance of your time — mini golf, lawn bowls, paddle tennis and a golf simulator.</p>
+            <div class="card-eyebrow"><span>Land · 19</span><span data-i18n="chip.land">Land</span></div>
+            <h3 data-i18n="card.joy-play-park.title">Joy Play Park</h3>
+            <div class="tags"><span class="tag" data-i18n="card.joy-play-park.tag1">An afternoon</span><span class="tag" data-i18n="common.windyDay">Windy day</span></div>
+            <p class="teaser" data-i18n="card.joy-play-park.teaser">A place of fun for the balance of your time — mini golf, lawn bowls, paddle tennis and a golf simulator.</p>
             <dl class="facts">
-              <div><dt>Duration</dt><dd>An hour to a whole afternoon</dd></div>
-              <div><dt>Price</dt><dd>On request</dd></div>
-              <div><dt>Operator</dt><dd>Joy</dd></div>
-              <div><dt>Contact</dt><dd><a href="https://wa.me/258855952417" target="_blank" rel="noopener">+258 85 595 2417</a></dd></div>
-              <div><dt>Website</dt><dd><a href="https://joy-moz.africa" target="_blank" rel="noopener">joy-moz.africa</a></dd></div>
+              <div><dt data-i18n="fact.duration">Duration</dt><dd data-i18n="card.joy-play-park.duration">An hour to a whole afternoon</dd></div>
+              <div><dt data-i18n="fact.price">Price</dt><dd data-i18n="common.onRequest">On request</dd></div>
+              <div><dt data-i18n="fact.operator">Operator</dt><dd>Joy</dd></div>
+              <div><dt data-i18n="fact.contact">Contact</dt><dd><a href="https://wa.me/258855952417" target="_blank" rel="noopener">+258 85 595 2417</a></dd></div>
+              <div><dt data-i18n="fact.website">Website</dt><dd><a href="https://joy-moz.africa" target="_blank" rel="noopener">joy-moz.africa</a></dd></div>
             </dl>
             <details>
-              <summary>Details</summary>
+              <summary data-i18n="common.details">Details</summary>
               <div class="more">
-                <p>Vilanculo has always catered for water, beach, fishing, island trips and diving activities. But what about the balance of time? We created a place of fun with Joy Park. Mini golf — 18 unfilled and exciting holes for the young and old. Lawn bowls — set on artificial grass for the perfect game. Paddle tennis — come get some relaxing exercise with your friends. Joy Golf — for the golfers having withdrawal symptoms we have a golf simulator to ease the pain. For refreshments the Banca is right there to provide in all your needs.</p>
+                <p data-i18n="card.joy-play-park.details">Vilanculo has always catered for water, beach, fishing, island trips and diving activities. But what about the balance of time? We created a place of fun with Joy Park. Mini golf — 18 unfilled and exciting holes for the young and old. Lawn bowls — set on artificial grass for the perfect game. Paddle tennis — come get some relaxing exercise with your friends. Joy Golf — for the golfers having withdrawal symptoms we have a golf simulator to ease the pain. For refreshments the Banca is right there to provide in all your needs.</p>
               </div>
-              <p class="good-to-know"><strong>Good to know:</strong> Open Monday to Saturday. Book a court through their online booking page, or ask reception to arrange it.</p>
+              <p class="good-to-know" data-i18n-html="card.joy-play-park.good"><strong>Good to know:</strong> Open Monday to Saturday. Book a court through their online booking page, or ask reception to arrange it.</p>
             </details>
           </div>
         </article>
@@ -972,21 +986,21 @@
         <article class="activity-card" data-category="culture" data-priority="6" id="tuktuk-tour">
           <div class="card-photo"><img src="images/tuk-tuk-tour.jpg" alt="Guests in a tuk tuk in town" loading="lazy"></div>
           <div class="card-body">
-            <div class="card-eyebrow"><span>Culture · 20</span><span>Culture</span></div>
-            <h3>Tuk tuk cultural tour</h3>
-            <div class="tags"><span class="tag">Half day</span><span class="tag">Windy day</span><span class="tag">Cash for markets</span></div>
-            <p class="teaser">A tour of town by tuk tuk with Faquiri and Raul — markets, streets and the working side of Vilanculos.</p>
+            <div class="card-eyebrow"><span>Culture · 20</span><span data-i18n="chip.culture">Culture</span></div>
+            <h3 data-i18n="card.tuktuk-tour.title">Tuk tuk cultural tour</h3>
+            <div class="tags"><span class="tag" data-i18n="common.halfDay">Half day</span><span class="tag" data-i18n="common.windyDay">Windy day</span><span class="tag" data-i18n="card.tuktuk-tour.tag3">Cash for markets</span></div>
+            <p class="teaser" data-i18n="card.tuktuk-tour.teaser">A tour of town by tuk tuk with Faquiri and Raul — markets, streets and the working side of Vilanculos.</p>
             <dl class="facts">
-              <div><dt>Duration</dt><dd>2 hours, or 4 hours with lunch</dd></div>
-              <div><dt>Price</dt><dd>$25 pp · $50 with lunch</dd></div>
-              <div><dt>Operator</dt><dd>Faquiri and Raul Tours</dd></div>
+              <div><dt data-i18n="fact.duration">Duration</dt><dd data-i18n="card.tuktuk-tour.duration">2 hours, or 4 hours with lunch</dd></div>
+              <div><dt data-i18n="fact.price">Price</dt><dd data-i18n="rates.tuktuk-tour.rate">$25 pp · $50 with lunch</dd></div>
+              <div><dt data-i18n="fact.operator">Operator</dt><dd>Faquiri and Raul Tours</dd></div>
             </dl>
             <details>
-              <summary>Details</summary>
+              <summary data-i18n="common.details">Details</summary>
               <div class="more">
-                <p>Tuk Tuk Cultural Tours in town. $25 per person for a 2h tour, or $50 per person for a 4h tour with lunch included.</p>
+                <p data-i18n="card.tuktuk-tour.details">Tuk Tuk Cultural Tours in town. $25 per person for a 2h tour, or $50 per person for a 4h tour with lunch included.</p>
               </div>
-              <p class="good-to-know"><strong>Good to know:</strong> Ask before photographing people. The fish market is busiest in the morning.</p>
+              <p class="good-to-know" data-i18n-html="card.tuktuk-tour.good"><strong>Good to know:</strong> Ask before photographing people. The fish market is busiest in the morning.</p>
             </details>
           </div>
         </article>
@@ -994,73 +1008,73 @@
         <article class="activity-card" data-category="culture" data-priority="7" id="weaving-lesson">
           <div class="card-photo"><img src="images/weaving-lesson.jpg" alt="Sylvester weaving at the Silvestre Gallery" loading="lazy"></div>
           <div class="card-body">
-            <div class="card-eyebrow"><span>Culture · 21</span><span>Culture</span></div>
-            <h3>Traditional weaving lesson</h3>
-            <div class="tags"><span class="tag">1 hour</span><span class="tag">Walking distance</span><span class="tag">Materials provided</span></div>
-            <p class="teaser">Learn traditional weaving with Sylvester, a master weaver, at the Silvestre Gallery just outside Bahia Mar, and weave your own souvenir to take home.</p>
+            <div class="card-eyebrow"><span>Culture · 21</span><span data-i18n="chip.culture">Culture</span></div>
+            <h3 data-i18n="card.weaving-lesson.title">Traditional weaving lesson</h3>
+            <div class="tags"><span class="tag" data-i18n="card.weaving-lesson.tag1">1 hour</span><span class="tag" data-i18n="common.walkingDistance">Walking distance</span><span class="tag" data-i18n="card.weaving-lesson.tag3">Materials provided</span></div>
+            <p class="teaser" data-i18n="card.weaving-lesson.teaser">Learn traditional weaving with Sylvester, a master weaver, at the Silvestre Gallery just outside Bahia Mar, and weave your own souvenir to take home.</p>
             <dl class="facts">
-              <div><dt>Duration</dt><dd>1 hour</dd></div>
-              <div><dt>Price</dt><dd>$15 pp</dd></div>
-              <div><dt>Operator</dt><dd>Sylvester, Silvestre Gallery</dd></div>
-              <div><dt>Contact</dt><dd><a href="https://instagram.com/silvestrerodriguesmanhiqueg" target="_blank" rel="noopener">@silvestrerodriguesmanhiqueg</a> on Instagram</dd></div>
+              <div><dt data-i18n="fact.duration">Duration</dt><dd data-i18n="card.weaving-lesson.tag1">1 hour</dd></div>
+              <div><dt data-i18n="fact.price">Price</dt><dd data-i18n="rates.weaving-lesson.rate">$15 pp</dd></div>
+              <div><dt data-i18n="fact.operator">Operator</dt><dd>Sylvester, Silvestre Gallery</dd></div>
+              <div><dt data-i18n="fact.contact">Contact</dt><dd><a href="https://instagram.com/silvestrerodriguesmanhiqueg" target="_blank" rel="noopener">@silvestrerodriguesmanhiqueg</a> <span data-i18n="common.onInstagram">on Instagram</span></dd></div>
             </dl>
             <details>
-              <summary>Details</summary>
+              <summary data-i18n="common.details">Details</summary>
               <div class="more">
-                <p>Sylvester is a master weaver working right outside the hotel at the Silvestre Gallery. In a one-hour lesson he'll teach you the basics of traditional Mozambican weaving, and you'll leave with something you've made yourself. All materials are provided and lessons are taught in English.</p>
+                <p data-i18n="card.weaving-lesson.details">Sylvester is a master weaver working right outside the hotel at the Silvestre Gallery. In a one-hour lesson he'll teach you the basics of traditional Mozambican weaving, and you'll leave with something you've made yourself. All materials are provided and lessons are taught in English.</p>
               </div>
-              <p class="good-to-know"><strong>Good to know:</strong> The gallery is a short walk from the hotel gate. Ask at reception to arrange a time, or contact Sylvester directly on Instagram.</p>
+              <p class="good-to-know" data-i18n-html="card.weaving-lesson.good"><strong>Good to know:</strong> The gallery is a short walk from the hotel gate. Ask at reception to arrange a time, or contact Sylvester directly on Instagram.</p>
             </details>
           </div>
         </article>
 
       </div>
-      <p class="no-results" id="noResults">No activities match these filters.</p>
+      <p class="no-results" id="noResults" data-i18n="activities.noresults">No activities match these filters.</p>
     </div>
   </section>
 
   <section class="eating">
     <div class="wrap">
-      <h2>Eating out in town</h2>
-      <p class="muted">Reception can book a table.</p>
+      <h2 data-i18n="eating.title">Eating out in town</h2>
+      <p class="muted" data-i18n="eating.intro">Reception can book a table.</p>
       <div class="eat-grid">
         <div>
-          <span class="onsite">On Site</span>
-          <h4>Bahia Mar Restaurant</h4>
-          <p>Our own restaurant, on site at the hotel. At Bahia Mar, food is a vital part of your wellness and enjoyment. Our kitchen is committed to using fresh, locally sourced ingredients to craft meals that are both delicious and nourishing. From traditional Mozambican dishes to healthy spa-inspired options and à la carte selections, every plate reflects our dedication to quality, taste, and mindful dining. We're also happy to accommodate special dietary needs.</p>
-          <a class="menu-link" href="https://bahiamarclub.com" target="_blank" rel="noopener">see the menu and book a table</a>
+          <span class="onsite" data-i18n="chip.onsite">On Site</span>
+          <h4 data-i18n="eating.bahiamar.title">Bahia Mar Restaurant</h4>
+          <p data-i18n="eating.bahiamar.text">Our own restaurant, on site at the hotel. At Bahia Mar, food is a vital part of your wellness and enjoyment. Our kitchen is committed to using fresh, locally sourced ingredients to craft meals that are both delicious and nourishing. From traditional Mozambican dishes to healthy spa-inspired options and à la carte selections, every plate reflects our dedication to quality, taste, and mindful dining. We're also happy to accommodate special dietary needs.</p>
+          <a class="menu-link" href="https://bahiamarclub.com" target="_blank" rel="noopener" data-i18n="eating.bahiamar.link">see the menu and book a table</a>
         </div>
         <div>
           <h4>Casa Mika</h4>
-          <p>Dishes with fresh and seasonal ingredients for you to discover new flavours. Presentation, quality and service are their priority. They offer a small fixed menu to respect the freshness of the ingredients. Open Wednesday to Saturday.</p>
+          <p data-i18n="eating.casamika.text">Dishes with fresh and seasonal ingredients for you to discover new flavours. Presentation, quality and service are their priority. They offer a small fixed menu to respect the freshness of the ingredients. Open Wednesday to Saturday.</p>
         </div>
         <div>
           <h4>Kasumi</h4>
-          <p>Japanese Bar &amp; Restaurant. Authentic Japanese cuisine served in Paradise. Open Wednesday to Monday.</p>
+          <p data-i18n="eating.kasumi.text">Japanese Bar &amp; Restaurant. Authentic Japanese cuisine served in Paradise. Open Wednesday to Monday.</p>
         </div>
         <div>
-          <h4>Vilanculos Beach Lodge</h4>
-          <p>The spacious restaurant offers the choice of dining indoors, or out on the patio under well-designed, attractive shade sails. Traditional Mozambican, Portuguese and international fare is served.</p>
+          <h4 data-i18n="eating.vbl.title">Vilanculos Beach Lodge</h4>
+          <p data-i18n="eating.vbl.text">The spacious restaurant offers the choice of dining indoors, or out on the patio under well-designed, attractive shade sails. Traditional Mozambican, Portuguese and international fare is served.</p>
         </div>
         <div>
           <h4>Samara</h4>
-          <p>Right on the beach. The best fresh seafood and meat dishes are cooked on charcoal.</p>
+          <p data-i18n="eating.samara.text">Right on the beach. The best fresh seafood and meat dishes are cooked on charcoal.</p>
         </div>
         <div>
           <h4>Kilimanjaro</h4>
-          <p>Since 2012, Kilimanjaro Cafe has served the Vilanculos community and tourists with a passion for food, coffee, people and service — quality and value-for-money food &amp; coffee.</p>
+          <p data-i18n="eating.kilimanjaro.text">Since 2012, Kilimanjaro Cafe has served the Vilanculos community and tourists with a passion for food, coffee, people and service — quality and value-for-money food &amp; coffee.</p>
         </div>
         <div>
-          <h4>Zombie Cucumber</h4>
-          <p>Known as the best pizza in town. The pizzas are cooked in a real wooden pizza oven. Other dishes are also served.</p>
+          <h4 data-i18n="eating.zombie.title">Zombie Cucumber</h4>
+          <p data-i18n="eating.zombie.text">Known as the best pizza in town. The pizzas are cooked in a real wooden pizza oven. Other dishes are also served.</p>
         </div>
         <div>
           <h4>Tabua</h4>
-          <p>Great food cooked in a real Mozambican atmosphere. Fresh ingredients, all dishes served on a Tabua (wood plate). The fried crab is unique, and the grilled chicken and quail are to die for.</p>
+          <p data-i18n="eating.tabua.text">Great food cooked in a real Mozambican atmosphere. Fresh ingredients, all dishes served on a Tabua (wood plate). The fried crab is unique, and the grilled chicken and quail are to die for.</p>
         </div>
         <div>
           <h4>Casbah</h4>
-          <p>Seafood restaurant and bar right on the beach. With your feet on the sand you can taste different dishes and one of the best pizzas in town.</p>
+          <p data-i18n="eating.casbah.text">Seafood restaurant and bar right on the beach. With your feet on the sand you can taste different dishes and one of the best pizzas in town.</p>
         </div>
       </div>
     </div>
@@ -1068,88 +1082,88 @@
 
   <section class="contacts">
     <div class="wrap">
-      <h2>Operator contacts</h2>
-      <p class="muted">Book direct, or through reception.</p>
+      <h2 data-i18n="contacts.title">Operator contacts</h2>
+      <p class="muted" data-i18n="contacts.intro">Book direct, or through reception.</p>
       <div class="contacts-grid">
         <div class="contact-item">
-          <h4>Bahia Mar Reception</h4>
-          <p>Spa, gym, yoga, the restaurant, school visits — and booking anything on this list</p>
-          <a href="tel:+258842754389">WhatsApp / cell +258 842 754 389</a>
+          <h4 data-i18n="contacts.bahiamar.title">Bahia Mar Reception</h4>
+          <p data-i18n="contacts.bahiamar.text">Spa, gym, yoga, the restaurant, school visits — and booking anything on this list</p>
+          <a href="tel:+258842754389" data-i18n="contacts.bahiamar.phone">WhatsApp / cell +258 842 754 389</a>
           <a href="https://bahiamarclub.com" target="_blank" rel="noopener">bahiamarclub.com</a>
         </div>
         <div class="contact-item">
           <h4>Wild Africa Mozambique</h4>
-          <p>Speedboat island trips, whale watching, kitesurfing, private charter</p>
+          <p data-i18n="contacts.wildafrica.text">Speedboat island trips, whale watching, kitesurfing, private charter</p>
           <a href="https://wa.me/258844492263" target="_blank" rel="noopener">WhatsApp +258 84 449 2263</a>
           <a href="https://wildafricamoz.com" target="_blank" rel="noopener">wildafricamoz.com</a>
         </div>
         <div class="contact-item">
           <h4>Sailaway Dhow Safaris</h4>
-          <p>Traditional dhow island day trips</p>
+          <p data-i18n="contacts.sailaway.text">Traditional dhow island day trips</p>
           <a href="https://sailaway.co.za" target="_blank" rel="noopener">sailaway.co.za</a>
         </div>
         <div class="contact-item">
           <h4>FishBazaruto</h4>
-          <p>Game and billfish charters, 38ft SuperCat</p>
+          <p data-i18n="contacts.fishbazaruto.text">Game and billfish charters, 38ft SuperCat</p>
           <a href="https://wa.me/258846390466" target="_blank" rel="noopener">WhatsApp +258 84 639 0466</a>
           <a href="https://fishbazaruto.com" target="_blank" rel="noopener">fishbazaruto.com</a>
         </div>
         <div class="contact-item">
           <h4>Big Blue Vilankulo</h4>
-          <p>Fishing charters</p>
+          <p data-i18n="contacts.bigblue.text">Fishing charters</p>
           <a href="https://bigbluevilankulo.com" target="_blank" rel="noopener">bigbluevilankulo.com</a>
         </div>
         <div class="contact-item">
           <h4>Wildlife Helicopters Mozambique</h4>
-          <p>Scenic helicopter flights over the islands and national park</p>
+          <p data-i18n="contacts.wildlifeheli.text">Scenic helicopter flights over the islands and national park</p>
           <a href="https://wa.me/258844866926" target="_blank" rel="noopener">WhatsApp +258 84 486 6926</a>
           <a href="mailto:whmreservations@gmail.com">whmreservations@gmail.com</a>
           <a href="https://wildlifeheli.com" target="_blank" rel="noopener">wildlifeheli.com</a>
         </div>
         <div class="contact-item">
           <h4>Odyssea Dive</h4>
-          <p>Scuba diving and courses</p>
+          <p data-i18n="contacts.odyssea.text">Scuba diving and courses</p>
           <a href="https://odysseadive.com" target="_blank" rel="noopener">odysseadive.com</a>
         </div>
         <div class="contact-item">
           <h4>The Bulldog Divers</h4>
-          <p>Scuba diving and courses</p>
+          <p data-i18n="contacts.bulldog.text">Scuba diving and courses</p>
           <a href="https://thebulldogdivers.com" target="_blank" rel="noopener">thebulldogdivers.com</a>
         </div>
         <div class="contact-item">
           <h4>APARCO</h4>
-          <p>Seahorse safari, run with the local fisheries committee</p>
+          <p data-i18n="contacts.aparco.text">Seahorse safari, run with the local fisheries committee</p>
           <a href="https://aparco.org/seahorseprotection" target="_blank" rel="noopener">aparco.org/seahorseprotection</a>
         </div>
         <div class="contact-item">
           <h4>Mozambique Horse Safari</h4>
-          <p>Horse riding and canoeing on the Guvuro river</p>
+          <p data-i18n="contacts.mhs.text">Horse riding and canoeing on the Guvuro river</p>
           <a href="https://mozambiquehorsesafari.com" target="_blank" rel="noopener">mozambiquehorsesafari.com</a>
         </div>
         <div class="contact-item">
           <h4>Joy</h4>
-          <p>Joy Play Park — mini golf, lawn bowls, paddle tennis, golf simulator</p>
+          <p data-i18n="contacts.joy.text">Joy Play Park — mini golf, lawn bowls, paddle tennis, golf simulator</p>
           <a href="https://joy-moz.africa" target="_blank" rel="noopener">joy-moz.africa</a>
         </div>
         <div class="contact-item">
           <h4>Mila Magic</h4>
-          <p>Floodlit padel court and coffee shop · @milamagic on Instagram and Facebook</p>
+          <p data-i18n="contacts.milamagic.text">Floodlit padel court and coffee shop · @milamagic on Instagram and Facebook</p>
           <a href="https://mila-padel.vercel.app" target="_blank" rel="noopener">mila-padel.vercel.app</a>
         </div>
         <div class="contact-item">
           <h4>Crispen</h4>
-          <p>Birdwatching tours and the Red Dunes sunset tour</p>
-          <p>Book at reception</p>
+          <p data-i18n="contacts.crispen.text">Birdwatching tours and the Red Dunes sunset tour</p>
+          <p data-i18n="common.bookAtReception">Book at reception</p>
         </div>
         <div class="contact-item">
           <h4>Faquiri and Raul Tours</h4>
-          <p>Tuk tuk cultural tours in town</p>
-          <p>Book at reception</p>
+          <p data-i18n="contacts.faquiri.text">Tuk tuk cultural tours in town</p>
+          <p data-i18n="common.bookAtReception">Book at reception</p>
         </div>
         <div class="contact-item">
           <h4>Sylvester, Silvestre Gallery</h4>
-          <p>Traditional weaving lessons, right outside Bahia Mar</p>
-          <a href="https://instagram.com/silvestrerodriguesmanhiqueg" target="_blank" rel="noopener">@silvestrerodriguesmanhiqueg on Instagram</a>
+          <p data-i18n="contacts.sylvester.text">Traditional weaving lessons, right outside Bahia Mar</p>
+          <a href="https://instagram.com/silvestrerodriguesmanhiqueg" target="_blank" rel="noopener">@silvestrerodriguesmanhiqueg <span data-i18n="common.onInstagram">on Instagram</span></a>
         </div>
       </div>
     </div>
@@ -1157,43 +1171,634 @@
 
   <section class="community">
     <div class="wrap">
-      <h2>Visit our school · Responsible tourism · Reception</h2>
+      <h2 data-i18n="community.title">Visit our school · Responsible tourism · Reception</h2>
       <div class="community-grid">
         <div>
-          <h3>Visit our school</h3>
-          <p>Bahia Mar's support of community preschools, which began in 2014, has empowered over 400 children to learn Portuguese before they commenced primary school. Bahia Mar has provided professional learn-through-play teacher training to local community volunteers who give their mornings to develop the minds, hearts and hands of local three to five-year-olds. Guests are invited to visit a school, meet the kids and share the experience — just ask at reception. It only takes six adults with big hearts to change the lives of over 100 children. <a href="https://bahiamarclub.com/bonguili" target="_blank" rel="noopener">bahiamarclub.com/bonguili</a></p>
+          <h3 data-i18n="community.school.title">Visit our school</h3>
+          <p data-i18n-html="community.school.text">Bahia Mar's support of community preschools, which began in 2014, has empowered over 400 children to learn Portuguese before they commenced primary school. Bahia Mar has provided professional learn-through-play teacher training to local community volunteers who give their mornings to develop the minds, hearts and hands of local three to five-year-olds. Guests are invited to visit a school, meet the kids and share the experience — just ask at reception. It only takes six adults with big hearts to change the lives of over 100 children. <a href="https://bahiamarclub.com/bonguili" target="_blank" rel="noopener">bahiamarclub.com/bonguili</a></p>
         </div>
         <div>
-          <h3>Responsible tourism</h3>
-          <p>Tourism has a big impact on a small community such as Vilankulo. We ask you to bear this in mind, to be a responsible tourist and to respect the local community. Seahorse poaching in the bay was once widespread. Signage along the Vilankulo coast was designed by APARCO, Bahia Mar, African Parks and the local authorities, and the seahorse tours now give the fishing community an alternative income.</p>
+          <h3 data-i18n="community.responsible.title">Responsible tourism</h3>
+          <p data-i18n="community.responsible.text">Tourism has a big impact on a small community such as Vilankulo. We ask you to bear this in mind, to be a responsible tourist and to respect the local community. Seahorse poaching in the bay was once widespread. Signage along the Vilankulo coast was designed by APARCO, Bahia Mar, African Parks and the local authorities, and the seahorse tours now give the fishing community an alternative income.</p>
         </div>
       </div>
       <div class="reception-box">
-        <h4>Reception</h4>
-        <p>Bahia Mar Club<br>Vilanculos, Inhambane Province<br>Mozambique<br>WhatsApp · cell +258 842 754 389</p>
+        <h4 data-i18n="community.reception.title">Reception</h4>
+        <p data-i18n-html="community.reception.address">Bahia Mar Club<br>Vilanculos, Inhambane Province<br>Mozambique<br>WhatsApp · cell +258 842 754 389</p>
       </div>
     </div>
   </section>
 
   <section class="disclaimer">
     <div class="wrap">
-      <h4>Disclaimer</h4>
+      <h4 data-i18n="disclaimer.title">Disclaimer</h4>
       <div class="disclaimer-grid">
-        <p>All activities listed here are operated by independent third parties. Guests take part at their own risk. Neither Bahia Mar nor its staff accepts liability for any injury, loss or damage to persons or property arising from participation in any activity, however caused.</p>
-        <p>Activity prices are subject to change and must be verified at the time of booking. All rates shown here are indicative only and were correct at the time of writing — please refer to each operator's own website for accurate, current rates. Bahia Mar is not responsible for pricing set by external activity operators, or for any difference between the rates shown here and an operator's own rates.</p>
+        <p data-i18n="disclaimer.text1">All activities listed here are operated by independent third parties. Guests take part at their own risk. Neither Bahia Mar nor its staff accepts liability for any injury, loss or damage to persons or property arising from participation in any activity, however caused.</p>
+        <p data-i18n="disclaimer.text2">Activity prices are subject to change and must be verified at the time of booking. All rates shown here are indicative only and were correct at the time of writing — please refer to each operator's own website for accurate, current rates. Bahia Mar is not responsible for pricing set by external activity operators, or for any difference between the rates shown here and an operator's own rates.</p>
       </div>
     </div>
   </section>
 </main>
 
 <footer class="site">
-  <div class="wish">We wish you a wonderful stay</div>
-  <div class="place-line">BAHIA MAR CLUB · VILANCULOS · MOZAMBIQUE · BAHIAMARCLUB.COM</div>
+  <div class="wish" data-i18n="footer.wish">We wish you a wonderful stay</div>
+  <div class="place-line" data-i18n="footer.placeline">BAHIA MAR CLUB · VILANCULOS · MOZAMBIQUE · BAHIAMARCLUB.COM</div>
 </footer>
 
 <script src="https://unpkg.com/maplibre-gl@5.6.1/dist/maplibre-gl.js"></script>
 <script>
 (function(){
+  var I18N = {
+    en: {
+      'header.place': 'VILANCULOS · MOZAMBIQUE',
+      'hero.title': 'Activities in Vilanculos and the Bazaruto Archipelago',
+      'hero.lead': 'Vilankulo and the Bazaruto Archipelago are world-famous for many beach holiday activities. Most are centred around the Indian Ocean which laps our shores with island trips, game fishing, scuba diving, kite-boarding and whale watching to name but a few.',
+      'hero.howtobook': '<strong>How to book:</strong> activities are booked directly with the operator, or with the help of our reception once you\'re here. Some activities require a minimum number of participants.',
+      'hero.season.label': 'Season',
+      'hero.season.value': 'Activities run year-round',
+      'hero.currency.label': 'Currency',
+      'hero.currency.value': 'Metical (MZN) · USD widely quoted',
+      'hero.parkfees.label': 'Park fees',
+      'hero.parkfees.value': 'Some island trips charge a park entry fee separately — confirm when booking',
+
+      'context.islands.title': 'Trips to the islands',
+      'context.islands.text': 'There are several trips to the islands and other interesting spots. These trips can be done by traditional dhow to the closest areas like Magaruque island, Shell island and the South point of Benguerra; or by speedboat to the North point of Benguerra, Bazaruto island, Paradise island and Bangue island. We can advise you and offer you the best recommendations.',
+      'context.park.title': 'A protected archipelago',
+      'context.park.text': 'The islands and surrounding waters make up the Bazaruto Archipelago National Park, a protected marine reserve. A park entry fee applies to every visit. Some operators include it in their rate and others charge it separately on the day, so please confirm what is included when you book.',
+      'context.drone.title': 'Drones are not permitted',
+      'context.drone.text': 'Flying a drone inside Bazaruto Archipelago National Park is prohibited without formal written authorisation from the Department of Defence and the Civil Aviation Authority of Mozambique, validated by the Park Administration. Unauthorised drones are confiscated and returned only after payment of a substantial fine. Please leave your drone at the hotel unless you hold current permits. For the national rules, see <a href="https://www.drone-laws.com" target="_blank" rel="noopener">drone-laws.com</a>.',
+      'context.malaria.title': 'Malaria precautions',
+      'context.malaria.text': 'Mozambique carries a malaria risk all year round, including Vilanculos and the islands. Please consult your doctor or a travel clinic about antimalarial medication well before you travel, and bring mosquito repellent and long, light clothing to wear in the evenings. All beds at Bahia Mar are fitted with mosquito nets.',
+
+      'map.title': 'Where everything is',
+      'map.intro': 'Click a pin for details. Switch the map style below.',
+      'map.style.streets': 'Streets',
+      'map.style.bright': 'Bright',
+      'map.style.minimal': 'Minimal',
+      'map.caption': 'Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors, tiles via <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>.',
+
+      'rates.title': 'Rates at a glance',
+      'rates.intro': 'Indicative only — confirm with the operator before booking.',
+      'rates.th.activity': 'Activity',
+      'rates.th.rate': 'Rate',
+      'rates.th.operator': 'Operator',
+      'rates.bazaruto-speedboat.rate': 'from $130',
+      'rates.dhow-trip.rate': 'from $100',
+      'rates.whale-watching.rate': '$150 per person',
+      'rates.seahorse-safari.operator': 'APARCO — local fisheries committee',
+      'rates.padel.rate': 'from 800 MTn (about $13)',
+      'rates.kitesurfing.rate': 'from $110 pp',
+      'rates.kitesurfing.operator': 'Wild Africa Mozambique, with the Kitesurf Centre',
+      'rates.birdwatching.rate': '$25 per person',
+      'rates.tuktuk-tour.rate': '$25 pp · $50 with lunch',
+      'rates.weaving-lesson.rate': '$15 pp',
+
+      'activities.title': 'The activities',
+      'activities.noresults': 'No activities match these filters.',
+      'planner.title': 'Plan your stay',
+      'planner.intro': 'Tell us how many nights you\'re here and we\'ll suggest what to book, most popular first.',
+      'planner.nights': 'Nights:',
+      'chip.all': 'All',
+      'chip.onsite': 'On Site',
+      'chip.islands': 'Islands',
+      'chip.ocean': 'Ocean',
+      'chip.land': 'Land',
+      'chip.culture': 'Culture',
+
+      'common.free': 'Free',
+      'common.morning': 'Morning',
+      'common.anyWeather': 'Any weather',
+      'common.onRequest': 'On request',
+      'common.noCharge': 'No charge',
+      'common.arrangedByReception': 'Arranged by reception',
+      'common.bahiaMarOnSite': 'Bahia Mar — on site',
+      'common.receptionPhone': 'Reception +258 842 754 389',
+      'common.details': 'Details',
+      'common.fullDay': 'Full day',
+      'common.bookDayAhead': 'Book a day ahead',
+      'common.byArrangement': 'By arrangement',
+      'common.bookAhead': 'Book ahead',
+      'common.perBoat': 'Per boat',
+      'common.halfDay': 'Half day',
+      'common.tideDependent': 'Tide dependent',
+      'common.windDependent': 'Wind dependent',
+      'common.windyDay': 'Windy day',
+      'common.walkingDistance': 'Walking distance',
+      'common.2hours': '2 hours',
+      'common.lateAfternoon': 'Late afternoon',
+      'common.earlyMorning': 'Early morning',
+      'common.bookAtReception': 'Book at reception',
+      'common.onInstagram': 'on Instagram',
+
+      'fact.duration': 'Duration',
+      'fact.price': 'Price',
+      'fact.operator': 'Operator',
+      'fact.contact': 'Contact',
+      'fact.website': 'Website',
+
+      'month.jan': 'Jan', 'month.feb': 'Feb', 'month.mar': 'Mar', 'month.apr': 'Apr',
+      'month.may': 'May', 'month.jun': 'Jun', 'month.jul': 'Jul', 'month.aug': 'Aug',
+      'month.sep': 'Sep', 'month.oct': 'Oct', 'month.nov': 'Nov', 'month.dec': 'Dec',
+
+      'card.bonguile-preschool.title': 'Bonguile Preschool',
+      'card.bonguile-preschool.teaser': 'Visit the preschool Bahia Mar funds with ParCo — over 60 children a year get early education, meals and learning resources.',
+      'card.bonguile-preschool.duration': 'A morning',
+      'card.bonguile-preschool.details': 'Bahia Mar proudly partners with ParCo, a local NGO focused on community development. With generous support from our guests, we fund the Bonguile Preschool, providing over 60 children each year with quality early education, nutritious meals, and essential learning resources. In a region where many children stay home until age six, this program gives them a vital head start — building skills in Portuguese, socialization, early math, and literacy. Thanks to ongoing guest contributions, our teachers receive consistent pay, and the school remains a safe, welcoming place, even when local families face financial hardship. Visitors often enjoy stopping by the preschool to connect with the children through games and shared joy.',
+      'card.bonguile-preschool.good': '<strong>Good to know:</strong> Want to visit the school? Just ask at reception — it\'s free and unforgettable.',
+
+      'card.spa.title': 'Bahia Mar Spa',
+      'card.spa.teaser': 'Massages, facials, body therapies and signature spa rituals, in a peaceful oceanfront setting on site.',
+      'card.spa.duration': 'By appointment',
+      'card.spa.details': 'Step into the Bahia Mar Spa, where tranquility and care come together in a peaceful oceanfront setting. Our treatments are rooted in a holistic philosophy, combining natural ingredients, skilled therapists, and calming surroundings to help you relax deeply and reconnect with yourself. Choose from a selection of massages, facials, body therapies, or indulge in one of our signature spa rituals as part of your personal wellness journey.',
+      'card.spa.good': '<strong>Good to know:</strong> Book your treatment at reception. The full treatment list and prices are on the spa price list.',
+
+      'card.gym.title': 'Bahia Mar Gym',
+      'card.gym.teaser': 'A fully equipped, air-conditioned gym on site, with certified personal trainers and fitness retreats.',
+      'card.gym.duration': 'Open daily',
+      'card.gym.details': 'Our fully equipped gym offers modern machines, free weights, and a calming, air-conditioned space to help you feel your best. Join one of our fitness retreats, train at your own pace, or work with our certified personal trainers to meet your goals. Whether you\'re maintaining your routine or starting a new one, we\'re here to support your fitness journey every step of the way.',
+      'card.gym.good': '<strong>Good to know:</strong> Class schedule and prices are on the gym schedule and price list. Book your spot at reception.',
+
+      'card.yoga.title': 'Bahia Mar Yoga',
+      'card.yoga.teaser': 'Studio classes at 08:00 — aerial yoga on Mondays and Fridays, Hatha-Vinyasa on Wednesdays. Private sessions too.',
+      'card.yoga.duration': 'Classes at 08:00',
+      'card.yoga.details': 'At Bahia Mar, yoga is not just a practice, but a pathway to presence. Rooted in ancient wisdom and guided by experienced instructors, our sessions integrate breathwork, mindful movement, and meditation to create a holistic experience of inner stillness and physical vitality. Regular studio classes run at 08:00 — aerial yoga on Mondays and Fridays, Hatha-Vinyasa on Wednesdays.',
+      'card.yoga.good': '<strong>Good to know:</strong> Book your spot at reception.',
+
+      'card.bazaruto-speedboat.title': 'Speedboat island day trips',
+      'card.bazaruto-speedboat.teaser': 'Bazaruto and Two Mile Reef, or Santa Carolina — full days out with Wild Africa Mozambique, snorkelling, park fees and lunch included.',
+      'card.bazaruto-speedboat.rate1': 'Bazaruto &amp; Two Mile Reef (park fees incl., pp)',
+      'card.bazaruto-speedboat.rate2': 'Santa Carolina / Paradise Island (pp)',
+      'card.bazaruto-speedboat.rate3': 'Private charter, up to 14',
+      'card.bazaruto-speedboat.details': 'The trips include national park fees, snorkelling equipment, shade, chairs and table on the beach, soft drinks and a fresh fish lunch cooked on the beach. The Bazaruto day snorkels Two Mile Reef — the \'Aquarium\' — which has diverse coral and thousands of tropical fish, from tiny clownfish to large wrasses and parrotfish; look for octopus, lionfish and lobster. It also takes in the climb up the Bazaruto dune, with a slow cruise along Benguerra on the way back in the hope of flamingos. Santa Carolina is the only deserted island in the archipelago, with an abandoned 1950s hotel and reefs you can snorkel straight off the shore. A private charter on Mothassane takes up to 14 people to the island or islands of your choice, with catering from $20 per person.',
+      'card.bazaruto-speedboat.good': '<strong>Good to know:</strong> Snorkelling is part of both day trips, with equipment provided. Children under 10 get a 50% discount. Departure times move with the tide. Dolphins are often seen on the way out or back.',
+
+      'card.dhow-trip.title': 'Dhow island day trips',
+      'card.dhow-trip.teaser': 'Traditional dhow sailing to Magaruque or Bazaruto with Sailaway, who have worked the archipelago since 1997.',
+      'card.dhow-trip.rate1': 'Magaruque, min 3 persons (pp, park fees excl.)',
+      'card.dhow-trip.rate2': 'Magaruque, 2 persons (pp)',
+      'card.dhow-trip.rate3': 'Bazaruto, min 4 persons (pp)',
+      'card.dhow-trip.rate4': 'Bazaruto, 2 persons (pp)',
+      'card.dhow-trip.details': 'Magaruque is the closest island to Vilankulo, with easy drift snorkelling off the base reef, beaches to explore and dunes to climb on the eastern side. Bazaruto is further out, about two and a half hours\' sailing, with spectacular dunes on the south point; snorkelling on this trip is at Two Mile Reef, tides permitting, and there is drifting off the south point of Bazaruto with the current. Both safaris include a seafood lunch on the beach, snacks on route, refreshments and snorkelling equipment, and exclude park entry fees.',
+      'card.dhow-trip.good': '<strong>Good to know:</strong> Two Mile Reef is reached on the Bazaruto trip when the tides of the day allow. Children under 12 are half price. Departure times move with the tide. Sailaway also run sunset safaris and multi-day island trips — see their site.',
+
+      'card.helicopter-flights.title': 'Helicopter flights over the archipelago',
+      'card.helicopter-flights.teaser': 'Scenic flights over the islands and the national park with Wildlife Helicopters Mozambique.',
+      'card.helicopter-flights.details': 'Wildlife Helicopters Mozambique fly scenic routes around the islands and the Bazaruto Archipelago National Park — the sandbanks, the dunes and the channels seen from the air. Contact them for routes, flight times and rates: WhatsApp +258 84 486 6926 or whmreservations@gmail.com. Reception can also arrange it.',
+
+      'card.deep-sea-fishing.title': 'Deep sea and game fishing',
+      'card.deep-sea-fishing.teaser': 'Marlin, sailfish, tuna, wahoo, dorado and GTs, year-round, on fully rigged sport fishers out of Vilankulos.',
+      'card.deep-sea-fishing.duration': 'Full day, up to 10 hours',
+      'card.deep-sea-fishing.rate1': 'FishBazaruto, 38ft SuperCat — full day, 10hrs, max 6 anglers',
+      'card.deep-sea-fishing.details': 'FishBazaruto is run by Captain Duarte Rato, who has fished the archipelago for 25 years. Their 38ft SuperCat is the largest sport fisher working out of Vilankulos, with a 16ft beam and space for six anglers plus three crew. The day rate covers captain and crew, conventional tackle and terminal gear, bait, fuel, ice, fishing licences and park fees, breakfast rolls and fruit, and an onboard barbecue for up to four (then $25 per person). Drinks are excluded, though cooler boxes, water and ice are provided. Heavy tackle marlin seasons run May to June and September to mid-December. Big Blue Vilankulo also run charters out of town — see their site for boats and rates.',
+      'card.deep-sea-fishing.good': '<strong>Good to know:</strong> FishBazaruto: WhatsApp +258 84 639 0466. Reception can put you in touch with either operator.',
+
+      'card.scuba-diving.title': 'Scuba diving',
+      'card.scuba-diving.tag2': 'Certification available',
+      'card.scuba-diving.teaser': 'Daily double-tank reef dives around the archipelago, with a light lunch between dives. All levels welcome.',
+      'card.scuba-diving.duration': 'Half day per outing',
+      'card.scuba-diving.details': 'Odyssea Dive and The Bulldog Divers are the two established centres in town. Bulldog run daily double-tank reef dives around the Bazaruto Archipelago with a light lunch between dives, and marine life from turtles to manta rays; they also offer dive courses and welcome all levels. Contact either directly for current rates and the week\'s schedule, or ask reception to arrange it.',
+      'card.scuba-diving.good': '<strong>Good to know:</strong> Two Mile Reef, off the eastern shore of Benguerra, has moray eels, rays and white-tip reef sharks alongside the coral. Leave 18–24 hours between your last dive and any flight.',
+
+      'card.whale-watching.title': 'Whale watching',
+      'card.whale-watching.tag2': 'July – October',
+      'card.whale-watching.teaser': 'Humpbacks on migration, seen as part of a Bazaruto day trip rather than a separate outing.',
+      'card.whale-watching.details': 'Humpback whales move up and down this stretch of coast on migration in the second half of the year. Whale watching is incorporated into a Bazaruto day trip with Wild Africa Mozambique rather than run as a trip of its own. Dolphins may be seen on the way to or from any island trip; there is no separate dolphin-watching outing.',
+      'card.whale-watching.good': '<strong>Good to know:</strong> Sightings are never guaranteed. Operators keep a respectful distance from the animals.',
+
+      'card.seahorse-safari.title': 'Seahorse safari',
+      'card.seahorse-safari.teaser': 'A snorkelling tour on a local dhow to the shallow seagrass beds where the bay\'s seahorses live.',
+      'card.seahorse-safari.duration': 'About 2 hours',
+      'card.seahorse-safari.details': 'The local fisheries committee leads tours on traditional dhows out to the shallow seagrass habitats where seahorses can be observed. Three of the world\'s fifty-plus seahorse species are found here; two are listed as vulnerable on the IUCN Redlist. The tours grew out of a 2018 campaign, run with the fisheries authorities and supported by Bahia Mar, to end seahorse poaching in the bay — the income they generate is what makes protection work.',
+      'card.seahorse-safari.good': '<strong>Good to know:</strong> Shallow, gentle and suitable for families. Timed to the tide, so departures are early morning or late afternoon.',
+
+      'card.padel.title': 'Padel at Mila Magic',
+      'card.padel.tag1': '60 minutes',
+      'card.padel.tag3': 'Floodlit',
+      'card.padel.teaser': 'Play. Connect. Enjoy. A floodlit padel court within walking distance of Bahia Mar — fun for everyone, all levels welcome.',
+      'card.padel.duration': '60 minutes per booking',
+      'card.padel.rate1': 'Off-peak, per hour',
+      'card.padel.rate2': 'Peak, per hour',
+      'card.padel.details': 'Where sport meets lifestyle. A floodlit court a short walk from Bahia Mar, so you can play into the evening — bring friends, make memories. Booking is online and takes seconds. There is a coffee shop on site for amazing coffee, designer sandwiches and health smoothies. Find them as @milamagic on Instagram and Facebook.',
+      'card.padel.good': '<strong>Good to know:</strong> Courts are booked in 60 minute slots through their online booking page.',
+
+      'card.kitesurfing.title': 'Kitesurfing courses',
+      'card.kitesurfing.tag2': 'Same day only',
+      'card.kitesurfing.teaser': 'IKO-registered courses in the flat, shallow water of the bay. Wind dependent — booked on the day, not in advance.',
+      'card.kitesurfing.duration': '1 to 3 days',
+      'card.kitesurfing.windcal': 'Wind calendar',
+      'card.kitesurfing.peakwind': 'Peak wind',
+      'card.kitesurfing.goodwind': 'Good wind',
+      'card.kitesurfing.lightwind': 'Lighter, less reliable',
+      'card.kitesurfing.caveat': 'These are seasonal averages, not a forecast. Wind varies day to day, even in peak months — don\'t plan a trip around guaranteed kitesurfing. Treat it as a bonus if conditions are good during your stay.',
+      'card.kitesurfing.rate1': 'Day 1 course (pp)',
+      'card.kitesurfing.rate2': 'Day 2 course (pp)',
+      'card.kitesurfing.rate3': 'Day 3 course (pp)',
+      'card.kitesurfing.rate4': 'Private lesson, per hour',
+      'card.kitesurfing.details': 'Courses are designed to teach you in the fastest and safest way, and on completion you are registered on the IKO system, which lets you rent equipment anywhere in the world. Day 1 covers safety, site assessment, reading the wind, setting up an inflatable kite, launching and landing, kite control and body dragging. Day 2 adds dragging upwind and board starts. Day 3 masters board starts and speed control by edging. Private lessons suit any level, with 10% off three hours.',
+      'card.kitesurfing.good': '<strong>Good to know:</strong> Kitesurfing depends on the wind, so it cannot be booked ahead — ask on the day. Full kit hire $30 per hour or $100 per day; stand-up paddleboards $10 per hour.',
+
+      'card.horse-riding.title': 'Horse riding on the beach',
+      'card.horse-riding.teaser': 'Rides on the beach and inland with Mozambique Horse Safari.',
+      'card.horse-riding.duration': 'See operator',
+      'card.horse-riding.details': 'Mozambique Horse Safari run the riding here. Rides are timed to the tide, so reception will confirm times and rates for the days you are with us, or you can see their site and contact them directly.',
+
+      'card.canoeing-guvuro.title': 'Canoeing on the Guvuro river',
+      'card.canoeing-guvuro.teaser': 'Paddling the river inland from the coast, with Mozambique Horse Safari.',
+      'card.canoeing-guvuro.details': 'Canoeing on the Guvuro river with Mozambique Horse Safari — a quiet alternative to the ocean activities. Contact them directly for rates and departure times, or book through reception.',
+
+      'card.red-dunes-sunset.title': 'Sunset tour at the Red Dunes',
+      'card.red-dunes-sunset.teaser': 'Sundowners on the red dunes with Crispen. Includes water, cold drinks or local beer, snacks and transport.',
+      'card.red-dunes-sunset.details': 'Sunset Tour at the Red Dunes with Crispen. Includes water, cold drinks or local beer, snacks and transport.',
+      'card.red-dunes-sunset.good': '<strong>Good to know:</strong> Book at reception the day before so Crispen can arrange transport.',
+
+      'card.birdwatching.title': 'Birdwatching tours',
+      'card.birdwatching.teaser': 'A tour around the lakes with Crispen for the most representative bird species of the area.',
+      'card.birdwatching.details': 'Tour with Crispen for the most representative bird species that habitat in this area. Tour around the lakes. Includes a bottle of water and transport.',
+      'card.birdwatching.good': '<strong>Good to know:</strong> Early morning is the best time at the lakes.',
+
+      'card.quad-biking.title': 'Quad biking and dune trips',
+      'card.quad-biking.tag1': '1–2 hours',
+      'card.quad-biking.teaser': 'Guided quad routes along the coastal tracks, dunes and inland palm groves.',
+      'card.quad-biking.details': 'Routes follow existing sand tracks behind the beach and out into the palm groves, with a guide leading. Reception will confirm the operator and rates for the days you are here.',
+      'card.quad-biking.good': '<strong>Good to know:</strong> Riding on dune vegetation is not permitted; guides keep to marked tracks.',
+
+      'card.joy-play-park.title': 'Joy Play Park',
+      'card.joy-play-park.tag1': 'An afternoon',
+      'card.joy-play-park.teaser': 'A place of fun for the balance of your time — mini golf, lawn bowls, paddle tennis and a golf simulator.',
+      'card.joy-play-park.duration': 'An hour to a whole afternoon',
+      'card.joy-play-park.details': 'Vilanculo has always catered for water, beach, fishing, island trips and diving activities. But what about the balance of time? We created a place of fun with Joy Park. Mini golf — 18 unfilled and exciting holes for the young and old. Lawn bowls — set on artificial grass for the perfect game. Paddle tennis — come get some relaxing exercise with your friends. Joy Golf — for the golfers having withdrawal symptoms we have a golf simulator to ease the pain. For refreshments the Banca is right there to provide in all your needs.',
+      'card.joy-play-park.good': '<strong>Good to know:</strong> Open Monday to Saturday. Book a court through their online booking page, or ask reception to arrange it.',
+
+      'card.tuktuk-tour.title': 'Tuk tuk cultural tour',
+      'card.tuktuk-tour.tag3': 'Cash for markets',
+      'card.tuktuk-tour.teaser': 'A tour of town by tuk tuk with Faquiri and Raul — markets, streets and the working side of Vilanculos.',
+      'card.tuktuk-tour.duration': '2 hours, or 4 hours with lunch',
+      'card.tuktuk-tour.details': 'Tuk Tuk Cultural Tours in town. $25 per person for a 2h tour, or $50 per person for a 4h tour with lunch included.',
+      'card.tuktuk-tour.good': '<strong>Good to know:</strong> Ask before photographing people. The fish market is busiest in the morning.',
+
+      'card.weaving-lesson.title': 'Traditional weaving lesson',
+      'card.weaving-lesson.tag1': '1 hour',
+      'card.weaving-lesson.tag3': 'Materials provided',
+      'card.weaving-lesson.teaser': 'Learn traditional weaving with Sylvester, a master weaver, at the Silvestre Gallery just outside Bahia Mar, and weave your own souvenir to take home.',
+      'card.weaving-lesson.details': 'Sylvester is a master weaver working right outside the hotel at the Silvestre Gallery. In a one-hour lesson he\'ll teach you the basics of traditional Mozambican weaving, and you\'ll leave with something you\'ve made yourself. All materials are provided and lessons are taught in English.',
+      'card.weaving-lesson.good': '<strong>Good to know:</strong> The gallery is a short walk from the hotel gate. Ask at reception to arrange a time, or contact Sylvester directly on Instagram.',
+
+      'eating.title': 'Eating out in town',
+      'eating.intro': 'Reception can book a table.',
+      'eating.bahiamar.title': 'Bahia Mar Restaurant',
+      'eating.bahiamar.text': 'Our own restaurant, on site at the hotel. At Bahia Mar, food is a vital part of your wellness and enjoyment. Our kitchen is committed to using fresh, locally sourced ingredients to craft meals that are both delicious and nourishing. From traditional Mozambican dishes to healthy spa-inspired options and à la carte selections, every plate reflects our dedication to quality, taste, and mindful dining. We\'re also happy to accommodate special dietary needs.',
+      'eating.bahiamar.link': 'see the menu and book a table',
+      'eating.casamika.text': 'Dishes with fresh and seasonal ingredients for you to discover new flavours. Presentation, quality and service are their priority. They offer a small fixed menu to respect the freshness of the ingredients. Open Wednesday to Saturday.',
+      'eating.kasumi.text': 'Japanese Bar &amp; Restaurant. Authentic Japanese cuisine served in Paradise. Open Wednesday to Monday.',
+      'eating.vbl.title': 'Vilanculos Beach Lodge',
+      'eating.vbl.text': 'The spacious restaurant offers the choice of dining indoors, or out on the patio under well-designed, attractive shade sails. Traditional Mozambican, Portuguese and international fare is served.',
+      'eating.samara.text': 'Right on the beach. The best fresh seafood and meat dishes are cooked on charcoal.',
+      'eating.kilimanjaro.text': 'Since 2012, Kilimanjaro Cafe has served the Vilanculos community and tourists with a passion for food, coffee, people and service — quality and value-for-money food &amp; coffee.',
+      'eating.zombie.title': 'Zombie Cucumber',
+      'eating.zombie.text': 'Known as the best pizza in town. The pizzas are cooked in a real wooden pizza oven. Other dishes are also served.',
+      'eating.tabua.text': 'Great food cooked in a real Mozambican atmosphere. Fresh ingredients, all dishes served on a Tabua (wood plate). The fried crab is unique, and the grilled chicken and quail are to die for.',
+      'eating.casbah.text': 'Seafood restaurant and bar right on the beach. With your feet on the sand you can taste different dishes and one of the best pizzas in town.',
+
+      'contacts.title': 'Operator contacts',
+      'contacts.intro': 'Book direct, or through reception.',
+      'contacts.bahiamar.title': 'Bahia Mar Reception',
+      'contacts.bahiamar.text': 'Spa, gym, yoga, the restaurant, school visits — and booking anything on this list',
+      'contacts.bahiamar.phone': 'WhatsApp / cell +258 842 754 389',
+      'contacts.wildafrica.text': 'Speedboat island trips, whale watching, kitesurfing, private charter',
+      'contacts.sailaway.text': 'Traditional dhow island day trips',
+      'contacts.fishbazaruto.text': 'Game and billfish charters, 38ft SuperCat',
+      'contacts.bigblue.text': 'Fishing charters',
+      'contacts.wildlifeheli.text': 'Scenic helicopter flights over the islands and national park',
+      'contacts.odyssea.text': 'Scuba diving and courses',
+      'contacts.bulldog.text': 'Scuba diving and courses',
+      'contacts.aparco.text': 'Seahorse safari, run with the local fisheries committee',
+      'contacts.mhs.text': 'Horse riding and canoeing on the Guvuro river',
+      'contacts.joy.text': 'Joy Play Park — mini golf, lawn bowls, paddle tennis, golf simulator',
+      'contacts.milamagic.text': 'Floodlit padel court and coffee shop · @milamagic on Instagram and Facebook',
+      'contacts.crispen.text': 'Birdwatching tours and the Red Dunes sunset tour',
+      'contacts.faquiri.text': 'Tuk tuk cultural tours in town',
+      'contacts.sylvester.text': 'Traditional weaving lessons, right outside Bahia Mar',
+
+      'community.title': 'Visit our school · Responsible tourism · Reception',
+      'community.school.title': 'Visit our school',
+      'community.school.text': 'Bahia Mar\'s support of community preschools, which began in 2014, has empowered over 400 children to learn Portuguese before they commenced primary school. Bahia Mar has provided professional learn-through-play teacher training to local community volunteers who give their mornings to develop the minds, hearts and hands of local three to five-year-olds. Guests are invited to visit a school, meet the kids and share the experience — just ask at reception. It only takes six adults with big hearts to change the lives of over 100 children. <a href="https://bahiamarclub.com/bonguili" target="_blank" rel="noopener">bahiamarclub.com/bonguili</a>',
+      'community.responsible.title': 'Responsible tourism',
+      'community.responsible.text': 'Tourism has a big impact on a small community such as Vilankulo. We ask you to bear this in mind, to be a responsible tourist and to respect the local community. Seahorse poaching in the bay was once widespread. Signage along the Vilankulo coast was designed by APARCO, Bahia Mar, African Parks and the local authorities, and the seahorse tours now give the fishing community an alternative income.',
+      'community.reception.title': 'Reception',
+      'community.reception.address': 'Bahia Mar Club<br>Vilanculos, Inhambane Province<br>Mozambique<br>WhatsApp · cell +258 842 754 389',
+
+      'disclaimer.title': 'Disclaimer',
+      'disclaimer.text1': 'All activities listed here are operated by independent third parties. Guests take part at their own risk. Neither Bahia Mar nor its staff accepts liability for any injury, loss or damage to persons or property arising from participation in any activity, however caused.',
+      'disclaimer.text2': 'Activity prices are subject to change and must be verified at the time of booking. All rates shown here are indicative only and were correct at the time of writing — please refer to each operator\'s own website for accurate, current rates. Bahia Mar is not responsible for pricing set by external activity operators, or for any difference between the rates shown here and an operator\'s own rates.',
+
+      'footer.wish': 'We wish you a wonderful stay',
+      'footer.placeline': 'BAHIA MAR CLUB · VILANCULOS · MOZAMBIQUE · BAHIAMARCLUB.COM'
+    },
+    pt: {
+      'header.place': 'VILANCULOS · MOÇAMBIQUE',
+      'hero.title': 'Atividades em Vilanculos e no Arquipélago de Bazaruto',
+      'hero.lead': 'Vilankulo e o Arquipélago de Bazaruto são mundialmente conhecidos por inúmeras atividades de férias na praia. A maioria tem como pano de fundo o Oceano Índico que banha a nossa costa, com passeios às ilhas, pesca desportiva, mergulho, kitesurf e observação de baleias, entre tantas outras.',
+      'hero.howtobook': '<strong>Como reservar:</strong> as atividades reservam-se diretamente com o operador, ou com a ajuda da nossa receção assim que chegar. Algumas atividades exigem um número mínimo de participantes.',
+      'hero.season.label': 'Época',
+      'hero.season.value': 'As atividades decorrem todo o ano',
+      'hero.currency.label': 'Moeda',
+      'hero.currency.value': 'Metical (MZN) · USD amplamente aceite',
+      'hero.parkfees.label': 'Taxas do parque',
+      'hero.parkfees.value': 'Alguns passeios às ilhas cobram a taxa de entrada no parque em separado — confirme no momento da reserva',
+
+      'context.islands.title': 'Passeios às ilhas',
+      'context.islands.text': 'Há vários passeios às ilhas e a outros locais de interesse. Estes passeios podem ser feitos em dhow tradicional até às zonas mais próximas, como a ilha de Magaruque, a ilha Shell e a ponta sul de Benguerra; ou de lancha rápida até à ponta norte de Benguerra, à ilha de Bazaruto, à ilha Paraíso e à ilha de Bangue. Teremos todo o gosto em aconselhá-lo e em oferecer-lhe as melhores recomendações.',
+      'context.park.title': 'Um arquipélago protegido',
+      'context.park.text': 'As ilhas e as águas circundantes constituem o Parque Nacional do Arquipélago de Bazaruto, uma reserva marinha protegida. Aplica-se uma taxa de entrada no parque a cada visita. Alguns operadores incluem-na na tarifa e outros cobram-na à parte no próprio dia, por isso confirme o que está incluído ao reservar.',
+      'context.drone.title': 'Não é permitido o uso de drones',
+      'context.drone.text': 'Voar com um drone dentro do Parque Nacional do Arquipélago de Bazaruto é proibido sem autorização formal e por escrito do Ministério da Defesa e da Autoridade de Aviação Civil de Moçambique, validada pela Administração do Parque. Os drones não autorizados são confiscados e só são devolvidos após o pagamento de uma multa substancial. Por favor, deixe o seu drone no hotel, a menos que possua licenças válidas. Para consultar a regulamentação nacional, veja <a href="https://www.drone-laws.com" target="_blank" rel="noopener">drone-laws.com</a>.',
+      'context.malaria.title': 'Precauções contra a malária',
+      'context.malaria.text': 'Moçambique apresenta risco de malária durante todo o ano, incluindo em Vilanculos e nas ilhas. Consulte o seu médico ou uma clínica de viagem sobre medicação antimalárica com bastante antecedência, e traga repelente de mosquitos e roupa comprida e leve para usar ao entardecer. Todas as camas da Bahia Mar estão equipadas com redes mosquiteiras.',
+
+      'map.title': 'Onde fica tudo',
+      'map.intro': 'Clique num marcador para ver os detalhes. Mude o estilo do mapa abaixo.',
+      'map.style.streets': 'Ruas',
+      'map.style.bright': 'Vivo',
+      'map.style.minimal': 'Minimalista',
+      'map.caption': 'Dados do mapa © colaboradores do <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, mapas via <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>.',
+
+      'rates.title': 'Tarifário resumido',
+      'rates.intro': 'Valores meramente indicativos — confirme com o operador antes de reservar.',
+      'rates.th.activity': 'Atividade',
+      'rates.th.rate': 'Tarifa',
+      'rates.th.operator': 'Operador',
+      'rates.bazaruto-speedboat.rate': 'a partir de $130',
+      'rates.dhow-trip.rate': 'a partir de $100',
+      'rates.whale-watching.rate': '$150 por pessoa',
+      'rates.seahorse-safari.operator': 'APARCO — comité local de pescadores',
+      'rates.padel.rate': 'a partir de 800 MTn (cerca de $13)',
+      'rates.kitesurfing.rate': 'a partir de $110 p/pessoa',
+      'rates.kitesurfing.operator': 'Wild Africa Mozambique, com o Kitesurf Centre',
+      'rates.birdwatching.rate': '$25 por pessoa',
+      'rates.tuktuk-tour.rate': '$25 p/pessoa · $50 com almoço',
+      'rates.weaving-lesson.rate': '$15 p/pessoa',
+
+      'activities.title': 'As atividades',
+      'activities.noresults': 'Nenhuma atividade corresponde a estes filtros.',
+      'planner.title': 'Planeie a sua estadia',
+      'planner.intro': 'Diga-nos quantas noites vai ficar e sugerimos o que reservar, começando pelas mais populares.',
+      'planner.nights': 'Noites:',
+      'chip.all': 'Todas',
+      'chip.onsite': 'No Hotel',
+      'chip.islands': 'Ilhas',
+      'chip.ocean': 'Oceano',
+      'chip.land': 'Terra',
+      'chip.culture': 'Cultura',
+
+      'common.free': 'Grátis',
+      'common.morning': 'Manhã',
+      'common.anyWeather': 'Qualquer tempo',
+      'common.onRequest': 'Sob consulta',
+      'common.noCharge': 'Sem custo',
+      'common.arrangedByReception': 'Organizado pela receção',
+      'common.bahiaMarOnSite': 'Bahia Mar — no hotel',
+      'common.receptionPhone': 'Receção +258 842 754 389',
+      'common.details': 'Detalhes',
+      'common.fullDay': 'Dia inteiro',
+      'common.bookDayAhead': 'Reservar com um dia de antecedência',
+      'common.byArrangement': 'A combinar',
+      'common.bookAhead': 'Reservar com antecedência',
+      'common.perBoat': 'Por barco',
+      'common.halfDay': 'Meio dia',
+      'common.tideDependent': 'Depende da maré',
+      'common.windDependent': 'Depende do vento',
+      'common.windyDay': 'Dia de vento',
+      'common.walkingDistance': 'A pé do hotel',
+      'common.2hours': '2 horas',
+      'common.lateAfternoon': 'Final da tarde',
+      'common.earlyMorning': 'Início da manhã',
+      'common.bookAtReception': 'Reservar na receção',
+      'common.onInstagram': 'no Instagram',
+
+      'fact.duration': 'Duração',
+      'fact.price': 'Preço',
+      'fact.operator': 'Operador',
+      'fact.contact': 'Contacto',
+      'fact.website': 'Website',
+
+      'month.jan': 'Jan', 'month.feb': 'Fev', 'month.mar': 'Mar', 'month.apr': 'Abr',
+      'month.may': 'Mai', 'month.jun': 'Jun', 'month.jul': 'Jul', 'month.aug': 'Ago',
+      'month.sep': 'Set', 'month.oct': 'Out', 'month.nov': 'Nov', 'month.dec': 'Dez',
+
+      'card.bonguile-preschool.title': 'Infantário Bonguile',
+      'card.bonguile-preschool.teaser': 'Visite o infantário que a Bahia Mar financia em parceria com a ParCo — mais de 60 crianças por ano recebem educação pré-escolar, refeições e material pedagógico.',
+      'card.bonguile-preschool.duration': 'Uma manhã',
+      'card.bonguile-preschool.details': 'A Bahia Mar tem orgulho em ser parceira da ParCo, uma ONG local dedicada ao desenvolvimento comunitário. Com o generoso apoio dos nossos hóspedes, financiamos o Infantário Bonguile, proporcionando a mais de 60 crianças por ano uma educação pré-escolar de qualidade, refeições nutritivas e material pedagógico essencial. Numa região onde muitas crianças ficam em casa até aos seis anos, este programa dá-lhes um começo fundamental — desenvolvendo competências de português, socialização, matemática básica e literacia. Graças às contribuições contínuas dos hóspedes, os nossos professores recebem um salário regular, e a escola mantém-se um local seguro e acolhedor, mesmo quando as famílias locais enfrentam dificuldades financeiras. Os visitantes gostam frequentemente de passar pelo infantário para conviver com as crianças através de jogos e momentos de alegria partilhada.',
+      'card.bonguile-preschool.good': '<strong>Vale a pena saber:</strong> Quer visitar a escola? Basta perguntar na receção — é gratuito e inesquecível.',
+
+      'card.spa.title': 'Bahia Mar Spa',
+      'card.spa.teaser': 'Massagens, tratamentos faciais, terapias corporais e rituais de spa exclusivos, num ambiente tranquilo à beira-mar, dentro do hotel.',
+      'card.spa.duration': 'Com marcação',
+      'card.spa.details': 'Entre no Bahia Mar Spa, onde a tranquilidade e o cuidado se encontram num ambiente sereno à beira-mar. Os nossos tratamentos assentam numa filosofia holística, combinando ingredientes naturais, terapeutas experientes e um ambiente calmo para o ajudar a relaxar profundamente e a reencontrar-se consigo mesmo. Escolha entre massagens, tratamentos faciais, terapias corporais, ou deixe-se envolver por um dos nossos rituais de spa exclusivos, como parte da sua jornada pessoal de bem-estar.',
+      'card.spa.good': '<strong>Vale a pena saber:</strong> Marque o seu tratamento na receção. A lista completa de tratamentos e preços está disponível no tarifário do spa.',
+
+      'card.gym.title': 'Bahia Mar Gym',
+      'card.gym.teaser': 'Um ginásio totalmente equipado e com ar condicionado, dentro do hotel, com personal trainers certificados e retiros de fitness.',
+      'card.gym.duration': 'Aberto todos os dias',
+      'card.gym.details': 'O nosso ginásio totalmente equipado oferece máquinas modernas, pesos livres e um espaço calmo e com ar condicionado para o ajudar a sentir-se no seu melhor. Participe num dos nossos retiros de fitness, treine ao seu próprio ritmo, ou trabalhe com os nossos personal trainers certificados para atingir os seus objetivos. Quer esteja a manter a sua rotina ou a começar uma nova, estamos aqui para o apoiar em cada passo da sua jornada de fitness.',
+      'card.gym.good': '<strong>Vale a pena saber:</strong> O horário das aulas e os preços encontram-se na tabela de horários e tarifário do ginásio. Reserve o seu lugar na receção.',
+
+      'card.yoga.title': 'Bahia Mar Yoga',
+      'card.yoga.teaser': 'Aulas no estúdio às 08:00 — yoga aéreo às segundas e sextas-feiras, Hatha-Vinyasa às quartas-feiras. Também disponíveis sessões privadas.',
+      'card.yoga.duration': 'Aulas às 08:00',
+      'card.yoga.details': 'Na Bahia Mar, o yoga não é apenas uma prática, mas um caminho para a presença. Enraizadas em sabedoria ancestral e orientadas por instrutores experientes, as nossas sessões integram trabalho de respiração, movimento consciente e meditação, criando uma experiência holística de quietude interior e vitalidade física. As aulas regulares no estúdio decorrem às 08:00 — yoga aéreo às segundas e sextas-feiras, Hatha-Vinyasa às quartas-feiras.',
+      'card.yoga.good': '<strong>Vale a pena saber:</strong> Reserve o seu lugar na receção.',
+
+      'card.bazaruto-speedboat.title': 'Passeios de lancha rápida às ilhas',
+      'card.bazaruto-speedboat.teaser': 'Bazaruto e Two Mile Reef, ou Santa Carolina — dias inteiros com a Wild Africa Mozambique, com snorkeling, taxas do parque e almoço incluídos.',
+      'card.bazaruto-speedboat.rate1': 'Bazaruto e Two Mile Reef (taxas do parque incl., p/pessoa)',
+      'card.bazaruto-speedboat.rate2': 'Santa Carolina / Ilha Paraíso (p/pessoa)',
+      'card.bazaruto-speedboat.rate3': 'Charter privado, até 14 pessoas',
+      'card.bazaruto-speedboat.details': 'Os passeios incluem as taxas do parque nacional, equipamento de snorkeling, sombra, cadeiras e mesa na praia, bebidas e um almoço de peixe fresco confecionado na praia. O dia em Bazaruto inclui snorkeling em Two Mile Reef — o \'Aquário\' — com coral diverso e milhares de peixes tropicais, desde pequenos peixes-palhaço a grandes bodiões e peixes-papagaio; procure polvos, peixes-leão e lagostas. Inclui ainda a subida à duna de Bazaruto, com um passeio tranquilo ao longo de Benguerra no regresso, na esperança de avistar flamingos. Santa Carolina é a única ilha deserta do arquipélago, com um hotel abandonado dos anos 1950 e recifes onde pode fazer snorkeling diretamente a partir da costa. Um charter privado no Mothassane leva até 14 pessoas à ilha ou ilhas à sua escolha, com catering a partir de $20 por pessoa.',
+      'card.bazaruto-speedboat.good': '<strong>Vale a pena saber:</strong> O snorkeling está incluído em ambos os passeios, com equipamento fornecido. Crianças com menos de 10 anos têm 50% de desconto. Os horários de partida variam com a maré. É comum avistar golfinhos na ida ou na volta.',
+
+      'card.dhow-trip.title': 'Passeios de dhow às ilhas',
+      'card.dhow-trip.teaser': 'Navegação em dhow tradicional até Magaruque ou Bazaruto com a Sailaway, que opera no arquipélago desde 1997.',
+      'card.dhow-trip.rate1': 'Magaruque, mín. 3 pessoas (p/pessoa, taxas do parque excl.)',
+      'card.dhow-trip.rate2': 'Magaruque, 2 pessoas (p/pessoa)',
+      'card.dhow-trip.rate3': 'Bazaruto, mín. 4 pessoas (p/pessoa)',
+      'card.dhow-trip.rate4': 'Bazaruto, 2 pessoas (p/pessoa)',
+      'card.dhow-trip.details': 'Magaruque é a ilha mais próxima de Vilankulo, com snorkeling de deriva fácil junto ao recife de base, praias para explorar e dunas para subir no lado este. Bazaruto fica mais longe, a cerca de duas horas e meia de navegação, com dunas espetaculares na ponta sul; nesta viagem o snorkeling é feito em Two Mile Reef, consoante a maré, havendo também deriva ao largo da ponta sul de Bazaruto, acompanhando a corrente. Ambos os passeios incluem almoço de marisco na praia, snacks durante o percurso, bebidas e equipamento de snorkeling, excluindo as taxas de entrada no parque.',
+      'card.dhow-trip.good': '<strong>Vale a pena saber:</strong> Two Mile Reef é visitado no passeio a Bazaruto quando a maré do dia o permite. Crianças com menos de 12 anos pagam metade do preço. Os horários de partida variam com a maré. A Sailaway organiza também passeios ao pôr do sol e viagens de vários dias às ilhas — consulte o seu site.',
+
+      'card.helicopter-flights.title': 'Voos de helicóptero sobre o arquipélago',
+      'card.helicopter-flights.teaser': 'Voos panorâmicos sobre as ilhas e o parque nacional com a Wildlife Helicopters Mozambique.',
+      'card.helicopter-flights.details': 'A Wildlife Helicopters Mozambique realiza voos panorâmicos sobre as ilhas e o Parque Nacional do Arquipélago de Bazaruto — os bancos de areia, as dunas e os canais vistos do ar. Contacte-os para conhecer rotas, horários de voo e tarifas: WhatsApp +258 84 486 6926 ou whmreservations@gmail.com. A receção também pode tratar da marcação.',
+
+      'card.deep-sea-fishing.title': 'Pesca de alto mar e pesca desportiva',
+      'card.deep-sea-fishing.teaser': 'Marlim, agulhão, atum, cavala-preta, dourado e GTs, durante todo o ano, em barcos de pesca desportiva totalmente equipados, a partir de Vilankulos.',
+      'card.deep-sea-fishing.duration': 'Dia inteiro, até 10 horas',
+      'card.deep-sea-fishing.rate1': 'FishBazaruto, 38ft SuperCat — dia inteiro, 10h, máx. 6 pescadores',
+      'card.deep-sea-fishing.details': 'A FishBazaruto é dirigida pelo Capitão Duarte Rato, que pesca no arquipélago há 25 anos. O seu SuperCat de 38 pés é o maior barco de pesca desportiva a operar a partir de Vilankulos, com 16 pés de boca e espaço para seis pescadores mais três tripulantes. A tarifa diária inclui capitão e tripulação, equipamento convencional de pesca e aparelhos terminais, isco, combustível, gelo, licenças de pesca e taxas do parque, pãezinhos e fruta ao pequeno-almoço, e um churrasco a bordo para até quatro pessoas (depois $25 por pessoa adicional). As bebidas não estão incluídas, embora sejam fornecidas geleiras, água e gelo. As épocas de pesca de marlim com aparelho pesado decorrem de maio a junho e de setembro a meados de dezembro. A Big Blue Vilankulo também organiza charters a partir da cidade — consulte o seu site para barcos e tarifas.',
+      'card.deep-sea-fishing.good': '<strong>Vale a pena saber:</strong> FishBazaruto: WhatsApp +258 84 639 0466. A receção pode colocá-lo em contacto com qualquer um dos operadores.',
+
+      'card.scuba-diving.title': 'Mergulho',
+      'card.scuba-diving.tag2': 'Certificação disponível',
+      'card.scuba-diving.teaser': 'Mergulhos diários de duplo cilindro nos recifes do arquipélago, com um almoço ligeiro entre mergulhos. Todos os níveis são bem-vindos.',
+      'card.scuba-diving.duration': 'Meio dia por saída',
+      'card.scuba-diving.details': 'A Odyssea Dive e a The Bulldog Divers são os dois centros de mergulho estabelecidos na cidade. A Bulldog realiza mergulhos diários de duplo cilindro nos recifes do Arquipélago de Bazaruto, com um almoço ligeiro entre mergulhos, e vida marinha que vai desde tartarugas a mantas; oferecem também cursos de mergulho e recebem todos os níveis. Contacte diretamente qualquer um dos operadores para tarifas atuais e horário da semana, ou peça à receção para tratar da marcação.',
+      'card.scuba-diving.good': '<strong>Vale a pena saber:</strong> Two Mile Reef, ao largo da costa leste de Benguerra, tem morreias, raias e tubarões-de-pontas-brancas junto ao coral. Deixe 18 a 24 horas entre o seu último mergulho e qualquer voo.',
+
+      'card.whale-watching.title': 'Observação de baleias',
+      'card.whale-watching.tag2': 'Julho – Outubro',
+      'card.whale-watching.teaser': 'Baleias-corcunda em migração, vistas no âmbito de um passeio a Bazaruto e não como excursão separada.',
+      'card.whale-watching.details': 'As baleias-corcunda percorrem este troço de costa durante a migração, na segunda metade do ano. A observação de baleias está integrada num passeio a Bazaruto com a Wild Africa Mozambique, e não é realizada como passeio independente. É possível avistar golfinhos na ida ou na volta de qualquer passeio às ilhas; não existe um passeio dedicado à observação de golfinhos.',
+      'card.whale-watching.good': '<strong>Vale a pena saber:</strong> Os avistamentos nunca são garantidos. Os operadores mantêm uma distância respeitosa dos animais.',
+
+      'card.seahorse-safari.title': 'Safari de cavalos-marinhos',
+      'card.seahorse-safari.teaser': 'Um passeio de snorkeling num dhow local até aos bancos de ervas marinhas pouco profundos onde vivem os cavalos-marinhos da baía.',
+      'card.seahorse-safari.duration': 'Cerca de 2 horas',
+      'card.seahorse-safari.details': 'O comité local de pescadores conduz passeios em dhows tradicionais até aos habitats pouco profundos de ervas marinhas onde os cavalos-marinhos podem ser observados. Encontram-se aqui três das mais de cinquenta espécies de cavalos-marinhos do mundo; duas estão classificadas como vulneráveis na Lista Vermelha da IUCN. Os passeios nasceram de uma campanha de 2018, realizada com as autoridades da pesca e apoiada pela Bahia Mar, para acabar com a caça furtiva de cavalos-marinhos na baía — é o rendimento que geram que torna possível a sua proteção.',
+      'card.seahorse-safari.good': '<strong>Vale a pena saber:</strong> Pouco profundo, tranquilo e adequado para famílias. Depende da maré, pelo que as partidas são de manhã cedo ou ao final da tarde.',
+
+      'card.padel.title': 'Padel na Mila Magic',
+      'card.padel.tag1': '60 minutos',
+      'card.padel.tag3': 'Com iluminação',
+      'card.padel.teaser': 'Jogue. Conviva. Divirta-se. Um campo de padel com iluminação, a uma curta distância a pé da Bahia Mar — diversão para todos, todos os níveis são bem-vindos.',
+      'card.padel.duration': '60 minutos por reserva',
+      'card.padel.rate1': 'Fora de horas de ponta, por hora',
+      'card.padel.rate2': 'Hora de ponta, por hora',
+      'card.padel.details': 'Onde o desporto encontra o estilo de vida. Um campo com iluminação a uma curta distância a pé da Bahia Mar, para poder jogar até ao final da noite — traga amigos, crie memórias. A reserva é feita online e demora apenas segundos. Há um café no local com excelente café, sandes criativas e smoothies saudáveis. Encontre-os como @milamagic no Instagram e no Facebook.',
+      'card.padel.good': '<strong>Vale a pena saber:</strong> Os campos reservam-se em blocos de 60 minutos através da sua página de reservas online.',
+
+      'card.kitesurfing.title': 'Cursos de kitesurf',
+      'card.kitesurfing.tag2': 'Apenas no próprio dia',
+      'card.kitesurfing.teaser': 'Cursos registados pela IKO, nas águas calmas e pouco profundas da baía. Depende do vento — reserva-se no próprio dia, não com antecedência.',
+      'card.kitesurfing.duration': '1 a 3 dias',
+      'card.kitesurfing.windcal': 'Calendário de vento',
+      'card.kitesurfing.peakwind': 'Vento ideal',
+      'card.kitesurfing.goodwind': 'Bom vento',
+      'card.kitesurfing.lightwind': 'Mais fraco, menos fiável',
+      'card.kitesurfing.caveat': 'Estes valores são médias sazonais, não uma previsão. O vento varia de dia para dia, mesmo nos meses de pico — não planeie uma viagem à espera de kitesurf garantido. Encare-o como um bónus, caso as condições sejam boas durante a sua estadia.',
+      'card.kitesurfing.rate1': 'Curso dia 1 (p/pessoa)',
+      'card.kitesurfing.rate2': 'Curso dia 2 (p/pessoa)',
+      'card.kitesurfing.rate3': 'Curso dia 3 (p/pessoa)',
+      'card.kitesurfing.rate4': 'Aula privada, por hora',
+      'card.kitesurfing.details': 'Os cursos são concebidos para ensinar da forma mais rápida e segura possível, e, ao concluir, fica registado no sistema IKO, que lhe permite alugar equipamento em qualquer parte do mundo. O dia 1 aborda segurança, avaliação do local, leitura do vento, montagem de uma asa insuflável, lançamento e aterragem, controlo da asa e bodydrag. O dia 2 acrescenta o bodydrag contra o vento e os primeiros arranques com a prancha. O dia 3 aperfeiçoa os arranques com prancha e o controlo de velocidade através da inclinação. As aulas privadas adequam-se a qualquer nível, com 10% de desconto em pacotes de três horas.',
+      'card.kitesurfing.good': '<strong>Vale a pena saber:</strong> O kitesurf depende do vento, pelo que não pode ser reservado com antecedência — pergunte no próprio dia. Aluguer de equipamento completo $30 por hora ou $100 por dia; pranchas de stand-up paddle $10 por hora.',
+
+      'card.horse-riding.title': 'Passeios a cavalo na praia',
+      'card.horse-riding.teaser': 'Passeios a cavalo na praia e no interior com a Mozambique Horse Safari.',
+      'card.horse-riding.duration': 'Consultar operador',
+      'card.horse-riding.details': 'A Mozambique Horse Safari organiza os passeios a cavalo aqui. Os passeios dependem da maré, pelo que a receção confirmará horários e tarifas para os dias da sua estadia, ou pode consultar o site e contactá-los diretamente.',
+
+      'card.canoeing-guvuro.title': 'Canoagem no rio Guvuro',
+      'card.canoeing-guvuro.teaser': 'Remo no rio, no interior a partir da costa, com a Mozambique Horse Safari.',
+      'card.canoeing-guvuro.details': 'Canoagem no rio Guvuro com a Mozambique Horse Safari — uma alternativa tranquila às atividades no oceano. Contacte-os diretamente para tarifas e horários de partida, ou reserve através da receção.',
+
+      'card.red-dunes-sunset.title': 'Passeio ao pôr do sol nas Dunas Vermelhas',
+      'card.red-dunes-sunset.teaser': 'Sundowners nas dunas vermelhas com o Crispen. Inclui água, bebidas frescas ou cerveja local, snacks e transporte.',
+      'card.red-dunes-sunset.details': 'Passeio ao Pôr do Sol nas Dunas Vermelhas com o Crispen. Inclui água, bebidas frescas ou cerveja local, snacks e transporte.',
+      'card.red-dunes-sunset.good': '<strong>Vale a pena saber:</strong> Reserve na receção no dia anterior para que o Crispen possa organizar o transporte.',
+
+      'card.birdwatching.title': 'Passeios de observação de aves',
+      'card.birdwatching.teaser': 'Um passeio pelos lagos com o Crispen para observar as espécies de aves mais representativas da região.',
+      'card.birdwatching.details': 'Passeio com o Crispen para observar as espécies de aves mais representativas que habitam esta região. Percurso pelos lagos. Inclui uma garrafa de água e transporte.',
+      'card.birdwatching.good': '<strong>Vale a pena saber:</strong> O início da manhã é a melhor altura para visitar os lagos.',
+
+      'card.quad-biking.title': 'Passeios de moto-quatro e dunas',
+      'card.quad-biking.tag1': '1 a 2 horas',
+      'card.quad-biking.teaser': 'Percursos guiados de moto-quatro pelos trilhos costeiros, dunas e palmeirais do interior.',
+      'card.quad-biking.details': 'Os percursos seguem trilhos de areia já existentes atrás da praia e até aos palmeirais do interior, sempre acompanhados por um guia. A receção confirmará o operador e as tarifas para os dias da sua estadia.',
+      'card.quad-biking.good': '<strong>Vale a pena saber:</strong> Não é permitido circular sobre a vegetação das dunas; os guias seguem apenas os trilhos marcados.',
+
+      'card.joy-play-park.title': 'Joy Play Park',
+      'card.joy-play-park.tag1': 'Uma tarde',
+      'card.joy-play-park.teaser': 'Um espaço de diversão para o resto do seu tempo livre — minigolfe, bowls de relvado, padel ténis e um simulador de golfe.',
+      'card.joy-play-park.duration': 'De uma hora a uma tarde inteira',
+      'card.joy-play-park.details': 'Vilanculo sempre foi conhecido pelas atividades de água, praia, pesca, passeios às ilhas e mergulho. Mas e o resto do seu tempo? Criámos um espaço de diversão com o Joy Park. Minigolfe — 18 buracos emocionantes para jovens e menos jovens. Bowls de relvado — em relva artificial, para o jogo perfeito. Padel ténis — venha fazer um exercício relaxante com os amigos. Joy Golf — para os golfistas com saudades do jogo, temos um simulador de golfe para aliviar a falta. Para os petiscos, a Banca está mesmo ali para satisfazer todas as suas necessidades.',
+      'card.joy-play-park.good': '<strong>Vale a pena saber:</strong> Aberto de segunda a sábado. Reserve um campo através da sua página de reservas online, ou peça à receção para tratar da marcação.',
+
+      'card.tuktuk-tour.title': 'Passeio cultural de tuk tuk',
+      'card.tuktuk-tour.tag3': 'Dinheiro para os mercados',
+      'card.tuktuk-tour.teaser': 'Um passeio pela cidade de tuk tuk com o Faquiri e o Raul — mercados, ruas e o lado autêntico de Vilanculos.',
+      'card.tuktuk-tour.duration': '2 horas, ou 4 horas com almoço',
+      'card.tuktuk-tour.details': 'Passeios Culturais de Tuk Tuk pela cidade. $25 por pessoa para um passeio de 2h, ou $50 por pessoa para um passeio de 4h com almoço incluído.',
+      'card.tuktuk-tour.good': '<strong>Vale a pena saber:</strong> Peça autorização antes de fotografar pessoas. O mercado de peixe está mais animado durante a manhã.',
+
+      'card.weaving-lesson.title': 'Lição de tecelagem tradicional',
+      'card.weaving-lesson.tag1': '1 hora',
+      'card.weaving-lesson.tag3': 'Materiais incluídos',
+      'card.weaving-lesson.teaser': 'Aprenda tecelagem tradicional com o Sylvester, mestre tecelão, na Galeria Silvestre, mesmo ao lado da Bahia Mar, e teça a sua própria lembrança para levar para casa.',
+      'card.weaving-lesson.details': 'Sylvester é um mestre tecelão que trabalha mesmo ao lado do hotel, na Galeria Silvestre. Numa lição de uma hora, irá ensinar-lhe o básico da tecelagem tradicional moçambicana, e sairá com algo feito pelas suas próprias mãos. Todos os materiais são fornecidos e as lições são dadas em inglês.',
+      'card.weaving-lesson.good': '<strong>Vale a pena saber:</strong> A galeria fica a uma curta caminhada do portão do hotel. Peça à receção para combinar um horário, ou contacte diretamente o Sylvester no Instagram.',
+
+      'eating.title': 'Restaurantes na cidade',
+      'eating.intro': 'A receção pode reservar uma mesa.',
+      'eating.bahiamar.title': 'Restaurante Bahia Mar',
+      'eating.bahiamar.text': 'O nosso próprio restaurante, dentro do hotel. Na Bahia Mar, a comida é uma parte essencial do seu bem-estar e prazer. A nossa cozinha compromete-se a usar ingredientes frescos e de origem local para criar refeições deliciosas e nutritivas. Desde pratos tradicionais moçambicanos a opções saudáveis inspiradas no spa e seleções à la carte, cada prato reflete a nossa dedicação à qualidade, ao sabor e a uma alimentação consciente. Teremos também todo o gosto em acomodar necessidades alimentares especiais.',
+      'eating.bahiamar.link': 'ver o menu e reservar uma mesa',
+      'eating.casamika.text': 'Pratos com ingredientes frescos e da época para descobrir novos sabores. A apresentação, a qualidade e o serviço são a sua prioridade. Oferecem um pequeno menu fixo para respeitar a frescura dos ingredientes. Aberto de quarta a sábado.',
+      'eating.kasumi.text': 'Bar e Restaurante Japonês. Cozinha japonesa autêntica servida no Paraíso. Aberto de quarta a segunda-feira.',
+      'eating.vbl.title': 'Vilanculos Beach Lodge',
+      'eating.vbl.text': 'O espaçoso restaurante oferece a opção de jantar no interior, ou no terraço sob velas de sombra bem desenhadas e atraentes. Servem-se pratos tradicionais moçambicanos, portugueses e internacionais.',
+      'eating.samara.text': 'Mesmo em frente à praia. Os melhores pratos de marisco fresco e carne são cozinhados no carvão.',
+      'eating.kilimanjaro.text': 'Desde 2012, o Kilimanjaro Cafe serve a comunidade de Vilanculos e os turistas com paixão pela comida, pelo café, pelas pessoas e pelo serviço — comida e café de qualidade e com uma excelente relação qualidade-preço.',
+      'eating.zombie.title': 'Zombie Cucumber',
+      'eating.zombie.text': 'Conhecida pela melhor pizza da cidade. As pizzas são cozinhadas num verdadeiro forno a lenha. Servem-se também outros pratos.',
+      'eating.tabua.text': 'Excelente comida confecionada num autêntico ambiente moçambicano. Ingredientes frescos, todos os pratos servidos numa Tabua (travessa de madeira). O caranguejo frito é único, e o frango e as codornizes grelhadas são de morrer.',
+      'eating.casbah.text': 'Restaurante e bar de marisco mesmo em frente à praia. Com os pés na areia, pode provar diversos pratos e uma das melhores pizzas da cidade.',
+
+      'contacts.title': 'Contactos dos operadores',
+      'contacts.intro': 'Reserve diretamente, ou através da receção.',
+      'contacts.bahiamar.title': 'Receção Bahia Mar',
+      'contacts.bahiamar.text': 'Spa, ginásio, yoga, o restaurante, visitas à escola — e reserva de qualquer item desta lista',
+      'contacts.bahiamar.phone': 'WhatsApp / telemóvel +258 842 754 389',
+      'contacts.wildafrica.text': 'Passeios de lancha rápida às ilhas, observação de baleias, kitesurf, charter privado',
+      'contacts.sailaway.text': 'Passeios de dhow tradicional às ilhas',
+      'contacts.fishbazaruto.text': 'Charters de pesca desportiva, SuperCat de 38 pés',
+      'contacts.bigblue.text': 'Charters de pesca',
+      'contacts.wildlifeheli.text': 'Voos panorâmicos de helicóptero sobre as ilhas e o parque nacional',
+      'contacts.odyssea.text': 'Mergulho e cursos',
+      'contacts.bulldog.text': 'Mergulho e cursos',
+      'contacts.aparco.text': 'Safari de cavalos-marinhos, organizado com o comité local de pescadores',
+      'contacts.mhs.text': 'Passeios a cavalo e canoagem no rio Guvuro',
+      'contacts.joy.text': 'Joy Play Park — minigolfe, bowls de relvado, padel ténis, simulador de golfe',
+      'contacts.milamagic.text': 'Campo de padel com iluminação e café · @milamagic no Instagram e Facebook',
+      'contacts.crispen.text': 'Passeios de observação de aves e passeio ao pôr do sol nas Dunas Vermelhas',
+      'contacts.faquiri.text': 'Passeios culturais de tuk tuk pela cidade',
+      'contacts.sylvester.text': 'Lições de tecelagem tradicional, mesmo ao lado da Bahia Mar',
+
+      'community.title': 'Visite a nossa escola · Turismo responsável · Receção',
+      'community.school.title': 'Visite a nossa escola',
+      'community.school.text': 'O apoio da Bahia Mar aos infantários comunitários, iniciado em 2014, já permitiu a mais de 400 crianças aprender português antes de ingressarem no ensino primário. A Bahia Mar tem proporcionado formação profissional em "aprender a brincar" a voluntários da comunidade local, que dedicam as suas manhãs a desenvolver as mentes, os corações e as mãos de crianças locais entre os três e os cinco anos. Os hóspedes são convidados a visitar uma escola, conhecer as crianças e partilhar a experiência — basta perguntar na receção. Bastam seis adultos de bom coração para mudar a vida de mais de 100 crianças. <a href="https://bahiamarclub.com/bonguili" target="_blank" rel="noopener">bahiamarclub.com/bonguili</a>',
+      'community.responsible.title': 'Turismo responsável',
+      'community.responsible.text': 'O turismo tem um grande impacto numa comunidade pequena como a de Vilankulo. Pedimos que tenha isto em mente, que seja um turista responsável e que respeite a comunidade local. A caça furtiva de cavalos-marinhos na baía já foi, no passado, uma prática generalizada. A sinalética ao longo da costa de Vilankulo foi concebida pela APARCO, pela Bahia Mar, pela African Parks e pelas autoridades locais, e os passeios de observação de cavalos-marinhos oferecem hoje à comunidade piscatória uma fonte de rendimento alternativa.',
+      'community.reception.title': 'Receção',
+      'community.reception.address': 'Bahia Mar Club<br>Vilanculos, Província de Inhambane<br>Moçambique<br>WhatsApp · telemóvel +258 842 754 389',
+
+      'disclaimer.title': 'Aviso legal',
+      'disclaimer.text1': 'Todas as atividades aqui listadas são operadas por terceiros independentes. Os hóspedes participam por sua conta e risco. Nem a Bahia Mar nem os seus colaboradores aceitam qualquer responsabilidade por lesões, perdas ou danos a pessoas ou bens resultantes da participação em qualquer atividade, seja qual for a causa.',
+      'disclaimer.text2': 'Os preços das atividades estão sujeitos a alteração e devem ser confirmados no momento da reserva. Todas as tarifas aqui apresentadas são meramente indicativas e estavam corretas à data da sua publicação — consulte o site de cada operador para tarifas atuais e exatas. A Bahia Mar não se responsabiliza pelos preços definidos por operadores externos, nem por quaisquer diferenças entre as tarifas aqui apresentadas e as tarifas praticadas por cada operador.',
+
+      'footer.wish': 'Desejamos-lhe uma estadia maravilhosa',
+      'footer.placeline': 'BAHIA MAR CLUB · VILANCULOS · MOÇAMBIQUE · BAHIAMARCLUB.COM'
+    }
+  };
+  var currentLang = 'en';
+
+  function applyTranslations(lang){
+    document.documentElement.lang = lang;
+    var dict = I18N[lang] || I18N.en;
+    document.querySelectorAll('[data-i18n]').forEach(function(el){
+      var key = el.getAttribute('data-i18n');
+      if (dict[key] !== undefined) el.textContent = dict[key];
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach(function(el){
+      var key = el.getAttribute('data-i18n-html');
+      if (dict[key] !== undefined) el.innerHTML = dict[key];
+    });
+    document.querySelectorAll('#langToggle button').forEach(function(btn){
+      btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+    });
+    try { localStorage.setItem('bahiamar-lang', lang); } catch (e) {}
+  }
+
   var chips = document.querySelectorAll('#categoryChips .chip');
   var cards = document.querySelectorAll('.activity-card');
   var noResults = document.getElementById('noResults');
@@ -1263,23 +1868,23 @@
 
   if (window.maplibregl && document.getElementById('siteMap')) {
     var mapPoints = [
-      { id:null, lng:35.311148, lat:-21.972815, name:'Bahia Mar', desc:'Your hotel.', home:true },
-      { id:'eating', lng:35.3205, lat:-21.9990, name:'Vilanculos town', desc:'Restaurants, dive shops, the market.' },
-      { id:'padel', lng:35.310031, lat:-21.964436, name:'Mila Magic', desc:'Floodlit padel court, walking distance from the hotel.' },
-      { id:'weaving-lesson', lng:35.310478, lat:-21.972803, name:'Silvestre Gallery', desc:'Traditional weaving lesson, a short walk from the hotel gate.' },
-      { id:'joy-play-park', lng:35.313394, lat:-21.935666, name:'Joy Play Park', desc:'Mini golf, lawn bowls, paddle tennis, a golf simulator.' },
-      { id:'tuktuk-tour', lng:35.319, lat:-21.999, name:'Tuk tuk cultural tour', desc:'A tour of town by tuk tuk.' },
-      { id:'red-dunes-sunset', lng:35.317804, lat:-21.921398, name:'Red Dunes', desc:'Sunset tours and quad biking.' },
-      { id:'birdwatching', lng:35.290, lat:-22.030, name:'The lakes', desc:'Birdwatching tours.' },
-      { id:'canoeing-guvuro', lng:35.169630, lat:-22.048291, name:'Guvuro river', desc:'Canoeing inland from the coast.' },
-      { id:'seahorse-safari', lng:35.328654, lat:-22.083445, name:'Seahorse safari', desc:'Shallow seagrass bay where the bay\'s seahorses live.' },
-      { id:'kitesurfing', lng:35.314002, lat:-21.976806, name:'Kitesurfing', desc:'Wild Africa Mozambique, on the bay.' },
-      { id:'horse-riding', lng:35.320887, lat:-22.039214, name:'Horse riding', desc:'Mozambique Horse Safari.' },
-      { id:'dhow-trip', lng:35.4273, lat:-21.9702, name:'Magaruque Island', desc:'The closest island — dhow day trips.', island:true },
-      { id:null, lng:35.440, lat:-21.866, name:'Benguerra Island', desc:'Passed on the way to Bazaruto on island trips.', island:true },
-      { id:'scuba-diving', lng:35.501594, lat:-21.810245, name:'Two Mile Reef', desc:'Scuba diving and snorkelling.', island:true },
-      { id:'bazaruto-speedboat', lng:35.451200, lat:-21.789798, name:'Bazaruto Island', desc:'Where the speedboat drops guests — also where whale watching happens in season.', island:true },
-      { id:'bazaruto-speedboat', lng:35.341, lat:-21.619, name:'Santa Carolina', desc:'Paradise Island — deserted, with reefs to snorkel straight off the shore.', island:true }
+      { id:null, lng:35.311148, lat:-21.972815, name:'Bahia Mar', namePt:'Bahia Mar', desc:'Your hotel.', descPt:'O seu hotel.', home:true },
+      { id:'eating', lng:35.3205, lat:-21.9990, name:'Vilanculos town', namePt:'Cidade de Vilanculos', desc:'Restaurants, dive shops, the market.', descPt:'Restaurantes, centros de mergulho, o mercado.' },
+      { id:'padel', lng:35.310031, lat:-21.964436, name:'Mila Magic', namePt:'Mila Magic', desc:'Floodlit padel court, walking distance from the hotel.', descPt:'Campo de padel com iluminação, a uma curta distância a pé do hotel.' },
+      { id:'weaving-lesson', lng:35.310478, lat:-21.972803, name:'Silvestre Gallery', namePt:'Galeria Silvestre', desc:'Traditional weaving lesson, a short walk from the hotel gate.', descPt:'Lição de tecelagem tradicional, a uma curta caminhada do portão do hotel.' },
+      { id:'joy-play-park', lng:35.313394, lat:-21.935666, name:'Joy Play Park', namePt:'Joy Play Park', desc:'Mini golf, lawn bowls, paddle tennis, a golf simulator.', descPt:'Minigolfe, bowls de relvado, padel ténis, um simulador de golfe.' },
+      { id:'tuktuk-tour', lng:35.319, lat:-21.999, name:'Tuk tuk cultural tour', namePt:'Passeio cultural de tuk tuk', desc:'A tour of town by tuk tuk.', descPt:'Um passeio pela cidade de tuk tuk.' },
+      { id:'red-dunes-sunset', lng:35.317804, lat:-21.921398, name:'Red Dunes', namePt:'Dunas Vermelhas', desc:'Sunset tours and quad biking.', descPt:'Passeios ao pôr do sol e moto-quatro.' },
+      { id:'birdwatching', lng:35.290, lat:-22.030, name:'The lakes', namePt:'Os lagos', desc:'Birdwatching tours.', descPt:'Passeios de observação de aves.' },
+      { id:'canoeing-guvuro', lng:35.169630, lat:-22.048291, name:'Guvuro river', namePt:'Rio Guvuro', desc:'Canoeing inland from the coast.', descPt:'Canoagem no interior, a partir da costa.' },
+      { id:'seahorse-safari', lng:35.328654, lat:-22.083445, name:'Seahorse safari', namePt:'Safari de cavalos-marinhos', desc:'Shallow seagrass bay where the bay\'s seahorses live.', descPt:'Baía pouco profunda de ervas marinhas onde vivem os cavalos-marinhos da baía.' },
+      { id:'kitesurfing', lng:35.314002, lat:-21.976806, name:'Kitesurfing', namePt:'Kitesurf', desc:'Wild Africa Mozambique, on the bay.', descPt:'Wild Africa Mozambique, na baía.' },
+      { id:'horse-riding', lng:35.320887, lat:-22.039214, name:'Horse riding', namePt:'Passeios a cavalo', desc:'Mozambique Horse Safari.', descPt:'Mozambique Horse Safari.' },
+      { id:'dhow-trip', lng:35.4273, lat:-21.9702, name:'Magaruque Island', namePt:'Ilha de Magaruque', desc:'The closest island — dhow day trips.', descPt:'A ilha mais próxima — passeios de dhow.', island:true },
+      { id:null, lng:35.440, lat:-21.866, name:'Benguerra Island', namePt:'Ilha de Benguerra', desc:'Passed on the way to Bazaruto on island trips.', descPt:'Avistada a caminho de Bazaruto nos passeios às ilhas.', island:true },
+      { id:'scuba-diving', lng:35.501594, lat:-21.810245, name:'Two Mile Reef', namePt:'Two Mile Reef', desc:'Scuba diving and snorkelling.', descPt:'Mergulho e snorkeling.', island:true },
+      { id:'bazaruto-speedboat', lng:35.451200, lat:-21.789798, name:'Bazaruto Island', namePt:'Ilha de Bazaruto', desc:'Where the speedboat drops guests — also where whale watching happens in season.', descPt:'Onde a lancha rápida desembarca os hóspedes — também onde ocorre a observação de baleias na época própria.', island:true },
+      { id:'bazaruto-speedboat', lng:35.341, lat:-21.619, name:'Santa Carolina', namePt:'Santa Carolina', desc:'Paradise Island — deserted, with reefs to snorkel straight off the shore.', descPt:'Ilha Paraíso — deserta, com recifes para fazer snorkeling diretamente a partir da costa.', island:true }
     ];
 
     var siteMap = new maplibregl.Map({
@@ -1291,6 +1896,25 @@
     siteMap.addControl(new maplibregl.NavigationControl(), 'top-right');
     siteMap.scrollZoom.disable();
 
+    var mapMarkerInfo = [];
+
+    function mapPopupHtml(pt){
+      var isPt = currentLang === 'pt';
+      var name = isPt ? pt.namePt : pt.name;
+      var desc = isPt ? pt.descPt : pt.desc;
+      var linkLabel = isPt ? 'Ver detalhes' : 'View details';
+      return '<div class="map-popup"><h4>' + name + '</h4>' +
+        (desc ? '<p>' + desc + '</p>' : '') +
+        (pt.id ? '<a href="#' + pt.id + '" class="map-pin-link" data-target="' + pt.id + '">' + linkLabel + '</a>' : '') +
+        '</div>';
+    }
+
+    window.refreshMapLanguage = function(){
+      mapMarkerInfo.forEach(function(info){
+        info.popup.setHTML(mapPopupHtml(info.pt));
+      });
+    };
+
     siteMap.on('load', function(){
       var bounds = new maplibregl.LngLatBounds();
       mapPoints.forEach(function(pt){ bounds.extend([pt.lng, pt.lat]); });
@@ -1299,11 +1923,7 @@
       mapPoints.forEach(function(pt){
         var el = document.createElement('div');
         el.className = 'map-pin' + (pt.home ? ' home' : '') + (pt.island ? ' island' : '');
-        var popupHtml = '<div class="map-popup"><h4>' + pt.name + '</h4>' +
-          (pt.desc ? '<p>' + pt.desc + '</p>' : '') +
-          (pt.id ? '<a href="#' + pt.id + '" class="map-pin-link" data-target="' + pt.id + '">View details</a>' : '') +
-          '</div>';
-        var popup = new maplibregl.Popup({ offset: 14, closeButton: false }).setHTML(popupHtml);
+        var popup = new maplibregl.Popup({ offset: 14, closeButton: false }).setHTML(mapPopupHtml(pt));
         popup.on('open', function(){
           var link = popup.getElement().querySelector('.map-pin-link');
           if (link) {
@@ -1314,6 +1934,7 @@
           }
         });
         new maplibregl.Marker({ element: el }).setLngLat([pt.lng, pt.lat]).setPopup(popup).addTo(siteMap);
+        mapMarkerInfo.push({ pt: pt, popup: popup });
       });
     });
 
@@ -1325,6 +1946,21 @@
       });
     });
   }
+
+  function setLang(lang){
+    currentLang = lang;
+    applyTranslations(lang);
+    renderPlanner();
+    if (window.refreshMapLanguage) window.refreshMapLanguage();
+  }
+
+  document.querySelectorAll('#langToggle button').forEach(function(btn){
+    btn.addEventListener('click', function(){ setLang(btn.getAttribute('data-lang')); });
+  });
+
+  var savedLang = 'en';
+  try { savedLang = localStorage.getItem('bahiamar-lang') || 'en'; } catch (e) {}
+  setLang(savedLang);
 })();
 </script>
 

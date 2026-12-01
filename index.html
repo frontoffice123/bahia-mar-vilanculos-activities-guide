@@ -152,16 +152,15 @@
   }
   .trip-planner h3{font-size:1.3em;margin-bottom:4px;}
   .trip-planner p.muted{color:var(--muted);font-size:14px;margin:0 0 14px;}
-  .planner-controls{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-bottom:16px;}
-  .planner-controls label{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;cursor:default;}
-  .planner-controls input[type="number"]{
-    width:60px;padding:6px 8px;border:1px solid var(--line);border-radius:7px;
-    font-size:14px;font-family:inherit;color:var(--ink);
+  .planner-controls{margin-bottom:16px;}
+  .nights-slider{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;}
+  .nights-slider #plannerNightsValue{color:var(--gold-dark);font-size:1.2em;min-width:1.4em;display:inline-block;}
+  .nights-slider input[type="range"]{
+    flex:1;max-width:320px;accent-color:var(--gold);cursor:pointer;
   }
   .planner-results{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:7px;font-size:14.5px;}
   .planner-results li::marker{color:var(--gold-dark);font-weight:700;}
   .planner-results a{font-weight:600;}
-  .planner-empty{color:var(--muted);list-style:none;margin-left:-22px;font-size:14px;}
 
   .filter-bar{
     display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;
@@ -189,13 +188,6 @@
   .chip svg{width:14px;height:14px;flex-shrink:0;}
   .chip:hover{border-color:var(--gold);color:var(--ink);}
   .chip.active{background:var(--gold);border-color:var(--gold);color:#fff;}
-  .kids-toggle{
-    display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;
-    background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 15px;
-    user-select:none;transition:border-color .18s ease;
-  }
-  .kids-toggle input{accent-color:var(--gold);width:15px;height:15px;cursor:pointer;}
-  .kids-toggle.active{border-color:var(--olive);}
 
   .card-grid{
     display:grid;
@@ -225,7 +217,6 @@
     background:var(--sand);color:var(--brown);
     padding:3px 9px;border-radius:999px;
   }
-  .tag.kids{background:var(--olive-bg);color:var(--olive);}
   p.teaser{margin:2px 0 4px;font-size:14.5px;}
   dl.facts{margin:0;font-size:13.5px;}
   dl.facts div{display:flex;gap:6px;padding:2px 0;border-top:1px dashed var(--line);}
@@ -402,10 +393,9 @@
         <h3>Plan your stay</h3>
         <p class="muted">Tell us how many nights you're here and we'll suggest what to book, most popular first.</p>
         <div class="planner-controls">
-          <label>Nights <input type="number" id="plannerNights" min="1" max="20" value="3"></label>
-          <label class="kids-toggle" id="plannerKidsToggle">
-            <input type="checkbox" id="plannerKids">
-            Travelling with kids
+          <label class="nights-slider">
+            Nights: <span id="plannerNightsValue">3</span>
+            <input type="range" id="plannerNights" min="1" max="20" value="3">
           </label>
         </div>
         <ol class="planner-results" id="plannerResults"></ol>
@@ -438,15 +428,11 @@
             Culture
           </button>
         </div>
-        <label class="kids-toggle" id="kidsToggle">
-          <input type="checkbox" id="kidsFilter">
-          Good with kids only
-        </label>
       </div>
 
       <div class="card-grid" id="cardGrid">
 
-        <article class="activity-card" data-category="on-site" data-kids="false" data-priority="9" id="bonguile-preschool">
+        <article class="activity-card" data-category="on-site" data-priority="9" id="bonguile-preschool">
           <div class="card-photo"><img src="images/bonguile-preschool.jpg" alt="Children at Bonguile Preschool" loading="lazy"></div>
           <div class="card-body">
             <div class="card-eyebrow"><span>Bahia Mar · 01</span><span>On Site</span></div>
@@ -469,7 +455,7 @@
           </div>
         </article>
 
-        <article class="activity-card" data-category="on-site" data-kids="false" data-priority="14" id="spa">
+        <article class="activity-card" data-category="on-site" data-priority="14" id="spa">
           <div class="card-photo"><img src="images/bahia-mar-spa.jpg" alt="Massage treatment at the Bahia Mar Spa" loading="lazy"></div>
           <div class="card-body">
             <div class="card-eyebrow"><span>Bahia Mar · 02</span><span>On Site</span></div>
@@ -493,7 +479,7 @@
           </div>
         </article>
 
-        <article class="activity-card" data-category="on-site" data-kids="false" data-priority="15" id="gym">
+        <article class="activity-card" data-category="on-site" data-priority="15" id="gym">
           <div class="card-photo"><img src="images/bahia-mar-gym.jpg" alt="Bahia Mar gym facilities" loading="lazy"></div>
           <div class="card-body">
             <div class="card-eyebrow"><span>Bahia Mar · 03</span><span>On Site</span></div>
@@ -517,7 +503,7 @@
           </div>
         </article>
 
-        <article class="activity-card" data-category="on-site" data-kids="false" data-priority="16" id="yoga">
+        <article class="activity-card" data-category="on-site" data-priority="16" id="yoga">
           <div class="card-photo"><img src="images/bahia-mar-yoga.jpg" alt="Yoga session at Bahia Mar" loading="lazy"></div>
           <div class="card-body">
             <div class="card-eyebrow"><span>Bahia Mar · 04</span><span>On Site</span></div>
@@ -541,12 +527,12 @@
           </div>
         </article>
 
-        <article class="activity-card" data-category="islands" data-kids="true" data-priority="1" id="bazaruto-speedboat">
+        <article class="activity-card" data-category="islands" data-priority="1" id="bazaruto-speedboat">
           <div class="card-photo"><img src="images/speedboat-island-trips.jpg" alt="Speedboat beached on a sandbank" loading="lazy"></div>
           <div class="card-body">
             <div class="card-eyebrow"><span>Islands · 05</span><span>Islands</span></div>
             <h3>Speedboat island day trips</h3>
-            <div class="tags"><span class="tag">Full day</span><span class="tag kids">Good with kids</span><span class="tag">Book a day ahead</span></div>
+            <div class="tags"><span class="tag">Full day</span><span class="tag">Book a day ahead</span></div>
             <p class="teaser">Bazaruto and Two Mile Reef, or Santa Carolina — full days out with Wild Africa Mozambique, snorkelling, park fees and lunch included.</p>
             <dl class="facts">
               <div><dt>Duration</dt><dd>08:30 – around 15:30</dd></div>
@@ -569,12 +555,12 @@
           </div>
         </article>
 
-        <article class="activity-card" data-category="islands" data-kids="true" data-priority="5" id="dhow-trip">
+        <article class="activity-card" data-category="islands" data-priority="5" id="dhow-trip">
           <div class="card-photo"><img src="images/dhow-island-trips.jpg" alt="Traditional dhow with guests boarding" loading="lazy"></div>
           <div class="card-body">
             <div class="card-eyebrow"><span>Islands · 06</span><span>Islands</span></div>
             <h3>Dhow island day trips</h3>
-            <div class="tags"><span class="tag">Full day</span><span class="tag kids">Good with kids</span><span class="tag">Book a day ahead</span></div>
+            <div class="tags"><span class="tag">Full day</span><span class="tag">Book a day ahead</span></div>
             <p class="teaser">Traditional dhow sailing to Magaruque or Bazaruto with Sailaway, who have worked the archipelago since 1997.</p>
             <dl class="facts">
               <div><dt>Duration</dt><dd>08:00 – 16:15 or 16:45</dd></div>
@@ -597,7 +583,7 @@
           </div>
         </article>
 
-        <article class="activity-card" data-category="islands" data-kids="false" data-priority="18" id="helicopter-flights">
+        <article class="activity-card" data-category="islands" data-priority="18" id="helicopter-flights">
           <div class="card-photo"><img src="images/helicopter-flights.jpg" alt="Helicopter flying over turquoise water" loading="lazy"></div>
           <div class="card-body">
             <div class="card-eyebrow"><span>Islands · 07</span><span>Islands</span></div>
@@ -620,7 +606,7 @@
           </div>
         </article>
 
-        <article class="activity-card" data-category="ocean" data-kids="false" data-priority="19" id="deep-sea-fishing">
+        <article class="activity-card" data-category="ocean" data-priority="19" id="deep-sea-fishing">
           <div class="card-photo"><img src="images/deep-sea-fishing.jpg" alt="Marlin jumping while being reeled in" loading="lazy"></div>
           <div class="card-body">
             <div class="card-eyebrow"><span>Ocean · 08</span><span>Ocean</span></div>
@@ -645,7 +631,7 @@
           </div>
         </article>
 
-        <article class="activity-card" data-category="ocean" data-kids="false" data-priority="2" id="scuba-diving">
+        <article class="activity-card" data-category="ocean" data-priority="2" id="scuba-diving">
           <div class="card-photo"><img src="images/scuba-diving.jpg" alt="Scuba diver next to a large fish at Two Mile Reef" loading="lazy"></div>
           <div class="card-body">
             <div class="card-eyebrow"><span>Ocean · 09</span><span>Ocean</span></div>
@@ -668,7 +654,7 @@
           </div>
         </article>
 
-        <article class="activity-card" data-category="ocean" data-kids="false" id="whale-watching">
+        <article class="activity-card" data-category="ocean" id="whale-watching">
           <div class="card-photo"><img src="images/whale-watching.jpg" alt="Guests watching a whale breach from a boat" loading="lazy"></div>
           <div class="card-body">
             <div class="card-eyebrow"><span>Ocean · 10</span><span>Ocean</span></div>
@@ -692,12 +678,12 @@
           </div>
         </article>
 
-        <article class="activity-card" data-category="ocean" data-kids="true" data-priority="3" id="seahorse-safari">
+        <article class="activity-card" data-category="ocean" data-priority="3" id="seahorse-safari">
           <div class="card-photo"><img src="images/seahorse-safari.jpg" alt="A seahorse in seagrass" loading="lazy"></div>
           <div class="card-body">
             <div class="card-eyebrow"><span>Ocean · 11</span><span>Ocean</span></div>
             <h3>Seahorse safari</h3>
-            <div class="tags"><span class="tag">2 hours</span><span class="tag kids">Good with kids</span><span class="tag">Tide dependent</span></div>
+            <div class="tags"><span class="tag">2 hours</span><span class="tag">Tide dependent</span></div>
             <p class="teaser">A snorkelling tour on a local dhow to the shallow seagrass beds where the bay's seahorses live.</p>
             <dl class="facts">
               <div><dt>Duration</dt><dd>About 2 hours</dd></div>
@@ -715,7 +701,7 @@
           </div>
         </article>
 
-        <article class="activity-card" data-category="land" data-kids="false" data-priority="13" id="padel">
+        <article class="activity-card" data-category="land" data-priority="13" id="padel">
           <div class="card-photo"><img src="images/padel-mila-magic.jpg" alt="Aerial view of the padel court at Mila Magic" loading="lazy"></div>
           <div class="card-body">
             <div class="card-eyebrow"><span>Land · 12</span><span>Land</span></div>
@@ -741,7 +727,7 @@
           </div>
         </article>
 
-        <article class="activity-card" data-category="ocean" data-kids="false" data-priority="17" id="kitesurfing">
+        <article class="activity-card" data-category="ocean" data-priority="17" id="kitesurfing">
           <div class="card-photo"><img src="images/kitesurfing.jpg" alt="Two kitesurfers on the bay" loading="lazy"></div>
           <div class="card-body">
             <div class="card-eyebrow"><span>Ocean · 13</span><span>Ocean</span></div>
@@ -792,7 +778,7 @@
           </div>
         </article>
 
-        <article class="activity-card" data-category="land" data-kids="false" data-priority="4" id="horse-riding">
+        <article class="activity-card" data-category="land" data-priority="4" id="horse-riding">
           <div class="card-photo"><img src="images/horse-riding.jpg" alt="Two riders on horseback on the beach" loading="lazy"></div>
           <div class="card-body">
             <div class="card-eyebrow"><span>Land · 14</span><span>Land</span></div>
@@ -814,12 +800,12 @@
           </div>
         </article>
 
-        <article class="activity-card" data-category="land" data-kids="true" data-priority="8" id="canoeing-guvuro">
+        <article class="activity-card" data-category="land" data-priority="8" id="canoeing-guvuro">
           <div class="card-photo"><img src="images/canoeing-guvuro.jpg" alt="View from a canoe on the Guvuro river" loading="lazy"></div>
           <div class="card-body">
             <div class="card-eyebrow"><span>Land · 15</span><span>Land</span></div>
             <h3>Canoeing on the Guvuro river</h3>
-            <div class="tags"><span class="tag">Half day</span><span class="tag">Windy day</span><span class="tag kids">Good with kids</span></div>
+            <div class="tags"><span class="tag">Half day</span><span class="tag">Windy day</span></div>
             <p class="teaser">Paddling the river inland from the coast, with Mozambique Horse Safari.</p>
             <dl class="facts">
               <div><dt>Duration</dt><dd>Half day</dd></div>
@@ -836,7 +822,7 @@
           </div>
         </article>
 
-        <article class="activity-card" data-category="land" data-kids="false" data-priority="10" id="red-dunes-sunset">
+        <article class="activity-card" data-category="land" data-priority="10" id="red-dunes-sunset">
           <div class="card-photo"><img src="images/sunset-red-dunes.jpg" alt="View over the red dunes toward the sea" loading="lazy"></div>
           <div class="card-body">
             <div class="card-eyebrow"><span>Land · 16</span><span>Land</span></div>
@@ -858,7 +844,7 @@
           </div>
         </article>
 
-        <article class="activity-card" data-category="land" data-kids="false" data-priority="11" id="birdwatching">
+        <article class="activity-card" data-category="land" data-priority="11" id="birdwatching">
           <div class="card-photo"><img src="images/birdwatching.jpg" alt="A bird perched in a tree near the lakes" loading="lazy"></div>
           <div class="card-body">
             <div class="card-eyebrow"><span>Land · 17</span><span>Land</span></div>
@@ -880,7 +866,7 @@
           </div>
         </article>
 
-        <article class="activity-card" data-category="land" data-kids="false" data-priority="12" id="quad-biking">
+        <article class="activity-card" data-category="land" data-priority="12" id="quad-biking">
           <div class="card-photo"><img src="images/quad-biking.jpg" alt="Quad bikes parked near a lake" loading="lazy"></div>
           <div class="card-body">
             <div class="card-eyebrow"><span>Land · 18</span><span>Land</span></div>
@@ -902,12 +888,12 @@
           </div>
         </article>
 
-        <article class="activity-card" data-category="land" data-kids="true" data-priority="20" id="joy-play-park">
+        <article class="activity-card" data-category="land" data-priority="20" id="joy-play-park">
           <div class="card-photo"><img src="images/joy-play-park.jpg" alt="Entrance to Joy Play Park" loading="lazy"></div>
           <div class="card-body">
             <div class="card-eyebrow"><span>Land · 19</span><span>Land</span></div>
             <h3>Joy Play Park</h3>
-            <div class="tags"><span class="tag">An afternoon</span><span class="tag kids">Good with kids</span><span class="tag">Windy day</span></div>
+            <div class="tags"><span class="tag">An afternoon</span><span class="tag">Windy day</span></div>
             <p class="teaser">A place of fun for the balance of your time — mini golf, lawn bowls, paddle tennis and a golf simulator.</p>
             <dl class="facts">
               <div><dt>Duration</dt><dd>An hour to a whole afternoon</dd></div>
@@ -926,7 +912,7 @@
           </div>
         </article>
 
-        <article class="activity-card" data-category="culture" data-kids="false" data-priority="6" id="tuktuk-tour">
+        <article class="activity-card" data-category="culture" data-priority="6" id="tuktuk-tour">
           <div class="card-photo"><img src="images/tuk-tuk-tour.jpg" alt="Guests in a tuk tuk in town" loading="lazy"></div>
           <div class="card-body">
             <div class="card-eyebrow"><span>Culture · 20</span><span>Culture</span></div>
@@ -948,7 +934,7 @@
           </div>
         </article>
 
-        <article class="activity-card" data-category="culture" data-kids="false" data-priority="7" id="weaving-lesson">
+        <article class="activity-card" data-category="culture" data-priority="7" id="weaving-lesson">
           <div class="card-photo"><img src="images/weaving-lesson.jpg" alt="Sylvester weaving at the Silvestre Gallery" loading="lazy"></div>
           <div class="card-body">
             <div class="card-eyebrow"><span>Culture · 21</span><span>Culture</span></div>
@@ -1151,8 +1137,6 @@
 <script>
 (function(){
   var chips = document.querySelectorAll('#categoryChips .chip');
-  var kidsCheckbox = document.getElementById('kidsFilter');
-  var kidsToggleLabel = document.getElementById('kidsToggle');
   var cards = document.querySelectorAll('.activity-card');
   var noResults = document.getElementById('noResults');
   var activeCategory = 'all';
@@ -1160,9 +1144,7 @@
   function applyFilters(){
     var visibleCount = 0;
     cards.forEach(function(card){
-      var matchesCategory = activeCategory === 'all' || card.getAttribute('data-category') === activeCategory;
-      var matchesKids = !kidsCheckbox.checked || card.getAttribute('data-kids') === 'true';
-      var show = matchesCategory && matchesKids;
+      var show = activeCategory === 'all' || card.getAttribute('data-category') === activeCategory;
       card.classList.toggle('hide', !show);
       if (show) visibleCount++;
     });
@@ -1178,13 +1160,8 @@
     });
   });
 
-  kidsCheckbox.addEventListener('change', function(){
-    kidsToggleLabel.classList.toggle('active', kidsCheckbox.checked);
-    applyFilters();
-  });
-
   var plannerNights = document.getElementById('plannerNights');
-  var plannerKids = document.getElementById('plannerKids');
+  var plannerNightsValue = document.getElementById('plannerNightsValue');
   var plannerResults = document.getElementById('plannerResults');
   var rankedCards = Array.prototype.slice.call(document.querySelectorAll('.activity-card[data-priority]'))
     .sort(function(a, b){
@@ -1194,19 +1171,15 @@
   function showCard(card){
     activeCategory = 'all';
     chips.forEach(function(c){ c.classList.toggle('active', c.getAttribute('data-filter') === 'all'); });
-    kidsCheckbox.checked = false;
-    kidsToggleLabel.classList.remove('active');
     applyFilters();
   }
 
   function renderPlanner(){
     var nights = parseInt(plannerNights.value, 10);
     if (!nights || nights < 1) nights = 1;
+    plannerNightsValue.textContent = nights;
 
-    var pool = rankedCards.filter(function(card){
-      return !plannerKids.checked || card.getAttribute('data-kids') === 'true';
-    });
-
+    var pool = rankedCards;
     var speedboatIncluded = pool.some(function(card){ return card.id === 'bazaruto-speedboat'; });
     if (speedboatIncluded) {
       pool = pool.filter(function(card){ return card.id !== 'dhow-trip'; });
@@ -1215,13 +1188,6 @@
     var picks = pool.slice(0, Math.min(nights, pool.length));
 
     plannerResults.innerHTML = '';
-    if (picks.length === 0) {
-      var empty = document.createElement('li');
-      empty.className = 'planner-empty';
-      empty.textContent = 'No matching activities — try adjusting the filters above.';
-      plannerResults.appendChild(empty);
-      return;
-    }
     picks.forEach(function(card){
       var li = document.createElement('li');
       var a = document.createElement('a');
@@ -1234,10 +1200,6 @@
   }
 
   plannerNights.addEventListener('input', renderPlanner);
-  plannerKids.addEventListener('change', function(){
-    document.getElementById('plannerKidsToggle').classList.toggle('active', plannerKids.checked);
-    renderPlanner();
-  });
   renderPlanner();
 })();
 </script>

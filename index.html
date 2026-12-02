@@ -136,6 +136,8 @@
   .drone-note p{color:var(--ink-soft);}
   .drone-note + .drone-note{margin-top:16px;}
 
+  section.practical-notes{padding:8px 0 48px;}
+
   section.orientation{padding:8px 0 48px;}
   section.orientation h2{font-size:2em;margin-bottom:2px;}
   section.orientation p.muted{color:var(--muted);font-size:14px;margin:0 0 16px;}
@@ -171,18 +173,6 @@
   .map-popup a{font-size:13px;font-weight:600;}
   .map-caption{margin-top:14px;font-size:12.5px;color:var(--muted);}
 
-  section.rates{padding:16px 0 48px;}
-  section.rates h2{font-size:2em;}
-  section.rates p.muted{color:var(--muted);font-size:14px;margin-top:-6px;margin-bottom:20px;}
-  table.rates-table{width:100%;border-collapse:collapse;font-size:14px;background:var(--card);border-radius:12px;overflow:hidden;box-shadow:0 1px 3px rgba(28,25,23,.05);}
-  table.rates-table th{
-    text-align:left;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
-    padding:12px 16px;border-bottom:1px solid var(--line);
-  }
-  table.rates-table td{padding:12px 16px;border-bottom:1px solid var(--line);}
-  table.rates-table tr:last-child td{border-bottom:none;}
-  table.rates-table tr:hover td{background:var(--cream);}
-  table.rates-table td.rate{color:var(--gold-dark);font-weight:600;white-space:nowrap;}
 
   section.activities{padding:16px 0 56px;}
   section.activities > .wrap > h2{font-size:2.1em;margin-bottom:.7em;}
@@ -446,76 +436,6 @@
         <div><div class="label" data-i18n="hero.currency.label">Currency</div><div class="value" data-i18n="hero.currency.value">Metical (MZN) · USD widely quoted</div></div>
         <div><div class="label" data-i18n="hero.parkfees.label">Park fees</div><div class="value" data-i18n="hero.parkfees.value">Some island trips charge a park entry fee separately — confirm when booking</div></div>
       </div>
-    </div>
-  </section>
-
-  <section class="context">
-    <div class="wrap">
-      <div class="context-grid">
-        <div>
-          <h3 data-i18n="context.islands.title">Trips to the islands</h3>
-          <p data-i18n="context.islands.text">There are several trips to the islands and other interesting spots. These trips can be done by traditional dhow to the closest areas like Magaruque island, Shell island and the South point of Benguerra; or by speedboat to the North point of Benguerra, Bazaruto island, Paradise island and Bangue island. We can advise you and offer you the best recommendations.</p>
-        </div>
-        <div>
-          <h3 data-i18n="context.park.title">A protected archipelago</h3>
-          <p data-i18n="context.park.text">The islands and surrounding waters make up the Bazaruto Archipelago National Park, a protected marine reserve. A park entry fee applies to every visit. Some operators include it in their rate and others charge it separately on the day, so please confirm what is included when you book.</p>
-        </div>
-      </div>
-      <div class="drone-note">
-        <h3 data-i18n="context.drone.title">Drones are not permitted</h3>
-        <p data-i18n-html="context.drone.text">Flying a drone inside Bazaruto Archipelago National Park is prohibited without formal written authorisation from the Department of Defence and the Civil Aviation Authority of Mozambique, validated by the Park Administration. Unauthorised drones are confiscated and returned only after payment of a substantial fine. Please leave your drone at the hotel unless you hold current permits. For the national rules, see <a href="https://www.drone-laws.com" target="_blank" rel="noopener">drone-laws.com</a>.</p>
-      </div>
-      <div class="drone-note">
-        <h3 data-i18n="context.malaria.title">Malaria precautions</h3>
-        <p data-i18n="context.malaria.text">Mozambique carries a malaria risk all year round, including Vilanculos and the islands. Please consult your doctor or a travel clinic about antimalarial medication well before you travel, and bring mosquito repellent and long, light clothing to wear in the evenings. All beds at Bahia Mar are fitted with mosquito nets.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="orientation">
-    <div class="wrap">
-      <h2 data-i18n="map.title">Where everything is</h2>
-      <p class="muted" data-i18n="map.intro">Click a pin for details. Switch the map style below.</p>
-      <div class="map-style-switch" id="mapStyleSwitch">
-        <button class="active" data-style="liberty" data-i18n="map.style.streets">Streets</button>
-        <button data-style="bright" data-i18n="map.style.bright">Bright</button>
-        <button data-style="positron" data-i18n="map.style.minimal">Minimal</button>
-      </div>
-      <div class="site-map" id="siteMap"></div>
-      <p class="map-caption" data-i18n-html="map.caption">Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors, tiles via <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>.</p>
-    </div>
-  </section>
-
-  <section class="rates">
-    <div class="wrap">
-      <h2 data-i18n="rates.title">Rates at a glance</h2>
-      <p class="muted" data-i18n="rates.intro">Indicative only — confirm with the operator before booking.</p>
-      <table class="rates-table">
-        <thead><tr><th data-i18n="rates.th.activity">Activity</th><th data-i18n="rates.th.rate">Rate</th><th data-i18n="rates.th.operator">Operator</th></tr></thead>
-        <tbody>
-          <tr><td data-i18n="card.bonguile-preschool.title">Bonguile Preschool</td><td class="rate" data-i18n="common.noCharge">No charge</td><td data-i18n="common.arrangedByReception">Arranged by reception</td></tr>
-          <tr><td data-i18n="card.spa.title">Bahia Mar Spa</td><td class="rate" data-i18n="common.onRequest">On request</td><td data-i18n="common.bahiaMarOnSite">Bahia Mar — on site</td></tr>
-          <tr><td data-i18n="card.gym.title">Bahia Mar Gym</td><td class="rate" data-i18n="common.onRequest">On request</td><td data-i18n="common.bahiaMarOnSite">Bahia Mar — on site</td></tr>
-          <tr><td data-i18n="card.yoga.title">Bahia Mar Yoga</td><td class="rate" data-i18n="common.onRequest">On request</td><td data-i18n="common.bahiaMarOnSite">Bahia Mar — on site</td></tr>
-          <tr><td data-i18n="card.bazaruto-speedboat.title">Speedboat island day trips</td><td class="rate" data-i18n="rates.bazaruto-speedboat.rate">from $130</td><td>Wild Africa Mozambique</td></tr>
-          <tr><td data-i18n="card.dhow-trip.title">Dhow island day trips</td><td class="rate" data-i18n="rates.dhow-trip.rate">from $100</td><td>Sailaway Dhow Safaris</td></tr>
-          <tr><td data-i18n="card.helicopter-flights.title">Helicopter flights over the archipelago</td><td class="rate" data-i18n="common.onRequest">On request</td><td>Wildlife Helicopters Mozambique</td></tr>
-          <tr><td data-i18n="card.deep-sea-fishing.title">Deep sea and game fishing</td><td class="rate" data-i18n="common.onRequest">On request</td><td>FishBazaruto · Big Blue Vilankulo</td></tr>
-          <tr><td data-i18n="card.scuba-diving.title">Scuba diving</td><td class="rate" data-i18n="common.onRequest">On request</td><td>Odyssea Dive · The Bulldog Divers</td></tr>
-          <tr><td data-i18n="card.whale-watching.title">Whale watching</td><td class="rate" data-i18n="rates.whale-watching.rate">$150 per person</td><td>Wild Africa Mozambique</td></tr>
-          <tr><td data-i18n="card.seahorse-safari.title">Seahorse safari</td><td class="rate" data-i18n="common.onRequest">On request</td><td data-i18n="rates.seahorse-safari.operator">APARCO — local fisheries committee</td></tr>
-          <tr><td data-i18n="card.padel.title">Padel at Mila Magic</td><td class="rate" data-i18n="rates.padel.rate">from 800 MTn (about $13)</td><td>Mila Magic</td></tr>
-          <tr><td data-i18n="card.kitesurfing.title">Kitesurfing courses</td><td class="rate" data-i18n="rates.kitesurfing.rate">from $110 pp</td><td data-i18n="rates.kitesurfing.operator">Wild Africa Mozambique, with the Kitesurf Centre</td></tr>
-          <tr><td data-i18n="card.horse-riding.title">Horse riding on the beach</td><td class="rate" data-i18n="common.onRequest">On request</td><td>Mozambique Horse Safari</td></tr>
-          <tr><td data-i18n="card.canoeing-guvuro.title">Canoeing on the Guvuro river</td><td class="rate" data-i18n="common.onRequest">On request</td><td>Mozambique Horse Safari</td></tr>
-          <tr><td data-i18n="card.red-dunes-sunset.title">Sunset tour at the Red Dunes</td><td class="rate">$40 pp</td><td>Crispen</td></tr>
-          <tr><td data-i18n="card.birdwatching.title">Birdwatching tours</td><td class="rate" data-i18n="rates.birdwatching.rate">$25 per person</td><td>Crispen</td></tr>
-          <tr><td data-i18n="card.quad-biking.title">Quad biking and dune trips</td><td class="rate" data-i18n="common.onRequest">On request</td><td data-i18n="common.arrangedByReception">Arranged by reception</td></tr>
-          <tr><td data-i18n="card.joy-play-park.title">Joy Play Park</td><td class="rate" data-i18n="common.onRequest">On request</td><td>Joy</td></tr>
-          <tr><td data-i18n="card.tuktuk-tour.title">Tuk tuk cultural tour</td><td class="rate" data-i18n="rates.tuktuk-tour.rate">$25 pp · $50 with lunch</td><td>Faquiri and Raul Tours</td></tr>
-          <tr><td data-i18n="card.weaving-lesson.title">Traditional weaving lesson</td><td class="rate" data-i18n="rates.weaving-lesson.rate">$15 pp</td><td>Sylvester, Silvestre Gallery</td></tr>
-        </tbody>
-      </table>
     </div>
   </section>
 
@@ -1102,6 +1022,48 @@
     </div>
   </section>
 
+  <section class="context">
+    <div class="wrap">
+      <div class="context-grid">
+        <div>
+          <h3 data-i18n="context.islands.title">Trips to the islands</h3>
+          <p data-i18n="context.islands.text">There are several trips to the islands and other interesting spots. These trips can be done by traditional dhow to the closest areas like Magaruque island, Shell island and the South point of Benguerra; or by speedboat to the North point of Benguerra, Bazaruto island, Paradise island and Bangue island. We can advise you and offer you the best recommendations.</p>
+        </div>
+        <div>
+          <h3 data-i18n="context.park.title">A protected archipelago</h3>
+          <p data-i18n="context.park.text">The islands and surrounding waters make up the Bazaruto Archipelago National Park, a protected marine reserve. A park entry fee applies to every visit. Some operators include it in their rate and others charge it separately on the day, so please confirm what is included when you book.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="orientation">
+    <div class="wrap">
+      <h2 data-i18n="map.title">Where everything is</h2>
+      <p class="muted" data-i18n="map.intro">Click a pin for details. Switch the map style below.</p>
+      <div class="map-style-switch" id="mapStyleSwitch">
+        <button class="active" data-style="liberty" data-i18n="map.style.streets">Streets</button>
+        <button data-style="bright" data-i18n="map.style.bright">Bright</button>
+        <button data-style="positron" data-i18n="map.style.minimal">Minimal</button>
+      </div>
+      <div class="site-map" id="siteMap"></div>
+      <p class="map-caption" data-i18n-html="map.caption">Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors, tiles via <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>.</p>
+    </div>
+  </section>
+
+  <section class="practical-notes">
+    <div class="wrap">
+      <div class="drone-note">
+        <h3 data-i18n="context.drone.title">Drones are not permitted</h3>
+        <p data-i18n-html="context.drone.text">Flying a drone inside Bazaruto Archipelago National Park is prohibited without formal written authorisation from the Department of Defence and the Civil Aviation Authority of Mozambique, validated by the Park Administration. Unauthorised drones are confiscated and returned only after payment of a substantial fine. Please leave your drone at the hotel unless you hold current permits. For the national rules, see <a href="https://www.drone-laws.com" target="_blank" rel="noopener">drone-laws.com</a>.</p>
+      </div>
+      <div class="drone-note">
+        <h3 data-i18n="context.malaria.title">Malaria precautions</h3>
+        <p data-i18n="context.malaria.text">Mozambique carries a malaria risk all year round, including Vilanculos and the islands. Please consult your doctor or a travel clinic about antimalarial medication well before you travel, and bring mosquito repellent and long, light clothing to wear in the evenings. All beds at Bahia Mar are fitted with mosquito nets.</p>
+      </div>
+    </div>
+  </section>
+
   <section class="eating">
     <div class="wrap">
       <h2 data-i18n="eating.title">Eating out in town</h2>
@@ -1308,17 +1270,8 @@
       'map.style.minimal': 'Minimal',
       'map.caption': 'Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors, tiles via <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>.',
 
-      'rates.title': 'Rates at a glance',
-      'rates.intro': 'Indicative only — confirm with the operator before booking.',
-      'rates.th.activity': 'Activity',
-      'rates.th.rate': 'Rate',
-      'rates.th.operator': 'Operator',
-      'rates.bazaruto-speedboat.rate': 'from $130',
-      'rates.dhow-trip.rate': 'from $100',
       'rates.whale-watching.rate': '$150 per person',
       'rates.seahorse-safari.operator': 'APARCO — local fisheries committee',
-      'rates.padel.rate': 'from 800 MTn (about $13)',
-      'rates.kitesurfing.rate': 'from $110 pp',
       'rates.kitesurfing.operator': 'Wild Africa Mozambique, with the Kitesurf Centre',
       'rates.birdwatching.rate': '$25 per person',
       'rates.tuktuk-tour.rate': '$25 pp · $50 with lunch',
@@ -1604,17 +1557,8 @@
       'map.style.minimal': 'Minimalista',
       'map.caption': 'Dados do mapa © colaboradores do <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, mapas via <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>.',
 
-      'rates.title': 'Tarifário resumido',
-      'rates.intro': 'Valores meramente indicativos — confirme com o operador antes de reservar.',
-      'rates.th.activity': 'Atividade',
-      'rates.th.rate': 'Tarifa',
-      'rates.th.operator': 'Operador',
-      'rates.bazaruto-speedboat.rate': 'a partir de $130',
-      'rates.dhow-trip.rate': 'a partir de $100',
       'rates.whale-watching.rate': '$150 por pessoa',
       'rates.seahorse-safari.operator': 'APARCO — comité local de pescadores',
-      'rates.padel.rate': 'a partir de 800 MTn (cerca de $13)',
-      'rates.kitesurfing.rate': 'a partir de $110 p/pessoa',
       'rates.kitesurfing.operator': 'Wild Africa Mozambique, com o Kitesurf Centre',
       'rates.birdwatching.rate': '$25 por pessoa',
       'rates.tuktuk-tour.rate': '$25 p/pessoa · $50 com almoço',

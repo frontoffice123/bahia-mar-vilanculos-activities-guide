@@ -197,15 +197,47 @@
   }
   .trip-planner h3{font-size:1.3em;margin-bottom:4px;}
   .trip-planner p.muted{color:var(--muted);font-size:14px;margin:0 0 14px;}
-  .planner-controls{margin-bottom:16px;}
+  .planner-controls{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-bottom:18px;}
   .nights-slider{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;}
   .nights-slider #plannerNightsValue{color:var(--gold-dark);font-size:1.2em;min-width:1.4em;display:inline-block;}
   .nights-slider input[type="range"]{
     flex:1;max-width:320px;accent-color:var(--gold);cursor:pointer;
   }
-  .planner-results{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:7px;font-size:14.5px;}
-  .planner-results li::marker{color:var(--gold-dark);font-weight:700;}
-  .planner-results a{font-weight:600;}
+  .pacing-switch{display:flex;gap:8px;}
+  .pacing-switch button{
+    border:1px solid var(--line);background:var(--card);color:var(--ink-soft);
+    padding:6px 14px;border-radius:999px;font-size:13px;font-weight:500;
+    cursor:pointer;font-family:inherit;transition:background .18s ease,color .18s ease,border-color .18s ease;
+  }
+  .pacing-switch button:hover{border-color:var(--gold);color:var(--ink);}
+  .pacing-switch button.active{background:var(--gold);border-color:var(--gold);color:#fff;}
+
+  .itinerary-days{display:flex;flex-direction:column;gap:10px;}
+  .day-card{
+    background:var(--cream);border:1px solid var(--line);border-radius:10px;
+    padding:14px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;
+  }
+  .day-card-title{
+    font-family:'Cormorant',Georgia,serif;font-weight:700;font-size:1.25em;color:var(--ink);
+    min-width:62px;
+  }
+  .day-slot{display:flex;align-items:center;gap:8px;font-size:13.5px;flex:1;min-width:220px;}
+  .day-slot .slot-label{
+    font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--muted);
+    background:var(--sand);padding:3px 8px;border-radius:999px;flex-shrink:0;
+  }
+  .day-slot a.slot-activity-link{font-weight:600;flex:1;}
+  .day-slot .slot-free-text{color:var(--muted);font-style:italic;flex:1;}
+  .slot-swap{
+    border:1px solid var(--line);background:var(--card);color:var(--muted);
+    font-size:12px;font-family:inherit;padding:4px 8px;border-radius:7px;cursor:pointer;
+    max-width:120px;
+  }
+  .slot-swap:hover{border-color:var(--gold);color:var(--ink);}
+  @media (max-width:600px){
+    .day-card{flex-direction:column;align-items:stretch;}
+    .day-slot{min-width:0;}
+  }
 
   .filter-bar{
     display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;
@@ -461,14 +493,18 @@
 
       <div class="trip-planner">
         <h3 data-i18n="planner.title">Plan your stay</h3>
-        <p class="muted" data-i18n="planner.intro">Tell us how many nights you're here and we'll suggest what to book, most popular first.</p>
+        <p class="muted" data-i18n="planner.intro">Tell us how many nights you're here and we'll build a day-by-day plan — swap anything you'd rather do differently.</p>
         <div class="planner-controls">
           <label class="nights-slider">
             <span data-i18n="planner.nights">Nights:</span> <span id="plannerNightsValue">3</span>
             <input type="range" id="plannerNights" min="1" max="20" value="3">
           </label>
+          <div class="pacing-switch" id="pacingSwitch">
+            <button class="active" data-pacing="full" data-i18n="planner.pacing.full">Full schedule</button>
+            <button data-pacing="relaxed" data-i18n="planner.pacing.relaxed">Relaxed</button>
+          </div>
         </div>
-        <ol class="planner-results" id="plannerResults"></ol>
+        <div class="itinerary-days" id="itineraryDays"></div>
       </div>
 
       <div class="filter-bar">
@@ -502,7 +538,7 @@
 
       <div class="card-grid" id="cardGrid">
 
-        <article class="activity-card" data-category="on-site" data-priority="9" id="bonguile-preschool">
+        <article class="activity-card" data-category="on-site" data-priority="9" id="bonguile-preschool" data-duration="short">
           <div class="card-photo"><img src="images/bonguile-preschool.jpg" alt="Children at Bonguile Preschool" loading="lazy"></div>
           <div class="card-body">
             <div class="card-eyebrow"><span>Bahia Mar · 01</span><span data-i18n="chip.onsite">On Site</span></div>
@@ -525,7 +561,7 @@
           </div>
         </article>
 
-        <article class="activity-card" data-category="on-site" data-priority="14" id="spa">
+        <article class="activity-card" data-category="on-site" data-priority="14" id="spa" data-duration="short" data-repeatable="true">
           <div class="card-photo"><img src="images/bahia-mar-spa.jpg" alt="Massage treatment at the Bahia Mar Spa" loading="lazy"></div>
           <div class="card-body">
             <div class="card-eyebrow"><span>Bahia Mar · 02</span><span data-i18n="chip.onsite">On Site</span></div>
@@ -549,7 +585,7 @@
           </div>
         </article>
 
-        <article class="activity-card" data-category="on-site" data-priority="15" id="gym">
+        <article class="activity-card" data-category="on-site" data-priority="15" id="gym" data-duration="short" data-repeatable="true">
           <div class="card-photo"><img src="images/bahia-mar-gym.jpg" alt="Bahia Mar gym facilities" loading="lazy"></div>
           <div class="card-body">
             <div class="card-eyebrow"><span>Bahia Mar · 03</span><span data-i18n="chip.onsite">On Site</span></div>
@@ -573,7 +609,7 @@
           </div>
         </article>
 
-        <article class="activity-card" data-category="on-site" data-priority="16" id="yoga">
+        <article class="activity-card" data-category="on-site" data-priority="16" id="yoga" data-duration="short" data-repeatable="true">
           <div class="card-photo"><img src="images/bahia-mar-yoga.jpg" alt="Yoga session at Bahia Mar" loading="lazy"></div>
           <div class="card-body">
             <div class="card-eyebrow"><span>Bahia Mar · 04</span><span data-i18n="chip.onsite">On Site</span></div>
@@ -597,7 +633,7 @@
           </div>
         </article>
 
-        <article class="activity-card" data-category="islands" data-priority="1" id="bazaruto-speedboat">
+        <article class="activity-card" data-category="islands" data-priority="1" id="bazaruto-speedboat" data-duration="full">
           <div class="card-photo"><img src="images/speedboat-island-trips.jpg" alt="Speedboat beached on a sandbank" loading="lazy"></div>
           <div class="card-body">
             <div class="card-eyebrow"><span>Islands · 05</span><span data-i18n="chip.islands">Islands</span></div>
@@ -625,7 +661,7 @@
           </div>
         </article>
 
-        <article class="activity-card" data-category="islands" data-priority="5" id="dhow-trip">
+        <article class="activity-card" data-category="islands" data-priority="5" id="dhow-trip" data-duration="full">
           <div class="card-photo"><img src="images/dhow-island-trips.jpg" alt="Traditional dhow with guests boarding" loading="lazy"></div>
           <div class="card-body">
             <div class="card-eyebrow"><span>Islands · 06</span><span data-i18n="chip.islands">Islands</span></div>
@@ -653,7 +689,7 @@
           </div>
         </article>
 
-        <article class="activity-card" data-category="islands" data-priority="18" id="helicopter-flights">
+        <article class="activity-card" data-category="islands" data-priority="18" id="helicopter-flights" data-duration="half">
           <div class="card-photo"><img src="images/helicopter-flights.jpg" alt="Helicopter flying over turquoise water" loading="lazy"></div>
           <div class="card-body">
             <div class="card-eyebrow"><span>Islands · 07</span><span data-i18n="chip.islands">Islands</span></div>
@@ -676,7 +712,7 @@
           </div>
         </article>
 
-        <article class="activity-card" data-category="ocean" data-priority="19" id="deep-sea-fishing">
+        <article class="activity-card" data-category="ocean" data-priority="19" id="deep-sea-fishing" data-duration="full">
           <div class="card-photo"><img src="images/deep-sea-fishing.jpg" alt="Marlin jumping while being reeled in" loading="lazy"></div>
           <div class="card-body">
             <div class="card-eyebrow"><span>Ocean · 08</span><span data-i18n="chip.ocean">Ocean</span></div>
@@ -701,7 +737,7 @@
           </div>
         </article>
 
-        <article class="activity-card" data-category="ocean" data-priority="2" id="scuba-diving">
+        <article class="activity-card" data-category="ocean" data-priority="2" id="scuba-diving" data-duration="full">
           <div class="card-photo"><img src="images/scuba-diving.jpg" alt="Scuba diver next to a large fish at Two Mile Reef" loading="lazy"></div>
           <div class="card-body">
             <div class="card-eyebrow"><span>Ocean · 09</span><span data-i18n="chip.ocean">Ocean</span></div>
@@ -748,7 +784,7 @@
           </div>
         </article>
 
-        <article class="activity-card" data-category="ocean" data-priority="3" id="seahorse-safari">
+        <article class="activity-card" data-category="ocean" data-priority="3" id="seahorse-safari" data-duration="half">
           <div class="card-photo"><img src="images/seahorse-safari.jpg" alt="A seahorse in seagrass" loading="lazy"></div>
           <div class="card-body">
             <div class="card-eyebrow"><span>Ocean · 11</span><span data-i18n="chip.ocean">Ocean</span></div>
@@ -771,7 +807,7 @@
           </div>
         </article>
 
-        <article class="activity-card" data-category="land" data-priority="13" id="padel">
+        <article class="activity-card" data-category="land" data-priority="13" id="padel" data-duration="short">
           <div class="card-photo"><img src="images/padel-mila-magic.jpg" alt="Aerial view of the padel court at Mila Magic" loading="lazy"></div>
           <div class="card-body">
             <div class="card-eyebrow"><span>Land · 12</span><span data-i18n="chip.land">Land</span></div>
@@ -797,7 +833,7 @@
           </div>
         </article>
 
-        <article class="activity-card" data-category="ocean" data-priority="17" id="kitesurfing">
+        <article class="activity-card" data-category="ocean" data-priority="17" id="kitesurfing" data-duration="half">
           <div class="card-photo"><img src="images/kitesurfing.jpg" alt="Two kitesurfers on the bay" loading="lazy"></div>
           <div class="card-body">
             <div class="card-eyebrow"><span>Ocean · 13</span><span data-i18n="chip.ocean">Ocean</span></div>
@@ -849,7 +885,7 @@
           </div>
         </article>
 
-        <article class="activity-card" data-category="land" data-priority="4" id="horse-riding">
+        <article class="activity-card" data-category="land" data-priority="4" id="horse-riding" data-duration="half">
           <div class="card-photo"><img src="images/horse-riding.jpg" alt="Two riders on horseback on the beach" loading="lazy"></div>
           <div class="card-body">
             <div class="card-eyebrow"><span>Land · 14</span><span data-i18n="chip.land">Land</span></div>
@@ -871,7 +907,7 @@
           </div>
         </article>
 
-        <article class="activity-card" data-category="land" data-priority="8" id="canoeing-guvuro">
+        <article class="activity-card" data-category="land" data-priority="8" id="canoeing-guvuro" data-duration="half">
           <div class="card-photo"><img src="images/canoeing-guvuro.jpg" alt="View from a canoe on the Guvuro river" loading="lazy"></div>
           <div class="card-body">
             <div class="card-eyebrow"><span>Land · 15</span><span data-i18n="chip.land">Land</span></div>
@@ -893,7 +929,7 @@
           </div>
         </article>
 
-        <article class="activity-card" data-category="land" data-priority="10" id="red-dunes-sunset">
+        <article class="activity-card" data-category="land" data-priority="10" id="red-dunes-sunset" data-duration="short">
           <div class="card-photo"><img src="images/sunset-red-dunes.jpg" alt="View over the red dunes toward the sea" loading="lazy"></div>
           <div class="card-body">
             <div class="card-eyebrow"><span>Land · 16</span><span data-i18n="chip.land">Land</span></div>
@@ -915,7 +951,7 @@
           </div>
         </article>
 
-        <article class="activity-card" data-category="land" data-priority="11" id="birdwatching">
+        <article class="activity-card" data-category="land" data-priority="11" id="birdwatching" data-duration="short">
           <div class="card-photo"><img src="images/birdwatching.jpg" alt="A bird perched in a tree near the lakes" loading="lazy"></div>
           <div class="card-body">
             <div class="card-eyebrow"><span>Land · 17</span><span data-i18n="chip.land">Land</span></div>
@@ -937,7 +973,7 @@
           </div>
         </article>
 
-        <article class="activity-card" data-category="land" data-priority="12" id="quad-biking">
+        <article class="activity-card" data-category="land" data-priority="12" id="quad-biking" data-duration="short">
           <div class="card-photo"><img src="images/quad-biking.jpg" alt="Quad bikes parked near a lake" loading="lazy"></div>
           <div class="card-body">
             <div class="card-eyebrow"><span>Land · 18</span><span data-i18n="chip.land">Land</span></div>
@@ -959,7 +995,7 @@
           </div>
         </article>
 
-        <article class="activity-card" data-category="land" data-priority="20" id="joy-play-park">
+        <article class="activity-card" data-category="land" data-priority="20" id="joy-play-park" data-duration="short">
           <div class="card-photo"><img src="images/joy-play-park.jpg" alt="Entrance to Joy Play Park" loading="lazy"></div>
           <div class="card-body">
             <div class="card-eyebrow"><span>Land · 19</span><span data-i18n="chip.land">Land</span></div>
@@ -983,7 +1019,7 @@
           </div>
         </article>
 
-        <article class="activity-card" data-category="culture" data-priority="6" id="tuktuk-tour">
+        <article class="activity-card" data-category="culture" data-priority="6" id="tuktuk-tour" data-duration="half">
           <div class="card-photo"><img src="images/tuk-tuk-tour.jpg" alt="Guests in a tuk tuk in town" loading="lazy"></div>
           <div class="card-body">
             <div class="card-eyebrow"><span>Culture · 20</span><span data-i18n="chip.culture">Culture</span></div>
@@ -1005,7 +1041,7 @@
           </div>
         </article>
 
-        <article class="activity-card" data-category="culture" data-priority="7" id="weaving-lesson">
+        <article class="activity-card" data-category="culture" data-priority="7" id="weaving-lesson" data-duration="short">
           <div class="card-photo"><img src="images/weaving-lesson.jpg" alt="Sylvester weaving at the Silvestre Gallery" loading="lazy"></div>
           <div class="card-body">
             <div class="card-eyebrow"><span>Culture · 21</span><span data-i18n="chip.culture">Culture</span></div>
@@ -1256,8 +1292,15 @@
       'activities.title': 'The activities',
       'activities.noresults': 'No activities match these filters.',
       'planner.title': 'Plan your stay',
-      'planner.intro': 'Tell us how many nights you\'re here and we\'ll suggest what to book, most popular first.',
+      'planner.intro': 'Tell us how many nights you\'re here and we\'ll build a day-by-day plan — swap anything you\'d rather do differently.',
       'planner.nights': 'Nights:',
+      'planner.pacing.full': 'Full schedule',
+      'planner.pacing.relaxed': 'Relaxed',
+      'planner.day': 'Day',
+      'planner.slot.main': 'Main',
+      'planner.slot.also': 'Also',
+      'planner.slot.free': 'Free time',
+      'planner.slot.swap': 'Swap',
       'chip.all': 'All',
       'chip.onsite': 'On Site',
       'chip.islands': 'Islands',
@@ -1541,8 +1584,15 @@
       'activities.title': 'As atividades',
       'activities.noresults': 'Nenhuma atividade corresponde a estes filtros.',
       'planner.title': 'Planeie a sua estadia',
-      'planner.intro': 'Diga-nos quantas noites vai ficar e sugerimos o que reservar, começando pelas mais populares.',
+      'planner.intro': 'Diga-nos quantas noites vai ficar e construímos um plano dia a dia — troque o que preferir fazer de forma diferente.',
       'planner.nights': 'Noites:',
+      'planner.pacing.full': 'Agenda completa',
+      'planner.pacing.relaxed': 'Relaxado',
+      'planner.day': 'Dia',
+      'planner.slot.main': 'Principal',
+      'planner.slot.also': 'Também',
+      'planner.slot.free': 'Tempo livre',
+      'planner.slot.swap': 'Trocar',
       'chip.all': 'Todas',
       'chip.onsite': 'No Hotel',
       'chip.islands': 'Ilhas',
@@ -1825,11 +1875,16 @@
 
   var plannerNights = document.getElementById('plannerNights');
   var plannerNightsValue = document.getElementById('plannerNightsValue');
-  var plannerResults = document.getElementById('plannerResults');
+  var itineraryDays = document.getElementById('itineraryDays');
   var rankedCards = Array.prototype.slice.call(document.querySelectorAll('.activity-card[data-priority]'))
     .sort(function(a, b){
       return parseInt(a.getAttribute('data-priority'), 10) - parseInt(b.getAttribute('data-priority'), 10);
     });
+  var cardsById = {};
+  rankedCards.forEach(function(c){ cardsById[c.id] = c; });
+
+  var currentPacing = 'full';
+  var itinerary = []; // [{main: id|null, short: id|null}, ...], index 0 = day 1
 
   function showCard(card){
     activeCategory = 'all';
@@ -1837,34 +1892,163 @@
     applyFilters();
   }
 
+  function mainPool(){
+    var pool = rankedCards.filter(function(c){ return c.dataset.duration === 'full' || c.dataset.duration === 'half'; });
+    var hasSpeedboat = pool.some(function(c){ return c.id === 'bazaruto-speedboat'; });
+    if (hasSpeedboat) pool = pool.filter(function(c){ return c.id !== 'dhow-trip'; });
+    return pool;
+  }
+  function shortOncePool(){
+    return rankedCards.filter(function(c){ return c.dataset.duration === 'short' && c.dataset.repeatable !== 'true'; });
+  }
+  function repeatPool(){
+    return rankedCards.filter(function(c){ return c.dataset.repeatable === 'true'; });
+  }
+
+  function computeUsedSets(){
+    var usedMain = {}, usedShortOnce = {};
+    itinerary.forEach(function(day){
+      if (day.main) usedMain[day.main] = true;
+      if (day.short) {
+        var card = cardsById[day.short];
+        if (card && card.dataset.repeatable !== 'true') usedShortOnce[day.short] = true;
+      }
+    });
+    return { usedMain: usedMain, usedShortOnce: usedShortOnce };
+  }
+
+  function generateItinerary(){
+    var fullDays = Math.max(parseInt(plannerNights.value, 10) - 1, 0);
+    var main = mainPool();
+    var shortOnce = shortOncePool();
+    var repeats = repeatPool();
+    var usedMain = {}, usedShortOnce = {};
+    var repeatIdx = 0;
+    itinerary = [];
+    for (var d = 0; d < fullDays; d++){
+      var m = main.filter(function(c){ return !usedMain[c.id]; })[0] || null;
+      if (m) usedMain[m.id] = true;
+      var s = null;
+      if (currentPacing === 'full') {
+        s = shortOnce.filter(function(c){ return !usedShortOnce[c.id]; })[0] || null;
+        if (s) { usedShortOnce[s.id] = true; }
+        else if (repeats.length) { s = repeats[repeatIdx % repeats.length]; repeatIdx++; }
+      }
+      itinerary.push({ main: m ? m.id : null, short: s ? s.id : null });
+    }
+  }
+
+  function i18nText(key, fallback){
+    return (I18N[currentLang] && I18N[currentLang][key]) || fallback;
+  }
+
+  function buildSlot(slotType, dayIdx, currentId, label, oncePool, usedSet, extraRepeatPool, freeLabel, swapLabel){
+    var wrap = document.createElement('div');
+    wrap.className = 'day-slot';
+    var labelEl = document.createElement('span');
+    labelEl.className = 'slot-label';
+    labelEl.textContent = label;
+    wrap.appendChild(labelEl);
+
+    if (currentId && cardsById[currentId]) {
+      var a = document.createElement('a');
+      a.className = 'slot-activity-link';
+      a.href = '#' + currentId;
+      a.textContent = cardsById[currentId].querySelector('h3').textContent;
+      (function(card){ a.addEventListener('click', function(){ showCard(card); }); })(cardsById[currentId]);
+      wrap.appendChild(a);
+    } else {
+      var span = document.createElement('span');
+      span.className = 'slot-free-text';
+      span.textContent = freeLabel;
+      wrap.appendChild(span);
+    }
+
+    var select = document.createElement('select');
+    select.className = 'slot-swap';
+    var placeholder = document.createElement('option');
+    placeholder.value = '';
+    placeholder.disabled = true;
+    placeholder.selected = true;
+    placeholder.textContent = swapLabel + ' ▾';
+    select.appendChild(placeholder);
+
+    var freeOpt = document.createElement('option');
+    freeOpt.value = '__free__';
+    freeOpt.textContent = freeLabel;
+    select.appendChild(freeOpt);
+
+    var candidates = oncePool.filter(function(c){ return c.id === currentId || !usedSet[c.id]; });
+    if (extraRepeatPool) candidates = candidates.concat(extraRepeatPool.filter(function(c){ return c.id !== currentId; }));
+    var seen = {};
+    candidates = candidates.filter(function(c){ if (seen[c.id]) return false; seen[c.id] = true; return true; });
+    candidates.forEach(function(c){
+      if (c.id === currentId) return;
+      var opt = document.createElement('option');
+      opt.value = c.id;
+      opt.textContent = c.querySelector('h3').textContent;
+      select.appendChild(opt);
+    });
+
+    select.addEventListener('change', function(){
+      var val = select.value;
+      itinerary[dayIdx][slotType] = (val === '__free__' || val === '') ? null : val;
+      renderPlanner();
+    });
+
+    wrap.appendChild(select);
+    return wrap;
+  }
+
   function renderPlanner(){
     var nights = parseInt(plannerNights.value, 10);
     if (!nights || nights < 1) nights = 1;
     plannerNightsValue.textContent = nights;
 
-    var pool = rankedCards;
-    var speedboatIncluded = pool.some(function(card){ return card.id === 'bazaruto-speedboat'; });
-    if (speedboatIncluded) {
-      pool = pool.filter(function(card){ return card.id !== 'dhow-trip'; });
-    }
+    itineraryDays.innerHTML = '';
+    if (itinerary.length === 0) return;
 
-    var fullDays = Math.max(nights - 1, 0);
-    var picks = pool.slice(0, Math.min(fullDays, pool.length));
+    var used = computeUsedSets();
+    var main = mainPool();
+    var shortOnce = shortOncePool();
+    var repeats = repeatPool();
+    var dayLabel = i18nText('planner.day', 'Day');
+    var mainLabel = i18nText('planner.slot.main', 'Main');
+    var alsoLabel = i18nText('planner.slot.also', 'Also');
+    var freeLabel = i18nText('planner.slot.free', 'Free time');
+    var swapLabel = i18nText('planner.slot.swap', 'Swap');
 
-    plannerResults.innerHTML = '';
-    picks.forEach(function(card){
-      var li = document.createElement('li');
-      var a = document.createElement('a');
-      a.href = '#' + card.id;
-      a.textContent = card.querySelector('h3').textContent;
-      a.addEventListener('click', function(){ showCard(card); });
-      li.appendChild(a);
-      plannerResults.appendChild(li);
+    itinerary.forEach(function(day, idx){
+      var dayEl = document.createElement('div');
+      dayEl.className = 'day-card';
+
+      var title = document.createElement('div');
+      title.className = 'day-card-title';
+      title.textContent = dayLabel + ' ' + (idx + 1);
+      dayEl.appendChild(title);
+
+      dayEl.appendChild(buildSlot('main', idx, day.main, mainLabel, main, used.usedMain, null, freeLabel, swapLabel));
+      dayEl.appendChild(buildSlot('short', idx, day.short, alsoLabel, shortOnce, used.usedShortOnce, repeats, freeLabel, swapLabel));
+
+      itineraryDays.appendChild(dayEl);
     });
   }
 
-  plannerNights.addEventListener('input', renderPlanner);
-  renderPlanner();
+  function regenerateAndRender(){
+    generateItinerary();
+    renderPlanner();
+  }
+
+  plannerNights.addEventListener('input', regenerateAndRender);
+  document.querySelectorAll('#pacingSwitch button').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('#pacingSwitch button').forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      currentPacing = btn.getAttribute('data-pacing');
+      regenerateAndRender();
+    });
+  });
+  regenerateAndRender();
 
   if (window.maplibregl && document.getElementById('siteMap')) {
     var mapPoints = [

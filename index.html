@@ -216,12 +216,12 @@
     font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--muted);
     background:var(--sand);padding:3px 8px;border-radius:999px;flex-shrink:0;
   }
-  .day-slot a.slot-activity-link{font-weight:600;flex:1;}
-  .day-slot .slot-free-text{color:var(--muted);font-style:italic;flex:1;}
+  .day-slot a.slot-activity-link{font-weight:600;}
+  .day-slot .slot-free-text{color:var(--muted);font-style:italic;}
   .slot-swap{
     border:1px solid var(--line);background:var(--card);color:var(--muted);
     font-size:12px;font-family:inherit;padding:4px 8px;border-radius:7px;cursor:pointer;
-    max-width:120px;
+    max-width:120px;margin-left:auto;
   }
   .slot-swap:hover{border-color:var(--gold);color:var(--ink);}
   @media (max-width:600px){
@@ -308,6 +308,11 @@
   }
   .activity-card:hover{transform:translateY(-4px);box-shadow:0 14px 28px -12px rgba(28,25,23,.22);}
   .activity-card.hide{display:none;}
+  @keyframes card-highlight-pulse{
+    0%{box-shadow:0 0 0 4px var(--gold-bright);}
+    100%{box-shadow:0 1px 3px rgba(28,25,23,.05);}
+  }
+  .activity-card.just-revealed{animation:card-highlight-pulse 1.8s ease-out;}
   .card-photo{aspect-ratio:4/3;overflow:hidden;background:#eee2cf;}
   .card-photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease;}
   .activity-card:hover .card-photo img{transform:scale(1.05);}
@@ -1926,6 +1931,16 @@
     activeCategory = 'all';
     chips.forEach(function(c){ c.classList.toggle('active', c.getAttribute('data-filter') === 'all'); });
     applyFilters();
+
+    document.querySelectorAll('.activity-card.just-revealed').forEach(function(c){
+      c.classList.remove('just-revealed');
+    });
+    void card.offsetWidth;
+    card.classList.add('just-revealed');
+    card.addEventListener('animationend', function handler(){
+      card.classList.remove('just-revealed');
+      card.removeEventListener('animationend', handler);
+    });
   }
 
   function mainPool(){

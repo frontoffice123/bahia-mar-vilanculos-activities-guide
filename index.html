@@ -250,6 +250,11 @@
   .itinerary-print .print-place{font-size:11px;letter-spacing:.1em;color:#78716c;text-transform:uppercase;margin-bottom:18px;}
   .itinerary-print .print-title{font-family:'Cormorant',Georgia,serif;font-size:26px;font-weight:600;margin:0 0 4px;}
   .itinerary-print .print-subtitle{font-size:13px;color:#78716c;margin:0 0 20px;}
+  .itinerary-print .print-notice{
+    background:#f3ead9;border:1px solid #e7e0d4;border-left:3px solid #8a5306;
+    border-radius:8px;padding:12px 16px;margin:0 0 20px;font-size:12.5px;
+    font-weight:600;color:#1c1917;
+  }
   .itinerary-print .print-day{margin-bottom:16px;page-break-inside:avoid;}
   .itinerary-print .print-day h2{font-family:'Cormorant',Georgia,serif;font-size:18px;font-weight:700;margin:0 0 8px;border-bottom:1px solid #e7e0d4;padding-bottom:4px;}
   .itinerary-print .print-activity{display:flex;gap:12px;margin-bottom:10px;}
@@ -1288,9 +1293,10 @@
       'planner.slot.also': 'Also',
       'planner.slot.free': 'Free time',
       'planner.slot.swap': 'Swap',
-      'planner.print': 'Print my itinerary',
-      'planner.print.title': 'Your itinerary',
+      'planner.print': 'Print my suggested itinerary',
+      'planner.print.title': 'Your suggested itinerary',
       'planner.print.nightsAt': 'nights at Bahia Mar',
+      'planner.print.notice': 'This is a suggested plan, not a confirmed booking. Nothing listed here has been reserved yet — please take this to reception, or contact the operators directly, to check availability and confirm before your trip.',
       'planner.print.footer': 'Activities are run by independent operators — please confirm times and prices with reception before booking.',
       'chip.all': 'All',
       'chip.onsite': 'On Site',
@@ -1575,9 +1581,10 @@
       'planner.slot.also': 'Também',
       'planner.slot.free': 'Tempo livre',
       'planner.slot.swap': 'Trocar',
-      'planner.print': 'Imprimir o meu roteiro',
-      'planner.print.title': 'O seu roteiro',
+      'planner.print': 'Imprimir o meu roteiro sugerido',
+      'planner.print.title': 'O seu roteiro sugerido',
       'planner.print.nightsAt': 'noites na Bahia Mar',
+      'planner.print.notice': 'Este é um plano sugerido, não uma reserva confirmada. Nada do que está listado aqui foi reservado ainda — leve isto à receção, ou contacte os operadores diretamente, para verificar a disponibilidade e confirmar antes da sua viagem.',
       'planner.print.footer': 'As atividades são geridas por operadores independentes — confirme horários e preços com a receção antes de reservar.',
       'chip.all': 'Todas',
       'chip.onsite': 'No Hotel',
@@ -2040,8 +2047,9 @@
     var printView = document.getElementById('itineraryPrintView');
     var dayLabel = i18nText('planner.day', 'Day');
     var freeLabel = i18nText('planner.slot.free', 'Free time');
-    var titleLabel = i18nText('planner.print.title', 'Your itinerary');
+    var titleLabel = i18nText('planner.print.title', 'Your suggested itinerary');
     var nightsLabel = i18nText('planner.print.nightsAt', 'nights at Bahia Mar');
+    var noticeLabel = i18nText('planner.print.notice', '');
     var footerLabel = i18nText('planner.print.footer', '');
     var nights = parseInt(plannerNights.value, 10) || 1;
 
@@ -2050,6 +2058,7 @@
     html += '<div class="print-place">VILANCULOS · MOZAMBIQUE</div>';
     html += '<div class="print-title">' + titleLabel + '</div>';
     html += '<div class="print-subtitle">' + nights + ' ' + nightsLabel + '</div>';
+    html += '<div class="print-notice">' + noticeLabel + '</div>';
 
     itinerary.forEach(function(day, idx){
       html += '<div class="print-day"><h2>' + dayLabel + ' ' + (idx + 1) + '</h2>';

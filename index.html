@@ -239,6 +239,38 @@
     .day-slot{min-width:0;}
   }
 
+  .print-itinerary-btn{
+    margin-top:16px;
+    background:var(--gold);color:#fff;border:none;border-radius:999px;
+    padding:10px 22px;font-size:13.5px;font-weight:600;cursor:pointer;font-family:inherit;
+    transition:background .18s ease;
+  }
+  .print-itinerary-btn:hover{background:var(--gold-bright);}
+
+  .itinerary-print{display:none;}
+  @media print{
+    body *{visibility:hidden;}
+    .itinerary-print, .itinerary-print *{visibility:visible;}
+    .itinerary-print{display:block;position:absolute;left:0;top:0;width:100%;}
+  }
+  .itinerary-print{
+    font-family:'Montserrat',-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+    color:#1c1917;padding:10px 0;
+  }
+  .itinerary-print .print-brand{font-family:'Cormorant',Georgia,serif;font-weight:700;font-size:22px;letter-spacing:.08em;}
+  .itinerary-print .print-place{font-size:11px;letter-spacing:.1em;color:#78716c;text-transform:uppercase;margin-bottom:18px;}
+  .itinerary-print .print-title{font-family:'Cormorant',Georgia,serif;font-size:26px;font-weight:600;margin:0 0 4px;}
+  .itinerary-print .print-subtitle{font-size:13px;color:#78716c;margin:0 0 20px;}
+  .itinerary-print .print-day{margin-bottom:16px;page-break-inside:avoid;}
+  .itinerary-print .print-day h2{font-family:'Cormorant',Georgia,serif;font-size:18px;font-weight:700;margin:0 0 8px;border-bottom:1px solid #e7e0d4;padding-bottom:4px;}
+  .itinerary-print .print-activity{display:flex;gap:12px;margin-bottom:10px;}
+  .itinerary-print .print-activity img{width:90px;height:68px;object-fit:cover;border-radius:6px;flex-shrink:0;}
+  .itinerary-print .print-activity h3{font-size:14px;margin:0 0 2px;font-family:'Cormorant',Georgia,serif;font-weight:700;}
+  .itinerary-print .print-activity p{font-size:12px;margin:0 0 3px;color:#44403c;}
+  .itinerary-print .print-facts{font-size:11px;color:#78716c;}
+  .itinerary-print .print-free{color:#78716c;font-style:italic;font-size:12.5px;padding:6px 0;}
+  .itinerary-print .print-footer{margin-top:24px;padding-top:12px;border-top:1px solid #e7e0d4;font-size:11px;color:#78716c;}
+
   .filter-bar{
     display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;
     margin-bottom:28px;
@@ -505,6 +537,7 @@
           </div>
         </div>
         <div class="itinerary-days" id="itineraryDays"></div>
+        <button type="button" class="print-itinerary-btn" id="printItineraryBtn" data-i18n="planner.print">Print my itinerary</button>
       </div>
 
       <div class="filter-bar">
@@ -1241,6 +1274,8 @@
   <div class="place-line" data-i18n="footer.placeline">BAHIA MAR CLUB · VILANCULOS · MOZAMBIQUE · BAHIAMARCLUB.COM</div>
 </footer>
 
+<div class="itinerary-print" id="itineraryPrintView"></div>
+
 <script src="https://unpkg.com/maplibre-gl@5.6.1/dist/maplibre-gl.js"></script>
 <script>
 (function(){
@@ -1301,6 +1336,10 @@
       'planner.slot.also': 'Also',
       'planner.slot.free': 'Free time',
       'planner.slot.swap': 'Swap',
+      'planner.print': 'Print my itinerary',
+      'planner.print.title': 'Your itinerary',
+      'planner.print.nightsAt': 'nights at Bahia Mar',
+      'planner.print.footer': 'Activities are run by independent operators — please confirm times and prices with reception before booking.',
       'chip.all': 'All',
       'chip.onsite': 'On Site',
       'chip.islands': 'Islands',
@@ -1593,6 +1632,10 @@
       'planner.slot.also': 'Também',
       'planner.slot.free': 'Tempo livre',
       'planner.slot.swap': 'Trocar',
+      'planner.print': 'Imprimir o meu roteiro',
+      'planner.print.title': 'O seu roteiro',
+      'planner.print.nightsAt': 'noites na Bahia Mar',
+      'planner.print.footer': 'As atividades são geridas por operadores independentes — confirme horários e preços com a receção antes de reservar.',
       'chip.all': 'Todas',
       'chip.onsite': 'No Hotel',
       'chip.islands': 'Ilhas',
@@ -2049,6 +2092,60 @@
     });
   });
   regenerateAndRender();
+
+  function buildPrintView(){
+    var printView = document.getElementById('itineraryPrintView');
+    var dayLabel = i18nText('planner.day', 'Day');
+    var freeLabel = i18nText('planner.slot.free', 'Free time');
+    var titleLabel = i18nText('planner.print.title', 'Your itinerary');
+    var nightsLabel = i18nText('planner.print.nightsAt', 'nights at Bahia Mar');
+    var footerLabel = i18nText('planner.print.footer', '');
+    var nights = parseInt(plannerNights.value, 10) || 1;
+
+    var html = '';
+    html += '<div class="print-brand">BAHIA MAR CLUB</div>';
+    html += '<div class="print-place">VILANCULOS · MOZAMBIQUE</div>';
+    html += '<div class="print-title">' + titleLabel + '</div>';
+    html += '<div class="print-subtitle">' + nights + ' ' + nightsLabel + '</div>';
+
+    itinerary.forEach(function(day, idx){
+      html += '<div class="print-day"><h2>' + dayLabel + ' ' + (idx + 1) + '</h2>';
+      ['main', 'short'].forEach(function(slotKey){
+        var id = day[slotKey];
+        if (id && cardsById[id]) {
+          var card = cardsById[id];
+          var title = card.querySelector('h3').textContent;
+          var teaserEl = card.querySelector('p.teaser');
+          var teaserText = teaserEl ? teaserEl.textContent : '';
+          var factParts = [];
+          card.querySelectorAll('dl.facts > div').forEach(function(f){
+            var dt = f.querySelector('dt'), dd = f.querySelector('dd');
+            if (dt && dd) factParts.push(dt.textContent + ': ' + dd.textContent.trim());
+          });
+          var imgEl = card.querySelector('.card-photo img');
+          var imgSrc = imgEl ? imgEl.src : '';
+          html += '<div class="print-activity">';
+          if (imgSrc) html += '<img src="' + imgSrc + '" alt="">';
+          html += '<div><h3>' + title + '</h3><p>' + teaserText + '</p><p class="print-facts">' + factParts.join(' · ') + '</p></div>';
+          html += '</div>';
+        } else {
+          html += '<p class="print-free">' + freeLabel + '</p>';
+        }
+      });
+      html += '</div>';
+    });
+
+    html += '<div class="print-footer">' + footerLabel + '</div>';
+    printView.innerHTML = html;
+  }
+
+  var printBtn = document.getElementById('printItineraryBtn');
+  if (printBtn) {
+    printBtn.addEventListener('click', function(){
+      buildPrintView();
+      window.print();
+    });
+  }
 
   if (window.maplibregl && document.getElementById('siteMap')) {
     var mapPoints = [

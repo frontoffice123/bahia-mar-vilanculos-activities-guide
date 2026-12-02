@@ -358,6 +358,23 @@
   details table.mini-rates td{padding:4px 0;border-bottom:1px dashed var(--line);}
   details table.mini-rates td:last-child{text-align:right;color:var(--gold-dark);white-space:nowrap;}
   p.good-to-know{margin-top:10px;font-size:13.5px;color:var(--muted);}
+
+  .price-list{
+    background:var(--card);border:1px solid var(--line);border-radius:10px;
+    padding:14px 18px;margin-bottom:22px;
+  }
+  .price-list summary{font-size:14px;}
+  .price-list table.price-list-table{font-size:13.5px;}
+  .price-list table.price-list-table th{
+    text-align:left;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--muted);padding:6px 0;border-bottom:1px solid var(--line);font-weight:600;
+  }
+  .price-list table.price-list-table th:last-child{text-align:right;}
+  .price-list table.price-list-table td a{font-weight:600;}
+  @media (max-width:480px){
+    .price-list-table th:nth-child(2),
+    .price-list-table td:nth-child(2){display:none;}
+  }
   p.good-to-know strong{color:var(--ink);}
   p.no-results{display:none;color:var(--muted);text-align:center;padding:40px 0;}
   p.no-results.show{display:block;}
@@ -461,8 +478,24 @@
           </div>
         </div>
         <div class="itinerary-days" id="itineraryDays"></div>
-        <button type="button" class="print-itinerary-btn" id="printItineraryBtn" data-i18n="planner.print">Print my itinerary</button>
+        <button type="button" class="print-itinerary-btn" id="printItineraryBtn" data-i18n="planner.print">Print my suggested itinerary</button>
       </div>
+
+      <details class="price-list">
+        <summary data-i18n="pricelist.summary">Quick price list</summary>
+        <div class="more">
+          <table class="mini-rates price-list-table">
+            <thead>
+              <tr>
+                <th data-i18n="pricelist.th.activity">Activity</th>
+                <th data-i18n="pricelist.th.operator">Operator</th>
+                <th data-i18n="pricelist.th.price">Price</th>
+              </tr>
+            </thead>
+            <tbody id="priceListBody"></tbody>
+          </table>
+        </div>
+      </details>
 
       <div class="filter-bar">
         <div class="chips" id="categoryChips">
@@ -1298,6 +1331,11 @@
       'planner.print.nightsAt': 'nights at Bahia Mar',
       'planner.print.notice': 'This is a suggested plan, not a confirmed booking. Nothing listed here has been reserved yet - please take this to reception, or contact the operators directly, to check availability and confirm before your trip.',
       'planner.print.footer': 'Activities are run by independent operators - please confirm times and prices with reception before booking.',
+      'pricelist.summary': 'Quick price list',
+      'pricelist.th.activity': 'Activity',
+      'pricelist.th.operator': 'Operator',
+      'pricelist.th.price': 'Price',
+      'pricelist.fromPrefix': 'from ',
       'chip.all': 'All',
       'chip.onsite': 'On Site',
       'chip.islands': 'Islands',
@@ -1586,6 +1624,11 @@
       'planner.print.nightsAt': 'noites na Bahia Mar',
       'planner.print.notice': 'Este é um plano sugerido, não uma reserva confirmada. Nada do que está listado aqui foi reservado ainda - leve isto à receção, ou contacte os operadores diretamente, para verificar a disponibilidade e confirmar antes da sua viagem.',
       'planner.print.footer': 'As atividades são geridas por operadores independentes - confirme horários e preços com a receção antes de reservar.',
+      'pricelist.summary': 'Lista rápida de preços',
+      'pricelist.th.activity': 'Atividade',
+      'pricelist.th.operator': 'Operador',
+      'pricelist.th.price': 'Preço',
+      'pricelist.fromPrefix': 'a partir de ',
       'chip.all': 'Todas',
       'chip.onsite': 'No Hotel',
       'chip.islands': 'Ilhas',
@@ -2043,6 +2086,52 @@
   });
   regenerateAndRender();
 
+  function buildPriceList(){
+    var tbody = document.getElementById('priceListBody');
+    if (!tbody) return;
+    var fromPrefix = i18nText('pricelist.fromPrefix', 'from ');
+    var allCards = Array.prototype.slice.call(document.querySelectorAll('.activity-card'));
+
+    tbody.innerHTML = '';
+    allCards.forEach(function(card){
+      var title = card.querySelector('h3').textContent;
+      var operatorDd = null, priceDd = null;
+      card.querySelectorAll('dl.facts > div').forEach(function(f){
+        var dt = f.querySelector('dt');
+        if (!dt) return;
+        var key = dt.getAttribute('data-i18n');
+        if (key === 'fact.operator') operatorDd = f.querySelector('dd');
+        if (key === 'fact.price') priceDd = f.querySelector('dd');
+      });
+      var operatorText = operatorDd ? operatorDd.textContent.trim() : '';
+      var priceText;
+      if (priceDd) {
+        priceText = priceDd.textContent.trim();
+      } else {
+        var firstRateRow = card.querySelector('table.mini-rates tr');
+        var firstRatePrice = firstRateRow ? firstRateRow.querySelector('td:last-child') : null;
+        priceText = firstRatePrice ? fromPrefix + firstRatePrice.textContent.trim() : '';
+      }
+
+      var tr = document.createElement('tr');
+      var tdActivity = document.createElement('td');
+      var a = document.createElement('a');
+      a.href = '#' + card.id;
+      a.textContent = title;
+      a.addEventListener('click', function(){ showCard(card); });
+      tdActivity.appendChild(a);
+      var tdOperator = document.createElement('td');
+      tdOperator.textContent = operatorText;
+      var tdPrice = document.createElement('td');
+      tdPrice.textContent = priceText;
+      tr.appendChild(tdActivity);
+      tr.appendChild(tdOperator);
+      tr.appendChild(tdPrice);
+      tbody.appendChild(tr);
+    });
+  }
+  buildPriceList();
+
   function buildPrintView(){
     var printView = document.getElementById('itineraryPrintView');
     var dayLabel = i18nText('planner.day', 'Day');
@@ -2184,6 +2273,7 @@
     currentLang = lang;
     applyTranslations(lang);
     renderPlanner();
+    buildPriceList();
     if (window.refreshMapLanguage) window.refreshMapLanguage();
   }
 
